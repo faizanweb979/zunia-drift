@@ -7,6 +7,7 @@
 <meta name="description" content="ZUNIA — handcrafted handbags and embroidered totes. Price on request, cash on delivery across Pakistan.">
 <title>ZUNIA — Handbags</title>
 <link rel="preload" as="image" type="image/avif" href="images/pr8-hires.avif">
+<link rel="preload" as="image" type="image/avif" href="images/zunia-logo.avif">
 <style>
 /* ============ §2 FONT (Schibsted Grotesk, base64-embedded — copied verbatim from day-01-aero-drift) ============ */
 @font-face{
@@ -55,10 +56,12 @@
 :root.notr{transition:none}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 body{
   font-family:'SG',system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;
-  overflow:hidden;
+  overflow-x:hidden;
   background:var(--bgA);
 }
 button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit}
@@ -73,7 +76,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 
 /* ============ STAGE ============ */
 .stage{
-  position:fixed;inset:0;overflow:hidden;
+  position:relative;height:100vh;height:100svh;overflow:hidden;
   background:
     radial-gradient(60% 38% at 50% 0%, color-mix(in srgb,var(--bgDeep) 28%,transparent), color-mix(in srgb,var(--bgDeep) 0%,transparent) 70%),
     radial-gradient(75% 22% at 50% 60%, color-mix(in srgb,var(--glow) 55%,transparent), color-mix(in srgb,var(--glow) 0%,transparent) 75%),
@@ -89,22 +92,16 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .mask{display:inline-block;overflow:hidden;vertical-align:top}
 .slideTxt{display:inline-block;will-change:transform,opacity}
 
-/* ============ 1. ACCOUNT BLOCK ============ */
-.acct{display:flex;align-items:flex-start;gap:calc(16*var(--u));z-index:4}
-.acct .hexWrap{width:calc(70*var(--u));height:calc(78*var(--u))}
-.acct .avatarFit{position:absolute;left:50%;top:calc(2*var(--u));transform:translateX(-50%);width:62%;aspect-ratio:var(--ar);overflow:hidden}
-.acct .avatarFit picture{position:absolute;inset:0;display:block}
-.acct .avatarFit img{position:absolute;inset:0;width:100%;height:100%}
-.acct .points{padding-top:calc(2*var(--u))}
-.acct .points .lbl{font-size:calc(16.5*var(--u));font-weight:600;line-height:1.1;letter-spacing:-.01em;color:var(--ink)}
-.acct .points .num{font-size:calc(23*var(--u));font-weight:800;line-height:1.15;color:var(--ink)}
-.acct .goldPill{
-  margin-left:calc(16*var(--u));margin-top:calc(16*var(--u));
-  background:var(--esp);color:var(--gold);
-  font-size:calc(14.5*var(--u));font-weight:800;letter-spacing:.02em;
-  padding:calc(5*var(--u)) calc(13*var(--u));border-radius:calc(9*var(--u));
-  box-shadow:0 calc(2.5*var(--u)) 0 color-mix(in srgb,var(--tip) 60%,transparent);
-}
+/* ============ 1. BRAND BLOCK (logo + wordmark; replaces the member-points block) ============ */
+.acct{display:flex;align-items:flex-start;z-index:4}
+.brand{display:flex;align-items:center;gap:calc(12*var(--u));text-decoration:none;color:inherit}
+.brandLogo{width:calc(44*var(--u));height:calc(44*var(--u));border-radius:50%;overflow:hidden;flex:none;box-shadow:0 calc(3*var(--u)) calc(10*var(--u)) color-mix(in srgb,var(--sh) 18%,transparent)}
+.brandLogo picture,.brandLogo img{display:block;width:100%;height:100%}
+.brandLogo img{object-fit:cover}
+.brandTxt{display:flex;flex-direction:column;line-height:1}
+.brandName{font-size:calc(24*var(--u));font-weight:900;letter-spacing:.14em;color:var(--ink)}
+.brandTag{font-size:calc(11*var(--u));font-weight:600;letter-spacing:.18em;color:var(--sub);margin-top:calc(4*var(--u));text-transform:uppercase;white-space:nowrap}
+.brand:focus-visible{outline:calc(2*var(--u)) solid var(--tip);outline-offset:calc(3*var(--u));border-radius:calc(8*var(--u))}
 
 /* ============ 2. PRODUCT PANEL ============ */
 .prod{display:flex;flex-direction:column;align-items:flex-end;z-index:4;text-align:right}
@@ -114,7 +111,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .prod .headRow .hexWrap{width:calc(64*var(--u));height:calc(71*var(--u))}
 .prod .headRow .hxTxt{font-size:calc(19*var(--u));font-weight:800}
 .prod .headRow .headTxt{text-align:left}
-.prod .headRow .modelName{font-size:calc(22*var(--u));font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.1}
+.prod .headRow .modelName{font-size:calc(20*var(--u));font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.1;white-space:nowrap}
 .prod .headRow .modelSub{font-size:calc(12*var(--u));font-weight:600;letter-spacing:.16em;color:var(--sub);margin-top:calc(3*var(--u))}
 .featList{margin-top:calc(10*var(--u))}
 .featRow{display:flex;align-items:center;justify-content:flex-end;gap:calc(14*var(--u));margin-left:calc(42*var(--u));padding:calc(5*var(--u)) 0}
@@ -132,8 +129,19 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   display:flex;flex-direction:column;align-items:center;white-space:nowrap;z-index:1;pointer-events:none;
   font-size:calc(185*var(--u)*var(--gk,1));font-weight:900;letter-spacing:-.05em;line-height:.94;color:var(--giant);
 }
-.giant .gline{display:flex;overflow:hidden;padding:0 .02em .06em;margin-bottom:-.06em}
-.giant .ch{display:inline-block;will-change:transform}
+.giant .gline,.giantFront .gline{display:flex;overflow:hidden;padding:0 .02em .06em;margin-bottom:-.06em}
+.giant .ch,.giantFront .ch{display:inline-block;will-change:transform}
+
+/* GIANT LINE 2 — rendered in front of the bag so the full name reads.
+   #giant holds line 1 only (its --y is shifted up by half a line); this
+   element holds line 2 at the matching offset, above the bag layer. */
+.giantFront{
+  position:absolute;left:calc(50% + (690 - 720)*var(--u));
+  top:calc(50% + (calc(345 + 87*var(--gk,1)) - 450)*var(--u));
+  transform:translate(-50%,-50%);
+  z-index:3;pointer-events:none;white-space:nowrap;
+  font-size:calc(185*var(--u)*var(--gk,1));font-weight:900;letter-spacing:-.05em;line-height:.94;color:var(--giant);
+}
 
 /* 4. SHADOW */
 .shadow{
@@ -270,7 +278,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 /* ============ §10 PRE-INTRO STATE ============ */
 .pre .ch{transform:translateY(105%)}
 .pre .bagWrap,.pre .shadow,.pre .acct,.pre .prod,.pre .featRow,.pre .desc,.pre .buybar,.pre .act,
-.pre .thumb,.pre .arrow,.pre .pill,.pre .bagBtn{opacity:0}
+.pre .thumb,.pre .arrow,.pre .pill,.pre .bagBtn,.pre .burger{opacity:0}
 
 /* ============ §12 REDUCED MOTION ============ */
 .rm *,.rm *::before,.rm *::after{transition:none !important;animation:none !important}
@@ -295,6 +303,35 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   font-size:calc(11*var(--u));font-weight:800;display:flex;align-items:center;justify-content:center;
 }
 .bagBtn .count[hidden]{display:none}
+
+/* ============ HAMBURGER + MENU (fixed header chrome; re-themes with the bag) ============ */
+.burger{
+  position:fixed;top:calc(24*var(--u));right:calc(6*var(--u));z-index:60;
+  width:calc(38*var(--u));height:calc(38*var(--u));border-radius:50%;background:#fff;flex:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(4*var(--u));
+  box-shadow:0 calc(3*var(--u)) calc(10*var(--u)) color-mix(in srgb,var(--sh) 14%,transparent);
+}
+.burger span{display:block;width:calc(18*var(--u));height:calc(2.4*var(--u));border-radius:calc(2*var(--u));background:var(--keyInk);transition:transform .3s ease,opacity .2s ease}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(calc(6.4*var(--u))) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(calc(-6.4*var(--u))) rotate(-45deg)}
+.burger:focus-visible{outline:calc(2*var(--u)) solid var(--tip);outline-offset:calc(2*var(--u))}
+.menu{
+  position:fixed;top:calc(70*var(--u));right:calc(6*var(--u));z-index:60;width:calc(240*var(--u));
+  background:var(--pale);color:var(--ink);border-radius:calc(16*var(--u));
+  box-shadow:0 calc(12*var(--u)) calc(32*var(--u)) color-mix(in srgb,var(--sh) 28%,transparent);
+  padding:calc(8*var(--u));opacity:0;transform:translateY(calc(-8*var(--u)));pointer-events:none;
+  transition:opacity .25s ease,transform .25s cubic-bezier(.22,1,.36,1);
+}
+.menu.open{opacity:1;transform:none;pointer-events:auto}
+.menu[hidden]{display:none}
+.menu button{
+  display:block;width:100%;text-align:left;
+  padding:calc(12*var(--u)) calc(14*var(--u));border-radius:calc(10*var(--u));
+}
+.menu button:hover,.menu button:focus-visible{background:color-mix(in srgb,var(--bgB) 55%,#fff);outline:none}
+.menu .mName{display:block;font-size:calc(16*var(--u));font-weight:800;color:var(--ink)}
+.menu .mSub{display:block;font-size:calc(12*var(--u));font-weight:600;color:var(--sub);margin-top:calc(2*var(--u))}
 .co-backdrop{position:fixed;inset:0;background:rgba(24,10,4,.45);z-index:90;opacity:0;transition:opacity .3s ease}
 .co-backdrop.open{opacity:1}
 .co-backdrop[hidden],.co-drawer[hidden]{display:none}
@@ -383,6 +420,70 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .co-drawer.open{transform:translateY(0)}
 }
 
+/* ============ OUR COLLECTION (rail section, adapted from ZUNIA landing #rail-section) ============
+   Fixed cream palette from the landing page (proven readable); the rail reuses the
+   existing cutouts (AVIF primary + WebP fallback, lazy). No prices anywhere. */
+.collection{
+  position:relative;z-index:2;
+  background:#F9F2E9;color:#3E2F2F;
+  padding:calc(72*var(--u)) calc(46*var(--u)) calc(64*var(--u));
+  overflow:hidden;
+}
+.col-inner{max-width:1320px;margin:0 auto}
+.col-headline{
+  font-size:calc(48*var(--u));font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1.1;color:#3E2F2F;
+}
+.col-catbtns{display:flex;gap:calc(12*var(--u));margin-top:calc(20*var(--u));flex-wrap:wrap}
+.col-catbtn{
+  border:1.5px solid #B08D57;border-radius:999px;background:transparent;color:#3E2F2F;
+  font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;
+  padding:calc(10*var(--u)) calc(18*var(--u));min-height:44px;cursor:pointer;
+  transition:background .25s ease,color .25s ease;
+}
+.col-catbtn:hover,.col-catbtn:focus-visible{background:#B08D57;color:#F9F2E9;outline:none}
+.col-catbtn[aria-pressed="true"]{background:#3E2F2F;border-color:#3E2F2F;color:#F9F2E9}
+.col-catbtn-short{display:none}
+.col-groups{display:flex;gap:calc(24*var(--u));margin-top:calc(26*var(--u));flex-wrap:wrap}
+.col-grouplabel{
+  font-size:calc(13*var(--u));font-weight:700;letter-spacing:.18em;color:#6E6258;
+  white-space:nowrap;text-transform:uppercase;
+}
+.col-grouplabel.on{color:#3E2F2F}
+.col-rail{
+  display:flex;gap:calc(20*var(--u));overflow-x:auto;scroll-snap-type:x mandatory;
+  margin-top:calc(16*var(--u));padding:calc(10*var(--u)) calc(4*var(--u)) calc(18*var(--u));
+  scrollbar-width:thin;scrollbar-color:#B08D57 transparent;
+  -webkit-overflow-scrolling:touch;
+}
+.col-rail:focus-visible{outline:2px solid #B08D57;outline-offset:4px}
+.col-card{
+  flex:none;width:calc(210*var(--u));scroll-snap-align:start;text-align:left;
+  background:#fff;border-radius:calc(18*var(--u));padding:calc(16*var(--u)) calc(16*var(--u)) calc(14*var(--u));
+  box-shadow:0 calc(6*var(--u)) calc(18*var(--u)) rgba(80,60,35,.14);
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;
+}
+.col-card[hidden]{display:none}
+.col-card:hover,.col-card:focus-visible{transform:translateY(calc(-6*var(--u)));box-shadow:0 calc(12*var(--u)) calc(26*var(--u)) rgba(80,60,35,.2);outline:none}
+.col-card.col-sel{box-shadow:0 0 0 calc(2.5*var(--u)) #B08D57,0 calc(8*var(--u)) calc(20*var(--u)) rgba(80,60,35,.18)}
+.col-card .disc{width:100%;aspect-ratio:1;border-radius:50%;background:#F3ECE6;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.col-card .fit{width:84%;aspect-ratio:var(--ar);overflow:hidden;position:relative}
+.col-card .fit picture{position:absolute;inset:0;display:block}
+.col-card .fit img{position:absolute;inset:0;width:100%;height:100%}
+.col-card .cName{font-size:calc(16*var(--u));font-weight:800;color:#241812;margin-top:calc(12*var(--u));line-height:1.2}
+.col-card .cCode{font-size:calc(11*var(--u));font-weight:700;letter-spacing:.14em;color:#6E6258;margin-top:calc(3*var(--u))}
+.col-card .cCat{font-size:calc(11*var(--u));font-weight:700;letter-spacing:.12em;color:#A34A2E;margin-top:calc(6*var(--u));text-transform:uppercase}
+.col-progress{margin-top:calc(6*var(--u))}
+.col-track{height:calc(4*var(--u));border-radius:calc(2*var(--u));background:rgba(80,60,35,.16);position:relative;overflow:hidden}
+.col-thumb{position:absolute;top:0;left:0;height:100%;border-radius:inherit;background:#B08D57;width:20%}
+.col-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(20*var(--u));margin-top:calc(26*var(--u));flex-wrap:wrap}
+.col-copy{font-size:calc(16*var(--u));line-height:1.5;color:#6E6258;font-weight:600}
+.col-shop-link{
+  display:inline-flex;align-items:center;gap:calc(8*var(--u));
+  font-size:calc(15*var(--u));font-weight:800;color:#A34A2E;letter-spacing:.02em;
+  border-bottom:2px solid #A34A2E;padding-bottom:calc(2*var(--u));
+}
+.col-shop-link:hover{color:#3E2F2F;border-color:#3E2F2F}
+
 /* ============ §11 SMALL SCREENS ============ */
 @media (max-width:820px),(max-aspect-ratio:1/1){
   :root{--u:min(100vw/430,100svh/860)}
@@ -405,7 +506,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .hero .giant{left:50%;top:40%;transform:translate(-50%,-50%);font-size:calc(64*var(--u)*var(--gk,1))}
   .hero .shadow{left:50%;top:88%;transform:translate(-50%,-50%);width:calc(300*var(--u));height:calc(24*var(--u))}
   .hero .bagWrap{left:50%;top:52%;transform:translate(-50%,-50%);--sw:calc(300*var(--u))}
-  .sel{order:4;justify-content:center;margin-top:calc(36*var(--u))}
+  .stage>.sel{order:4;justify-content:center;margin-top:calc(36*var(--u));margin-bottom:calc(36*var(--u))} /* bottom margin clears the pill's "Select" label hanging below the rail */
   .rail{width:calc(298*var(--u));padding:calc(36*var(--u)) calc(18*var(--u)) calc(44*var(--u));margin:calc(-36*var(--u)) calc(-18*var(--u)) calc(-44*var(--u))}
   .track{gap:calc(8*var(--u))}
   .thumb{width:calc(46*var(--u));height:calc(46*var(--u))}
@@ -423,6 +524,24 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .actionsWrap .act .key{width:calc(30*var(--u));height:calc(30*var(--u));font-size:calc(15*var(--u))}
   .bagBtn{position:fixed;top:calc(14*var(--u));right:calc(14*var(--u));z-index:6;font-size:calc(14*var(--u));gap:calc(6*var(--u))}
   .bagBtn .key{width:calc(34*var(--u));height:calc(34*var(--u))}
+  /* stage grows with content on small screens (desktop height:100svh must not clip it) */
+  .stage{height:auto}
+  /* selector row must fit the viewport: smaller arrows + gap (was 426u > content width, first thumb clipped) */
+  .sel{gap:calc(10*var(--u))}
+  .arrow{width:calc(30*var(--u));height:calc(30*var(--u))}
+  /* hamburger sits left of the fixed Bag button */
+  .stage>.burger{position:fixed;top:calc(14*var(--u));right:calc(96*var(--u));z-index:6;width:calc(34*var(--u));height:calc(34*var(--u))}
+  .stage>.menu{position:fixed;top:calc(56*var(--u));right:calc(14*var(--u));width:min(280px,calc(100vw - 28px))}
+  /* giant line 2 (front clone) sits half a line below the mobile giant centre */
+  .hero #giantFront{left:50%;top:calc(40% + 30*var(--u)*var(--gk,1));transform:translate(-50%,-50%);font-size:calc(64*var(--u)*var(--gk,1))}
+  .hero .giant{top:calc(40% - 30*var(--u)*var(--gk,1))}
+  /* collection on small screens */
+  .collection{padding:calc(40*var(--u)) calc(20*var(--u)) calc(44*var(--u))}
+  .col-headline{font-size:calc(30*var(--u))}
+  .col-catbtn-full{display:none}
+  .col-catbtn-short{display:inline}
+  .col-card{width:calc(160*var(--u))}
+  .col-foot{flex-direction:column;align-items:flex-start}
 }
 </style>
 </head>
@@ -441,18 +560,20 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 </defs></svg>
 
 <div class="stage pre" id="stage">
-  <!-- 1. ACCOUNT -->
+  <!-- 1. BRAND -->
   <div class="acct tl px" style="--x:55;--y:24" data-d="8">
-    <div class="hexWrap">
-      <svg class="hx"><use href="#hexS"/></svg>
-      <div class="avatarFit" id="avatarFit"></div>
-    </div>
-    <div class="points">
-      <div class="lbl">Member points</div>
-      <div class="num">2,230</div>
-    </div>
-    <div class="goldPill">GOLD</div>
+    <a class="brand" href="#stage" aria-label="ZUNIA — back to the top">
+      <span class="brandLogo"><picture><source type="image/avif" srcset="images/zunia-logo.avif"><source type="image/webp" srcset="images/zunia-logo.webp"><img src="images/zunia-logo.webp" alt="ZUNIA logo" width="96" height="96"></picture></span>
+      <span class="brandTxt"><span class="brandName">ZUNIA</span><span class="brandTag">Carried in gold light.</span></span>
+    </a>
   </div>
+
+  <!-- HEADER MENU -->
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <nav class="menu" id="menu" aria-label="Site menu" hidden>
+    <button type="button" id="menuCollection"><span class="mName">Our Collection</span><span class="mSub">11 styles — totes &amp; handbags</span></button>
+    <button type="button" id="menuHome"><span class="mName">Home</span><span class="mSub">Back to the wheel</span></button>
+  </nav>
 
   <!-- 2. PRODUCT PANEL -->
   <div class="prod tr px" style="--x:1388;--y:26" data-d="8">
@@ -490,7 +611,8 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 
   <!-- HERO: giant name + shadow + bag -->
   <div class="hero">
-    <div class="giant c px" style="--x:690;--y:345" data-d="14" id="giant"></div>
+    <div class="giant c px" style="--x:690;--y:calc(345 - 87*var(--gk,1))" data-d="14" id="giant"></div>
+    <div class="giantFront" id="giantFront" aria-hidden="true"></div>
     <div class="shadow c" style="--x:700;--y:592" id="shadow"></div>
     <div class="bagWrap c" style="--x:695;--y:350" id="bagWrap">
       <div class="bagFloat" id="bagFloat"></div>
@@ -530,6 +652,27 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
     <button class="act br px" style="--x:1388;--y:832" data-d="6" id="actB"><span class="key">B<span class="badge" id="badge">0</span></span><span>Add to bag</span></button>
   </div>
 </div>
+
+<!-- OUR COLLECTION (adapted from ZUNIA landing #rail-section) -->
+<section class="collection" id="collection" aria-label="Our Collection">
+  <div class="col-inner">
+    <h2 class="col-headline">Our Collection</h2>
+    <div class="col-catbtns" role="group" aria-label="Filter by category">
+      <button type="button" class="col-catbtn" data-cat="totes" aria-pressed="false"><span class="col-catbtn-full">Shop Totes &mdash; 7 styles</span><span class="col-catbtn-short">Totes &mdash; 7</span></button>
+      <button type="button" class="col-catbtn" data-cat="handbags" aria-pressed="false"><span class="col-catbtn-full">Shop Handbags &mdash; 4 styles</span><span class="col-catbtn-short">Handbags &mdash; 4</span></button>
+    </div>
+    <div class="col-groups" aria-label="Collection groups">
+      <span class="col-grouplabel on" data-group="totes">Totes &mdash; 7 styles</span>
+      <span class="col-grouplabel on" data-group="handbags">Handbags &mdash; 4 styles</span>
+    </div>
+    <div class="col-rail" id="colRail" tabindex="0" role="region" aria-label="Collection rail — scroll sideways to browse the bags"></div>
+    <div class="col-progress" aria-hidden="true"><div class="col-track"><div class="col-thumb" id="colProgThumb"></div></div></div>
+    <div class="col-foot">
+      <p class="col-copy">Handcrafted in small batches.<br>Ordered on WhatsApp. Made to be carried.</p>
+      <button type="button" class="col-shop-link" id="colShopLink">Shop the Collection <svg width="15" height="10" viewBox="0 0 15 10" aria-hidden="true"><path d="M0 5 H13 M9 1 L13 5 L9 9" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></button>
+    </div>
+  </div>
+</section>
 
 <div class="flyer" id="flyer" hidden><div class="fit" id="flyerFit"><picture id="flyerPic"><img id="flyerImg" alt=""></picture></div></div>
 
@@ -643,17 +786,19 @@ BAGS.forEach(b=>{ b.theme=themeFor(b); });
 
 /* ================= DOM ================= */
 const $=id=>document.getElementById(id);
-const root=document.documentElement, stage=$('stage'), giant=$('giant'), shadowEl=$('shadow'),
+const root=document.documentElement, stage=$('stage'), giant=$('giant'), giantFront=$('giantFront'), shadowEl=$('shadow'),
   bagWrap=$('bagWrap'), bagFloat=$('bagFloat'), track=$('track'), rail=$('rail'), pill=$('pill'),
-  avatarFit=$('avatarFit'),
   modelNumEl=$('modelNum'), modelNameEl=$('modelName'), colourwayEl=$('colourway'),
   badge=$('badge'), descEl=$('desc'),
+  burger=$('burger'), menuEl=$('menu'),
+  colRail=$('colRail'), colProgThumb=$('colProgThumb'),
   wishBtn=$('wishBtn'), qtyVal=$('qtyVal');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (reducedMotion) document.body.classList.add('rm');
 const mobileMQ=matchMedia('(max-width:820px), (max-aspect-ratio:1/1)');
 const isMobile=()=>mobileMQ.matches;
-const uPx=()=>Math.min(innerWidth/1440, innerHeight/900);
+/* must match the CSS --u: desktop min(100vw/1440,100vh/900), mobile min(100vw/430,100svh/860) */
+const uPx=()=>isMobile()?Math.min(innerWidth/430,innerHeight/860):Math.min(innerWidth/1440,innerHeight/900);
 const layout=()=>isMobile()
   ? {thumb:46, gap:8,  pad:18, view:5*46+4*8,   trackW:11*46+10*8, lift:17}
   : {thumb:82, gap:22, pad:18, view:7*82+6*22, trackW:11*82+10*22, lift:31};
@@ -688,19 +833,21 @@ function computeGk(lines){
   const longest=Math.max(...lines.map(measureEm));
   /* base font 185u; shrink only if the longest line would exceed 900u (clears the product panel) */
   const gk=Math.min(1, 900/(185*longest));
-  giant.style.setProperty('--gk', gk);
+  root.style.setProperty('--gk', gk); /* on :root so #giant and #giantFront share it */
   return gk;
 }
 function buildGiant(lines, startDown){
-  giant.innerHTML='';
-  lines.forEach(line=>{
+  /* line 1 lives in #giant (behind the bag), line 2 in #giantFront (in front of
+     the bag) so the full name reads; both share the --gk shrink factor */
+  giant.innerHTML=''; giantFront.innerHTML='';
+  lines.forEach((line,li)=>{
     const row=document.createElement('div'); row.className='gline';
     [...line].forEach(ch=>{
       const c=document.createElement('span'); c.className='ch'; c.textContent=ch;
       if (startDown) c.style.transform='translateY(105%)';
       row.appendChild(c);
     });
-    giant.appendChild(row);
+    (li===0?giant:giantFront).appendChild(row);
   });
   computeGk(lines);
 }
@@ -744,12 +891,6 @@ function buildThumbs(){
     b.addEventListener('click', ()=>{ userInteract(); go(i); });
     track.appendChild(b);
   });
-}
-function setAvatar(i){
-  const bag=BAGS[i];
-  avatarFit.style.setProperty('--ar', bag.ar);
-  avatarFit.innerHTML='';
-  avatarFit.appendChild(makePicture(bag,'thumb',true).pic);
 }
 
 /* ================= TEXT SLIDES ================= */
@@ -805,6 +946,8 @@ function slidePill(i, instant){
 function markThumb(i){
   track.querySelectorAll('.thumb').forEach((t,k)=>t.classList.toggle('sel', k===i));
 }
+/* all visible giant letters, line 1 (#giant) then line 2 (#giantFront), in stagger order */
+const giantLetters=()=>[...giant.querySelectorAll('.ch'), ...giantFront.querySelectorAll('.ch')];
 
 /* ================= §6 SWITCHING go(i) ================= */
 let current=START, busy=false, queued=null, swapToken=0;
@@ -824,19 +967,19 @@ function toggleWishlist(){
 function swapGiant(lines){
   const token=++swapToken;
   if (reducedMotion){ buildGiant(lines,false); return; }
-  const letters=[...giant.querySelectorAll('.ch')];
+  const letters=giantLetters();
   const outs=letters.map((ch,k)=>ch.animate(
     [{transform:'translateY(0)'},{transform:'translateY(105%)'}],
     {duration:320,delay:k*16,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'}));
   Promise.all(outs.map(a=>a.finished.catch(()=>{}))).then(()=>{
     if (token!==swapToken) return;
     buildGiant(lines,true);
-    const ins=[...giant.querySelectorAll('.ch')].map((ch,k)=>ch.animate(
+    const ins=giantLetters().map((ch,k)=>ch.animate(
       [{transform:'translateY(105%)'},{transform:'translateY(0)'}],
       {duration:820,delay:k*34,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'}));
     Promise.all(ins.map(a=>a.finished.catch(()=>{}))).then(()=>{
       if (token!==swapToken) return;
-      [...giant.querySelectorAll('.ch')].forEach(ch=>{ ch.style.transform=''; });
+      giantLetters().forEach(ch=>{ ch.style.transform=''; });
       ins.forEach(a=>a.cancel());
     });
   });
@@ -861,7 +1004,7 @@ function go(i){
     slideText($('featS'+k), f[1]);
   });
   slideHTML(descEl, bag.desc);
-  markThumb(i); slideRail(i); slidePill(i); setAvatar(i);
+  markThumb(i); slideRail(i); slidePill(i); syncColSel(i);
   if (!reducedMotion){
     shadowEl.animate([{opacity:1},{opacity:.35,offset:.5},{opacity:1}],{duration:1100,fill:'forwards'})
       .onfinish=()=>{ shadowEl.style.opacity=''; };
@@ -917,12 +1060,16 @@ function step(dir){ go(current+dir); }
 addEventListener('wheel',e=>{
   if (typeof checkoutOpen!=='undefined' && checkoutOpen) return; // let the drawer scroll
   if (isMobile()) return; // small layout scrolls instead
-  e.preventDefault();
-  userInteract();
+  if (e.target.closest && e.target.closest('#collection')) return; // the collection scrolls natively
+  if (window.scrollY>0) return; // page is scrolled — let it scroll naturally
   const now=performance.now();
   let d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
   if (e.deltaMode===1) d*=33; else if (e.deltaMode===2) d*=innerHeight;
-  const dir=d>0?1:-1, a=Math.abs(d);
+  const dir=d>0?1:-1;
+  if (dir>0 && current===BAGS.length-1) return; // last bag + scroll down → let the page scroll to the collection
+  e.preventDefault();
+  userInteract();
+  const a=Math.abs(d);
   if (now-wheel.lastT>180||(wheel.lastDir&&dir!==wheel.lastDir)){ wheel.hist=[]; wheel.armed=true; }
   wheel.lastDir=dir; wheel.lastT=now;
   const prev=wheel.hist.length?wheel.hist[wheel.hist.length-1]:null;
@@ -954,6 +1101,8 @@ addEventListener('keydown',e=>{
     if (e.key==='Escape') closeCheckout();
     return;
   }
+  if (e.key==='Escape' && menuOpen){ setMenu(false,true); return; }
+  if (e.target.closest && e.target.closest('#collection')) return; // arrows scroll the collection rail natively
   if (e.key==='ArrowRight'){ userInteract(); go(current+1); }
   else if (e.key==='ArrowLeft'){ userInteract(); go(current-1); }
   else if (e.key==='b'||e.key==='B'){ addToBag(); }
@@ -962,9 +1111,95 @@ addEventListener('keydown',e=>{
 let tsX=0, tsY=0;
 addEventListener('touchstart',e=>{ tsX=e.touches[0].clientX; tsY=e.touches[0].clientY; },{passive:true});
 addEventListener('touchend',e=>{
+  if (e.target.closest && e.target.closest('#collection')) return; // swipes on the collection rail scroll it, not the wheel
   const dx=e.changedTouches[0].clientX-tsX, dy=e.changedTouches[0].clientY-tsY;
   if (Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ userInteract(); go(current+(dx<0?1:-1)); }
 },{passive:true});
+
+/* ================= MENU (hamburger) ================= */
+let menuOpen=false;
+function setMenu(open, focusBurger){
+  menuOpen=open;
+  burger.setAttribute('aria-expanded', open?'true':'false');
+  burger.setAttribute('aria-label', open?'Close menu':'Open menu');
+  menuEl.classList.toggle('open', open);
+  menuEl.hidden=!open;
+  if (open) $('menuCollection').focus();
+  else if (focusBurger) burger.focus();
+}
+function scrollToTop(){ window.scrollTo({top:0, behavior: reducedMotion?'auto':'smooth'}); }
+function scrollToCollection(){ ensureCollection(); $('collection').scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'start'}); }
+burger.addEventListener('click', ()=>{ userInteract(); setMenu(!menuOpen); });
+$('menuCollection').addEventListener('click', ()=>{ setMenu(false); scrollToCollection(); });
+$('menuHome').addEventListener('click', ()=>{ setMenu(false); scrollToTop(); });
+document.addEventListener('click', e=>{
+  if (!menuOpen) return;
+  if (e.target.closest('#menu') || e.target.closest('#burger')) return;
+  setMenu(false);
+});
+
+/* ================= OUR COLLECTION (rail below the hero) ================= */
+const isTote=b=>b.name.endsWith('Tote');
+let colFilter='all', colBuilt=false;
+/* The rail is built only when the section nears the viewport — its 11 lazy
+   thumbs would otherwise all load at boot (Chrome's lazy threshold reaches
+   below-fold content) and blow the ~369 KB initial-load budget. */
+function ensureCollection(){ if (!colBuilt){ colBuilt=true; buildCollection(); } }
+function initCollectionLazy(){
+  if ('IntersectionObserver' in window){
+    const io=new IntersectionObserver((entries)=>{
+      if (entries.some(e=>e.isIntersecting)){ io.disconnect(); ensureCollection(); }
+    }, {rootMargin:'0px 0px -1px 0px'}); /* -1px: the section top sits exactly at the viewport bottom at boot and must NOT count as intersecting */
+    io.observe($('collection'));
+  } else ensureCollection();
+}
+function colCatOf(bag){ return (isTote(bag)?'Tote':'Handbag')+' · '+(bag.cat.includes('Signature')?'Signature':'Everyday'); }
+function buildCollection(){
+  const frag=document.createDocumentFragment();
+  BAGS.forEach((bag,i)=>{
+    const card=document.createElement('button');
+    card.type='button'; card.className='col-card'; card.dataset.idx=i;
+    card.setAttribute('aria-label', bag.name+' — '+bag.code+' — select in the wheel');
+    const disc=document.createElement('div'); disc.className='disc';
+    const fit=document.createElement('div'); fit.className='fit'; fit.style.setProperty('--ar', bag.ar);
+    fit.appendChild(makePicture(bag,'thumb',true).pic);
+    disc.appendChild(fit); card.appendChild(disc);
+    const nm=document.createElement('div'); nm.className='cName'; nm.textContent=bag.name; card.appendChild(nm);
+    const cd=document.createElement('div'); cd.className='cCode'; cd.textContent=bag.code; card.appendChild(cd);
+    const ct=document.createElement('div'); ct.className='cCat'; ct.textContent=colCatOf(bag); card.appendChild(ct);
+    card.addEventListener('click', ()=>{ userInteract(); go(i); scrollToTop(); });
+    frag.appendChild(card);
+  });
+  colRail.appendChild(frag);
+  syncColSel(START);
+  updateColProgress();
+}
+function syncColSel(i){
+  colRail.querySelectorAll('.col-card').forEach((c,k)=>c.classList.toggle('col-sel', k===i));
+}
+function updateColProgress(){
+  const max=colRail.scrollWidth-colRail.clientWidth;
+  if (max<=0){ colProgThumb.style.width='100%'; colProgThumb.style.left='0%'; return; }
+  const w=Math.max(12, colRail.clientWidth/colRail.scrollWidth*100);
+  colProgThumb.style.width=w+'%';
+  colProgThumb.style.left=(colRail.scrollLeft/max*(100-w))+'%';
+}
+function setColFilter(cat, toggle){
+  ensureCollection();
+  if (toggle && colFilter===cat) cat='all';
+  colFilter=cat;
+  document.querySelectorAll('.col-catbtn').forEach(b=>b.setAttribute('aria-pressed', String(colFilter===b.dataset.cat)));
+  document.querySelectorAll('.col-grouplabel').forEach(l=>l.classList.toggle('on', colFilter==='all'||colFilter===l.dataset.group));
+  colRail.querySelectorAll('.col-card').forEach(card=>{
+    const bag=BAGS[+card.dataset.idx];
+    card.hidden=!(colFilter==='all' || (colFilter==='totes'?isTote(bag):!isTote(bag)));
+  });
+  colRail.scrollTo({left:0, behavior: reducedMotion?'auto':'smooth'});
+  updateColProgress();
+}
+document.querySelectorAll('.col-catbtn').forEach(b=>b.addEventListener('click', ()=>setColFilter(b.dataset.cat, true)));
+$('colShopLink').addEventListener('click', ()=>{ ensureCollection(); setColFilter('all', false); colRail.scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'nearest'}); });
+colRail.addEventListener('scroll', updateColProgress, {passive:true});
 
 /* ================= §8 HOVER PARALLAX + IDLE FLOAT ================= */
 let mx=0,my=0,tx=0,ty=0,introDone=false;
@@ -1021,6 +1256,7 @@ function landBag(){
   if (line) line.qty+=qty; else cart.set(current,{qty});
   qty=1; syncBuyBar();
   syncBagUI();
+  if (checkoutOpen) renderCart(); // FIX: drawer opened mid-flight must refresh when the item lands
   const pop=badge.animate([{scale:0},{scale:1.35,offset:.55},{scale:1}],{duration:480,fill:'forwards'});
   pop.onfinish=()=>{ badge.style.scale='1'; pop.cancel(); };
   $('actB').querySelector('.key').animate(
@@ -1072,6 +1308,7 @@ coItems.addEventListener('click',e=>{
 });
 function openCheckout(){
   userInteract();
+  if (menuOpen) setMenu(false);
   checkoutOpen=true;
   renderCart();
   coBackdrop.hidden=false; coDrawer.hidden=false;
@@ -1173,7 +1410,7 @@ function startIntro(){
     introDone=true; startAutoplay(); preloadNeighbours(); return;
   }
   const anims=[];
-  const letters=[...giant.querySelectorAll('.ch')];
+  const letters=giantLetters();
   letters.forEach((ch,k)=>{ anims.push(ch.animate([{transform:'translateY(105%)'},{transform:'translateY(0)'}],
     {duration:1000,delay:120+k*45,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})); });
   anims.push(bagFloat.animate([
@@ -1191,6 +1428,7 @@ function startIntro(){
   anims.push(...fadeUp([document.querySelector('.buybar')],1080,14));
   anims.push(...fadeUp([...document.querySelectorAll('.act')],1120,10,70));
   anims.push(...fadeUp([document.querySelector('.bagBtn')],1180,10));
+  anims.push(...fadeUp([document.querySelector('.burger')],1180,10));
   const pops=[$('prevBtn'),...track.querySelectorAll('.thumb'),$('nextBtn')];
   pops.forEach((el,k)=>{ anims.push(el.animate([{opacity:0,scale:.55},{opacity:1,scale:1}],
     {duration:700,delay:760+k*55,easing:'cubic-bezier(.34,1.56,.64,1)',fill:'backwards'})); });
@@ -1206,7 +1444,7 @@ function startIntro(){
 }
 
 /* ================= BOOT ================= */
-buildLayers(); buildThumbs(); setAvatar(START); buildGiant(BAGS[START].giant,false);
+buildLayers(); buildThumbs(); initCollectionLazy(); buildGiant(BAGS[START].giant,false);
 setTheme(START); syncBuyBar(); syncBagUI();
 slideRail(START,true); slidePill(START,true);
 document.title=BAGS[START].name+' — ZUNIA';
@@ -1220,7 +1458,7 @@ setTimeout(()=>startIntro(),4000); // failsafe
 let rzT;
 addEventListener('resize',()=>{
   clearTimeout(rzT);
-  rzT=setTimeout(()=>{ computeGk(BAGS[current].giant); slideRail(current,true); slidePill(current,true); },150);
+  rzT=setTimeout(()=>{ computeGk(BAGS[current].giant); slideRail(current,true); slidePill(current,true); updateColProgress(); },150);
 });
 </script>
 </body>
