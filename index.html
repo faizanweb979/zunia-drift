@@ -521,6 +521,28 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .co-drawer.open{transform:translateY(0)}
 }
 
+/* ============ SAVED BAGS (panel — same drawer language as the checkout drawer) ============
+   Reuses the checkout classes (.co-backdrop/.co-drawer/.co-head/.co-body/
+   .co-card/.co-line/.co-thumb/.co-empty/.co-ghost) so the panel looks and
+   behaves like the bag drawer; .sv-* only overrides the stacking (below the
+   checkout drawer, so Order → checkout slides in on top) and adds the
+   row-specific controls. */
+.sv-backdrop{z-index:85}
+.sv-drawer{z-index:95}
+.sv-row{cursor:pointer}
+.sv-row:focus-visible{outline:2px solid var(--tip);outline-offset:2px}
+.sv-order{
+  margin-top:8px;display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:10px 18px;border-radius:999px;
+  background:var(--esp);color:var(--gold);font-size:13px;font-weight:800;letter-spacing:.04em;
+}
+.sv-order:active{transform:translateY(1px)}
+.sv-unsave{
+  width:44px;height:44px;flex:none;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--burnt);
+}
+.sv-unsave svg{width:26px;height:26px;fill:var(--burnt);stroke:var(--burnt)}
+
 /* ============ OUR COLLECTION (hanging rail, adapted from ZUNIA landing #rail-section) ============
    Fixed cream palette from the landing page (proven readable). A visible
    sagging gold rail cord (SVG, drawn in JS across the track) with the bags
@@ -882,6 +904,25 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   </div>
 </aside>
 
+<!-- SAVED BAGS (same drawer language as the checkout drawer above) -->
+<div class="co-backdrop sv-backdrop" id="svBackdrop" hidden></div>
+<aside class="co-drawer sv-drawer" id="svDrawer" hidden aria-label="Saved bags">
+  <div class="co-head">
+    <h2>SAVED <span>BAGS</span></h2>
+    <button class="co-close" id="svClose" aria-label="Close saved bags">✕</button>
+  </div>
+  <div class="co-body">
+    <div id="svItems"></div>
+    <div id="svEmpty" hidden>
+      <div class="co-card co-empty">
+        <div class="big">No saved bags yet</div>
+        <p>Tap a heart on any bag to save it.</p>
+      </div>
+      <button class="co-ghost" id="svEmptyClose" type="button">Back to the bags</button>
+    </div>
+  </div>
+</aside>
+
 <script>
 'use strict';
 /* ================= §3 THEMES — derived from each bag's sampled avg colour ================= */
@@ -1164,6 +1205,9 @@ function syncBuyBar(){
   savedCountEl.textContent=n; savedCountEl.hidden=n===0;
   savedBtn.classList.toggle('has-saved', n>0);
   savedBtn.setAttribute('aria-label', n>0?('Saved bags ('+n+')'):'Saved bags');
+  /* Saved Bags panel open: re-render its rows so a change made anywhere
+     (panel heart, rail heart, hero heart) shows immediately */
+  if (typeof savedOpen!=='undefined' && savedOpen) renderSaved();
 }
 function toggleWishlist(){
   userInteract();
@@ -1270,6 +1314,7 @@ function requestStep(dir){
 function step(dir){ go(current+dir); }
 addEventListener('wheel',e=>{
   if (typeof checkoutOpen!=='undefined' && checkoutOpen) return; // let the drawer scroll
+  if (typeof savedOpen!=='undefined' && savedOpen) return; // same for the Saved Bags panel
   if (isMobile()) return; // small layout scrolls instead
   if (e.target.closest && e.target.closest('#collection')) return; // the collection scrolls natively
   if (window.scrollY>0) return; // page is scrolled — let it scroll naturally
@@ -1318,6 +1363,10 @@ addEventListener('keydown',e=>{
     if (e.key==='Escape') closeCheckout();
     return;
   }
+  if (typeof savedOpen!=='undefined' && savedOpen){
+    if (e.key==='Escape') closeSaved();
+    return; // panel open: swallow the wheel shortcuts like the checkout drawer does
+  }
   if (e.key==='Escape' && menuOpen){ setMenu(false,true); return; }
   if (e.target.closest && e.target.closest('#collection')) return; // arrows scroll the collection rail natively
   if (e.key==='ArrowRight'){ userInteract(); go(current+1); }
@@ -1365,14 +1414,11 @@ function navToCollection(cat){
 document.querySelectorAll('.hdrNav a').forEach(a=>a.addEventListener('click', e=>{
   e.preventDefault(); userInteract(); navToCollection(a.dataset.nav);
 }));
-/* header "Saved bags" heart: jumps the wheel to the first saved bag (same
-   wishlist state as the buy-bar heart — no second system) */
-savedBtn.addEventListener('click', ()=>{
-  userInteract();
-  if (wishlist.size===0){ scrollToTop(); return; }
-  const first=[...wishlist].sort((a,b)=>a-b)[0];
-  go(first); scrollToTop();
-});
+/* header "Saved bags" heart: opens the Saved Bags panel (same wishlist
+   state as the buy-bar heart — no second system). The old behaviour (jump
+   the wheel to the first saved bag) is replaced by the panel; tapping a row
+   inside the panel is now how you jump to a bag. */
+savedBtn.addEventListener('click', openSaved);
 document.addEventListener('click', e=>{
   if (!menuOpen) return;
   if (e.target.closest('#menu') || e.target.closest('#burger')) return;
@@ -1774,6 +1820,7 @@ coDrawer.addEventListener('keydown', e=>{
    element is removed by a re-render), pull it back to the close button */
 document.addEventListener('focusin', e=>{
   if (checkoutOpen && !coDrawer.hidden && !coDrawer.contains(e.target)) $('coClose').focus();
+  else if (typeof savedOpen!=='undefined' && savedOpen && !svDrawer.hidden && !svDrawer.contains(e.target)) $('svClose').focus();
 });
 $('bagBtn').addEventListener('click',openCheckout);
 $('coClose').addEventListener('click',closeCheckout);
@@ -1859,6 +1906,109 @@ function clearCheckoutForm(){ /* P2-5 (A3/C3): only called on a completed order 
 function resetBag(){
   cart.clear(); qty=1; syncBuyBar(); syncBagUI();
 }
+
+/* ================= §9c SAVED BAGS (panel — same drawer language as checkout) =================
+   Reuses the wishlist Set + WISH_KEY localStorage from §6 — no second system.
+   Header "Saved bags" opens this panel (empty state included); a row tap
+   jumps the wheel to that bag; the heart removes it; Order adds that bag to
+   the cart and opens the checkout drawer for it. */
+let savedOpen=false, svCloseTimer=null, lastSvOpener=null;
+const svDrawer=$('svDrawer'), svBackdrop=$('svBackdrop'), svItems=$('svItems');
+function renderSaved(){
+  const ids=[...wishlist].sort((a,b)=>a-b);
+  $('svEmpty').hidden=ids.length>0;
+  svItems.innerHTML=ids.map(idx=>{
+    const bag=BAGS[idx];
+    return '<div class="co-card co-line sv-row" data-idx="'+idx+'" tabindex="0" role="button" aria-label="'+bag.name+', '+bag.code+' — show in the wheel">'
+      +'<div class="co-thumb"><div class="fit" style="--ar:'+bag.ar+'"><picture><source type="image/avif" srcset="images/'+bag.file+'-320.avif"><source type="image/webp" srcset="images/'+bag.file+'-320.webp"><img alt="'+bag.name+'" src="images/'+bag.file+'-320.webp" loading="lazy" decoding="async"></picture></div></div>'
+      +'<div class="co-info"><div class="co-model">'+bag.name+'</div><div class="co-cw">'+bag.code+'</div>'
+      +'<button type="button" class="sv-order" data-act="order">Order</button></div>'
+      +'<div class="co-lineRight"><button type="button" class="sv-unsave" data-act="unsave" aria-label="Remove '+bag.name+' from saved bags" aria-pressed="true"><svg><use href="#ic-heart"/></svg></button></div>'
+      +'</div>';
+  }).join('');
+}
+function openSaved(){
+  userInteract();
+  if (menuOpen) setMenu(false);
+  if (checkoutOpen) closeCheckout(); /* cannot happen via the header, but never stack the two drawers */
+  lastSvOpener=document.activeElement;
+  if (svCloseTimer){ clearTimeout(svCloseTimer); svCloseTimer=null; } /* same C1 race guard as the checkout drawer */
+  savedOpen=true;
+  renderSaved();
+  svBackdrop.classList.remove('open'); svDrawer.classList.remove('open');
+  svBackdrop.hidden=false; svDrawer.hidden=false;
+  requestAnimationFrame(()=>{ if (!savedOpen) return; svBackdrop.classList.add('open'); svDrawer.classList.add('open'); });
+  document.body.style.overflow='hidden';
+  $('svClose').focus();
+}
+function closeSaved(){
+  if (!savedOpen) return;
+  savedOpen=false;
+  svBackdrop.classList.remove('open'); svDrawer.classList.remove('open');
+  document.body.style.overflow='';
+  if (svCloseTimer) clearTimeout(svCloseTimer);
+  svCloseTimer=setTimeout(()=>{ svCloseTimer=null; if (savedOpen) return; svBackdrop.classList.remove('open'); svDrawer.classList.remove('open'); svBackdrop.hidden=true; svDrawer.hidden=true; },380);
+  if (lastSvOpener && document.contains(lastSvOpener)){ lastSvOpener.focus(); lastSvOpener=null; }
+}
+function jumpToSaved(idx){
+  closeSaved();
+  userInteract();
+  go(idx); scrollToTop();
+}
+function orderSaved(idx){
+  /* add that bag to the cart (same cap as landBag) and open checkout for it */
+  closeSaved();
+  userInteract();
+  const line=cart.get(idx);
+  if (line) line.qty=Math.min(9,line.qty+1); else cart.set(idx,{qty:1});
+  syncBagUI();
+  go(idx); scrollToTop();
+  openCheckout();
+}
+svItems.addEventListener('click', e=>{
+  const row=e.target.closest('.sv-row'); if (!row) return;
+  const idx=+row.dataset.idx;
+  const btn=e.target.closest('button[data-act]');
+  if (btn && btn.dataset.act==='unsave'){
+    userInteract();
+    wishlist.delete(idx);
+    saveWishlist();
+    syncBuyBar(); syncColFav(); /* syncBuyBar re-renders the panel while it is open */
+    /* the removed row's button is gone with the re-render — keep focus
+       inside the panel (next row's heart, else the close button) */
+    if (!svDrawer.contains(document.activeElement)){
+      (svItems.querySelector('.sv-unsave')||$('svClose')).focus();
+    }
+    return;
+  }
+  if (btn && btn.dataset.act==='order'){ orderSaved(idx); return; }
+  jumpToSaved(idx);
+});
+/* keyboard: Enter / Space on a row jumps to that bag (buttons handle their own keys) */
+svItems.addEventListener('keydown', e=>{
+  if (e.key!=='Enter' && e.key!==' ') return;
+  if (e.target.closest('button')) return;
+  const row=e.target.closest('.sv-row'); if (!row) return;
+  e.preventDefault();
+  jumpToSaved(+row.dataset.idx);
+});
+/* Tab / Shift+Tab cycle inside the panel while it is open — same trap as the
+   checkout drawer (B4/C2) */
+function svFocusables(){
+  return [...svDrawer.querySelectorAll('button, a[href], input, textarea, select, [tabindex]:not([tabindex="-1"])')]
+    .filter(el=>!el.disabled && el.getClientRects().length && !el.closest('[hidden]'));
+}
+svDrawer.addEventListener('keydown', e=>{
+  if (e.key!=='Tab' || !savedOpen) return;
+  const f=svFocusables();
+  if (!f.length) return;
+  const first=f[0], last=f[f.length-1];
+  if (e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+});
+$('svClose').addEventListener('click',closeSaved);
+svBackdrop.addEventListener('click',closeSaved);
+$('svEmptyClose').addEventListener('click',closeSaved);
 
 /* ================= §10 LOAD INTRO ================= */
 let introStarted=false;
