@@ -127,7 +127,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 
 /* ============ 2. PRODUCT PANEL ============ */
 .prod{display:flex;flex-direction:column;align-items:flex-end;z-index:4;text-align:right}
-.prod .handbagsLabel{font-size:calc(38*var(--u));font-weight:900;letter-spacing:-.005em;color:var(--pale);line-height:1}
+.prod .handbagsLabel{font-size:calc(38*var(--u));font-weight:900;letter-spacing:-.005em;color:var(--label);line-height:1} /* P2-2 (bug-hunt fix): was var(--pale) — near-white on light themes, contrast ~1.2-1.7. --label is the per-bag theme ink darkened to L10 on light bags / white on dark bags, so the label clears WCAG AA 4.5 against both --bgA and --bgB on all 11 themes at the same size/place. */
 .prod .plist{margin-top:calc(26*var(--u));width:calc(320*var(--u))}
 .prod .headRow{display:flex;align-items:center;justify-content:flex-end;gap:calc(12*var(--u))}
 .prod .headRow .hexWrap{width:calc(64*var(--u));height:calc(71*var(--u))}
@@ -182,14 +182,26 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 
 /* ============ 6. SELECTOR ============ */
 .sel{display:flex;align-items:flex-start;gap:calc(26*var(--u));z-index:3}
+/* P2-4 (bug-hunt fix): hit area >=44px while the visible circle stays --as —
+   the button box grows to 44px (symmetric negative margin keeps its layout
+   footprint and centre), the white circle + shadow live on ::before at the
+   old size; the chevron is sized off --as so it does not grow with the box. */
 .arrow{
-  width:calc(38*var(--u));height:calc(38*var(--u));border-radius:50%;background:#fff;flex:none;
+  --as:calc(38*var(--u));
+  position:relative;isolation:isolate;
+  width:max(44px,var(--as));height:max(44px,var(--as));
+  margin:calc((var(--as) - max(44px,var(--as)))/2);
+  border-radius:50%;flex:none;
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 calc(4*var(--u)) calc(14*var(--u)) color-mix(in srgb,var(--sh) 16%,transparent);
   transition:transform .35s cubic-bezier(.34,1.56,.64,1);
 }
+.arrow::before{
+  content:'';position:absolute;inset:0;margin:auto;z-index:-1;
+  width:var(--as);height:var(--as);border-radius:50%;background:#fff;
+  box-shadow:0 calc(4*var(--u)) calc(14*var(--u)) color-mix(in srgb,var(--sh) 16%,transparent);
+}
 .arrow:hover{transform:scale(1.1)}
-.arrow svg{width:42%;height:42%;color:var(--keyInk)}
+.arrow svg{width:calc(.42*var(--as));height:calc(.42*var(--as));color:var(--keyInk)}
 .rail{
   position:relative;width:calc(480*var(--u));
   padding:calc(48*var(--u)) calc(18*var(--u)) calc(36*var(--u));
@@ -250,8 +262,20 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   box-shadow:0 calc(3*var(--u)) calc(10*var(--u)) color-mix(in srgb,var(--sh) 14%,transparent);
 }
 .qty button{
-  width:calc(30*var(--u));height:calc(30*var(--u));border-radius:50%;background:var(--esp);color:var(--gold);
+  --as:calc(30*var(--u));
+  position:relative;isolation:isolate;
+  width:max(44px,var(--as));height:max(44px,var(--as));
+  margin:calc((var(--as) - max(44px,var(--as)))/2);
+  border-radius:50%;color:var(--gold);
   font-weight:900;font-size:calc(17*var(--u));line-height:1;display:flex;align-items:center;justify-content:center;
+}
+/* P2-4 (bug-hunt fix): visible 30u disc on ::before; the button box is 44px.
+   No box-shadow on this control, but ::before keeps the disc pixel-identical
+   (background-clip would shift it by the padding). z-index:-1 + isolate keeps
+   the +/- glyph above the disc. */
+.qty button::before{
+  content:'';position:absolute;inset:0;margin:auto;z-index:-1;
+  width:var(--as);height:var(--as);border-radius:50%;background:var(--esp);
 }
 .qty .qv{font-weight:800;font-size:calc(17*var(--u));min-width:calc(18*var(--u));text-align:center;color:var(--keyInk)}
 .addBtn{
@@ -283,8 +307,13 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 
 /* ============ CHECKOUT (bag drawer — COD, price on request, no totals) ============ */
 .bagBtn{
+  --kb:calc(40*var(--u)); /* icon-key height: the button's natural height */
   display:flex;align-items:center;gap:calc(10*var(--u));flex:none;
   font-size:calc(17*var(--u));font-weight:700;color:#3E3A3C;white-space:nowrap;
+  /* P2-4 (bug-hunt fix): hit height >=44px, transparent; the symmetric
+     negative margin keeps the layout footprint at --kb so the header does
+     not grow or shift. */
+  min-height:44px;margin-block:min(0px,calc((var(--kb) - 44px)/2));
 }
 .bagBtn .key{
   width:calc(40*var(--u));height:calc(40*var(--u));border-radius:50%;background:#fff;flex:none;
@@ -303,10 +332,20 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .bagBtn .count[hidden]{display:none}
 
 /* ============ HAMBURGER + MENU (fixed header chrome; re-themes with the bag) ============ */
+/* P2-4 (bug-hunt fix): hit area >=44px while the visible circle stays --as —
+   same pattern as .arrow: 44px box, symmetric negative margin keeps the
+   layout footprint and centre, white circle + shadow on ::before. */
 .burger{
-  position:static;flex:none;
-  width:calc(38*var(--u));height:calc(38*var(--u));border-radius:50%;background:#fff;
+  --as:calc(38*var(--u));
+  position:relative;isolation:isolate;flex:none;
+  width:max(44px,var(--as));height:max(44px,var(--as));
+  margin:calc((var(--as) - max(44px,var(--as)))/2);
+  border-radius:50%;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(4*var(--u));
+}
+.burger::before{
+  content:'';position:absolute;inset:0;margin:auto;z-index:-1;
+  width:var(--as);height:var(--as);border-radius:50%;background:#fff;
   box-shadow:0 calc(3*var(--u)) calc(10*var(--u)) color-mix(in srgb,var(--sh) 14%,transparent);
 }
 .burger span{display:block;width:calc(18*var(--u));height:calc(2.4*var(--u));border-radius:calc(2*var(--u));background:var(--keyInk);transition:transform .3s ease,opacity .2s ease}
@@ -452,6 +491,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   -webkit-overflow-scrolling:touch;cursor:grab;
 }
 .col-railzone:focus-visible{outline:2px solid #B08D57;outline-offset:4px}
+.col-railzone.dragging{cursor:grabbing;user-select:none} /* P2-3: mouse-drag state */
 .col-railtrack{position:relative;height:100%}
 .col-railsvg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .col-grouplabel{
@@ -499,7 +539,13 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .col-foot-right{text-align:right}
 .col-copy{font-size:calc(16*var(--u));line-height:1.5;color:#6E6258;font-weight:600}
 .col-shop-link{
-  display:inline-flex;align-items:center;gap:calc(8*var(--u));margin-top:calc(14*var(--u));
+  display:inline-flex;align-items:center;gap:calc(8*var(--u));
+  /* P2-4 (bug-hunt fix): hit height >=44px. The extra height is transparent
+     padding ABOVE the text (margin-top compensates by the same amount), so
+     the text and its underline stay pixel-identical and the layout below
+     does not move; the hit box just reaches up over the copy's last line,
+     which is not interactive. */
+  margin-top:calc(14*var(--u) - 26px);padding-top:26px;
   font-size:calc(15*var(--u));font-weight:800;color:#A34A2E;letter-spacing:.02em;
   border-bottom:2px solid #A34A2E;padding-bottom:calc(2*var(--u));
 }
@@ -548,14 +594,14 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .buybar{order:6;flex-wrap:wrap;gap:calc(8*var(--u))}
   .buybar .addBtn{flex:1;padding:0 calc(14*var(--u))}
   /* Bag + burger live inside the white header bar now (no fixed overlay) */
-  .bagBtn{font-size:calc(14*var(--u));gap:calc(6*var(--u))}
+  .bagBtn{--kb:calc(34*var(--u));font-size:calc(14*var(--u));gap:calc(6*var(--u))}
   .bagBtn .key{width:calc(34*var(--u));height:calc(34*var(--u))}
   /* stage grows with content on small screens (desktop height:100svh must not clip it) */
   .stage{height:auto}
   /* selector row must fit the viewport: smaller arrows + gap (was 426u > content width, first thumb clipped) */
   .sel{gap:calc(10*var(--u))}
-  .arrow{width:calc(30*var(--u));height:calc(30*var(--u))}
-  .hdrBar .burger{width:calc(34*var(--u));height:calc(34*var(--u))}
+  .arrow{--as:calc(30*var(--u))}
+  .hdrBar .burger{--as:calc(34*var(--u))}
   .stage>.menu{position:fixed;top:calc(56*var(--u));right:calc(14*var(--u));width:min(280px,calc(100vw - 28px))}
   /* collection on small screens */
   .collection{padding:calc(40*var(--u)) calc(20*var(--u)) calc(44*var(--u))}
@@ -799,12 +845,19 @@ function themeFor(bag){
     disc: H(h,22,94),
     keyInk:'#241812',
     hexS: dark?H(h,45,9):H(h,s*0.6,13),
+    /* label: the HANDBAGS eyebrow must clear WCAG AA (4.5) against BOTH
+       --bgA and --bgB on every theme. Plain theme ink falls short on the
+       mid-tone light bags (Grey/Daisy/Taupe ≈4.3 vs bgA) and on Black
+       Floral's lighter bgB (≈4.0), so the label uses the same ink hue
+       darkened to L10 on light bags and lifted to white on dark bags —
+       visually the same dark-ink / pale-cream label, just past the bar. */
+    label: dark?H(38,40,100):H(h,Math.max(28,s*0.7),10),
     /* tonal giant: white is invisible on ivory/blush, so the giant is a deeper
        tint of the theme on light bags and near-white on dark bags */
     giant:dark?H(h,30,80):H(h,s*0.75,Math.max(28,l-28))
   };
 }
-const THEME_KEYS=['bgA','bgB','bgDeep','glow','ink','sub','esp','gold','burnt','tip','pale','sh','disc','keyInk','hexS','giant'];
+const THEME_KEYS=['bgA','bgB','bgDeep','glow','ink','sub','esp','gold','burnt','tip','pale','sh','disc','keyInk','hexS','giant','label'];
 
 /* ================= §4 BAG DATA — the 11 real ZUNIA bags (landing.html BAGS array) =================
    Order: flagship first, then code order. Images are transparent RGBA cutouts in images/.
@@ -1006,6 +1059,25 @@ const giantLetters=()=>[...giant.querySelectorAll('.ch')];
 let current=START, busy=false, queued=null, swapToken=0;
 let qty=1;
 const wishlist=new Set();
+/* P2-1 (bug-hunt fix): the wishlist was in-memory only, so a reload wiped
+   it. Persist the saved bag indices in localStorage under a Drift-specific
+   key (NOT the landing site's zunia:favs:v1 — different site, different
+   shape) and restore them at boot, before the first syncBuyBar() renders
+   the hero heart / rail hearts / header badge. Storage failures (private
+   mode, disabled cookies) degrade silently to in-memory behaviour. */
+const WISH_KEY='zunia-drift:wishlist:v1';
+function saveWishlist(){
+  try{ localStorage.setItem(WISH_KEY, JSON.stringify([...wishlist])); }catch(e){}
+}
+(function restoreWishlist(){
+  try{
+    const raw=localStorage.getItem(WISH_KEY);
+    if (!raw) return;
+    const arr=JSON.parse(raw);
+    if (!Array.isArray(arr)) return;
+    arr.forEach(i=>{ if (Number.isInteger(i)&&i>=0&&i<BAGS.length) wishlist.add(i); });
+  }catch(e){}
+})();
 function syncBuyBar(){
   qtyVal.textContent=qty;
   wishBtn.classList.toggle('active', wishlist.has(current));
@@ -1021,6 +1093,7 @@ function syncBuyBar(){
 function toggleWishlist(){
   userInteract();
   if (wishlist.has(current)) wishlist.delete(current); else wishlist.add(current);
+  saveWishlist(); /* P2-1 */
   syncBuyBar(); syncColFav();
 }
 function swapGiant(lines){
@@ -1354,6 +1427,7 @@ function buildCollection(){
 function toggleFav(idx){
   userInteract();
   if (wishlist.has(idx)) wishlist.delete(idx); else wishlist.add(idx);
+  saveWishlist(); /* P2-1 */
   syncBuyBar(); syncColFav();
 }
 function syncColFav(){
@@ -1397,6 +1471,40 @@ colRail.addEventListener('wheel', e=>{
   e.preventDefault();
   colRail.scrollLeft=next;
 },{passive:false});
+
+/* P2-3 (bug-hunt fix): mouse drag scrolls the rail sideways. Touch keeps its
+   native swipe (pointerType touch is ignored here); wheel, keyboard and the
+   progress thumb are untouched. A press without a real drag (>4px) is still
+   a click, so rail hearts and bag clicks keep working: the capture-phase
+   click listener swallows only the click that ends a genuine drag. */
+let railDrag=null, railDragMoved=false, railSuppressClick=false;
+colRail.addEventListener('dragstart', e=>e.preventDefault()); /* no native image drag */
+colRail.addEventListener('pointerdown', e=>{
+  if (e.pointerType==='touch'||e.button!==0) return;
+  railDrag={x:e.clientX, left:colRail.scrollLeft};
+  railDragMoved=false; railSuppressClick=false;
+  colRail.classList.add('dragging');
+});
+addEventListener('pointermove', e=>{
+  if (!railDrag) return;
+  const dx=e.clientX-railDrag.x;
+  if (Math.abs(dx)>4) railDragMoved=true;
+  if (railDragMoved) colRail.scrollLeft=railDrag.left-dx;
+}, {passive:true});
+function endRailDrag(){
+  if (!railDrag) return;
+  if (railDragMoved){
+    railSuppressClick=true;
+    setTimeout(()=>{ railSuppressClick=false; }, 120);
+  }
+  railDrag=null;
+  colRail.classList.remove('dragging');
+}
+addEventListener('pointerup', endRailDrag);
+addEventListener('pointercancel', endRailDrag);
+colRail.addEventListener('click', e=>{
+  if (railSuppressClick){ e.preventDefault(); e.stopPropagation(); railSuppressClick=false; }
+}, true);
 
 /* ================= §8 HOVER PARALLAX + IDLE FLOAT ================= */
 let mx=0,my=0,tx=0,ty=0,introDone=false;
