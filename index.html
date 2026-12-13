@@ -102,19 +102,25 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   background:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
   padding:0 calc(46*var(--u));box-shadow:0 1px 0 rgba(62,47,47,.08);
 }
-.brand{justify-self:start;display:block;width:calc(160*var(--u));flex:none}
+.brand{justify-self:start;display:flex;align-items:center;min-height:44px;margin-block:-1px;width:calc(160*var(--u));flex:none} /* P2-5 (bug-hunt fix): hit height >=44px (was 42px on phones, 37px on short desktop); the -1px vertical margins keep the layout footprint at the old 42px so the in-flow mobile header does not grow and push the hero down 2px — the 42px lockup stays centred in its 44px box at the same spot */
 .brand img{display:block;width:100%;height:auto}
 .brand:focus-visible{outline:calc(2*var(--u)) solid #B08D57;outline-offset:calc(3*var(--u))}
 .hdrNav{display:flex;gap:calc(36*var(--u))}
 .hdrNav a{
   font-size:calc(15*var(--u));font-weight:500;letter-spacing:.14em;text-transform:uppercase;
   color:#A79B8E;text-decoration:none;padding:15px 0;transition:color .25s;white-space:nowrap;
+  min-height:44px;min-width:44px; /* P2-5 (bug-hunt fix): 43px tall on short desktop / 150% zoom — the box grows downward, the text stays on its 15px padding; min-width covers the short "Totes" link (41px wide at 1440x600) */
 }
 .hdrNav a:hover,.hdrNav a.on{color:#3E3A3C}
 .hdrRight{justify-self:end;display:flex;align-items:center;gap:calc(16*var(--u))}
 .savedBtn{
   position:relative;display:flex;align-items:center;justify-content:center;
-  width:calc(44*var(--u));height:calc(44*var(--u));color:#3E3A3C;flex:none;
+  /* P2-5 (bug-hunt fix): hit area >=44px at any --u (36.3px at 390, 29.3px on
+     short desktop); the symmetric negative margin keeps the layout footprint
+     at the old size, the 28px heart stays centred. */
+  width:max(44px,calc(44*var(--u)));height:max(44px,calc(44*var(--u)));
+  margin:calc((44*var(--u) - max(44px,calc(44*var(--u))))/2);
+  color:#3E3A3C;flex:none;
 }
 .savedBtn svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6}
 .savedBtn.has-saved svg{fill:#d8a7a0;stroke:#b98179}
@@ -211,9 +217,15 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   mask-image:linear-gradient(90deg,transparent 0,#000 calc(18*var(--u)),#000 calc(100% - 18*var(--u)),transparent);
 }
 .track{display:flex;gap:calc(22*var(--u));width:max-content;transition:transform .9s cubic-bezier(.22,1,.36,1);position:relative;z-index:1}
-.thumb{position:relative;width:calc(64*var(--u));height:calc(64*var(--u));flex:none;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+/* P2-5 (bug-hunt fix): hit area >=44px at any --u (41.7px at 390, 30.4px at
+   320, 42.7px on short desktop) while the visible disc stays 64u — same
+   pattern as .arrow: the button box grows to 44px, the symmetric negative
+   margin keeps its layout footprint AND centre, so the slideRail/pill maths
+   (which use the 64u layout constants, not the DOM box) stay exact. The disc
+   is a fixed 64u child centred in the box. */
+.thumb{position:relative;width:max(44px,calc(64*var(--u)));height:max(44px,calc(64*var(--u)));margin:calc((64*var(--u) - max(44px,calc(64*var(--u))))/2);display:flex;align-items:center;justify-content:center;flex:none;transition:transform .7s cubic-bezier(.22,1,.36,1)}
 .thumb .disc{
-  width:100%;height:100%;border-radius:50%;background:var(--disc);
+  width:calc(64*var(--u));height:calc(64*var(--u));border-radius:50%;background:var(--disc);
   border:calc(4*var(--u)) solid #fff;
   box-shadow:0 calc(6*var(--u)) calc(16*var(--u)) color-mix(in srgb,var(--sh) 16%,transparent);
   display:flex;align-items:center;justify-content:center;
@@ -247,14 +259,27 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 
 /* ============ 8. BUY BAR (replaces the shipping bar — NO prices anywhere) ============ */
 .buybar{display:flex;align-items:center;gap:calc(14*var(--u));z-index:4}
+/* P2-5 (bug-hunt fix): hit area >=44px at any --u (41.7px at 390, 30.4px at
+   320) while the visible white circle stays 46u — same pattern as .arrow:
+   the button box grows to 44px (symmetric negative margin keeps its layout
+   footprint), the circle + shadow live on ::before at the old size, and the
+   heart is sized off --as so it does not grow with the box. */
 .wishBtn{
-  width:calc(46*var(--u));height:calc(46*var(--u));border-radius:50%;background:#fff;flex:none;
+  --as:calc(46*var(--u));
+  position:relative;isolation:isolate;
+  width:max(44px,var(--as));height:max(44px,var(--as));
+  margin:calc((var(--as) - max(44px,var(--as)))/2);
+  border-radius:50%;flex:none;
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 calc(3*var(--u)) calc(10*var(--u)) color-mix(in srgb,var(--sh) 14%,transparent);
   transition:transform .35s cubic-bezier(.34,1.56,.64,1);
 }
+.wishBtn::before{
+  content:'';position:absolute;inset:0;margin:auto;z-index:-1;
+  width:var(--as);height:var(--as);border-radius:50%;background:#fff;
+  box-shadow:0 calc(3*var(--u)) calc(10*var(--u)) color-mix(in srgb,var(--sh) 14%,transparent);
+}
 .wishBtn:hover{transform:scale(1.1)}
-.wishBtn svg{width:52%;height:52%;color:var(--keyInk);fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.wishBtn svg{width:calc(.52*var(--as));height:calc(.52*var(--as));color:var(--keyInk);fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .wishBtn.active svg{fill:var(--burnt);stroke:var(--burnt)}
 .qty{
   display:flex;align-items:center;gap:calc(10*var(--u));flex:none;
@@ -278,15 +303,28 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   width:var(--as);height:var(--as);border-radius:50%;background:var(--esp);
 }
 .qty .qv{font-weight:800;font-size:calc(17*var(--u));min-width:calc(18*var(--u));text-align:center;color:var(--keyInk)}
+/* P2-5 (bug-hunt fix): hit height >=44px at any --u (41.7px at 390, 30.4px
+   at 320) while the visible pill stays 46u tall — the background + shadow
+   move to ::before at the old size (a taller button would visibly fatten
+   the pill), the symmetric negative margin keeps the layout footprint, and
+   the label stays centred on the same centre line. */
 .addBtn{
-  flex:none;height:calc(46*var(--u));padding:0 calc(26*var(--u));border-radius:calc(23*var(--u));
-  background:var(--esp);color:var(--gold);
+  position:relative;isolation:isolate;
+  flex:none;height:calc(46*var(--u));min-height:44px;
+  margin-block:min(0px,calc((46*var(--u) - 44px)/2));
+  padding:0 calc(26*var(--u));border-radius:calc(23*var(--u));
+  color:var(--gold);
   font-size:calc(16*var(--u));font-weight:900;letter-spacing:.04em;white-space:nowrap;
-  box-shadow:0 calc(3*var(--u)) 0 color-mix(in srgb,var(--tip) 60%,transparent);
   transition:transform .35s cubic-bezier(.34,1.56,.64,1);
 }
+.addBtn::before{
+  content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:-1;
+  width:100%;height:calc(46*var(--u));border-radius:calc(23*var(--u));background:var(--esp);
+  box-shadow:0 calc(3*var(--u)) 0 color-mix(in srgb,var(--tip) 60%,transparent);
+}
 .addBtn:hover{transform:scale(1.04)}
-.addBtn:active{transform:translateY(2px);box-shadow:none}
+.addBtn:active{transform:translateY(2px)}
+.addBtn:active::before{box-shadow:none}
 
 /* ============ 9. ACTIONS — REMOVED 2026-12-12 (duplicate Wishlist / Add to bag
    buttons at the right; the buy bar below is the only set) ============ */
@@ -314,6 +352,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
      negative margin keeps the layout footprint at --kb so the header does
      not grow or shift. */
   min-height:44px;margin-block:min(0px,calc((var(--kb) - 44px)/2));
+  min-width:44px; /* P2-5 (bug-hunt fix): 43.4px wide at 320 — the extra 0.6px is transparent, the key + label do not move */
 }
 .bagBtn .key{
   width:calc(40*var(--u));height:calc(40*var(--u));border-radius:50%;background:#fff;flex:none;
@@ -364,7 +403,12 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .menu[hidden]{display:none}
 .menu button{
   display:block;width:100%;text-align:left;
-  padding:calc(12*var(--u)) calc(14*var(--u));border-radius:calc(10*var(--u));
+  /* P2-5 (bug-hunt fix): hit height >=44px (40.2px at 320). The padding floor
+     grows the box and the negative margin takes the same amount back, so the
+     item text stays pixel-identical; min-height is a backstop. */
+  --mp:max(calc(12*var(--u)),10px);
+  padding:var(--mp) calc(14*var(--u));border-radius:calc(10*var(--u));
+  margin-block:calc(12*var(--u) - var(--mp));min-height:44px;
 }
 .menu button:hover,.menu button:focus-visible{background:color-mix(in srgb,var(--bgB) 55%,#fff);outline:none}
 .menu .mName{display:block;font-size:calc(16*var(--u));font-weight:800;color:var(--ink)}
@@ -383,9 +427,18 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .co-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}
 .co-head h2{font-size:22px;font-weight:900;letter-spacing:-.01em}
 .co-head h2 span{color:var(--burnt)}
+/* P2-5 (bug-hunt fix): hit area 44x44 (was 38x38) while the visible white
+   disc stays 38px — same pattern as .arrow: the button box grows, the
+   symmetric -3px margin keeps the layout footprint, the disc + shadow live
+   on ::before, the ✕ stays centred on the same centre. */
 .co-close{
-  width:38px;height:38px;border-radius:50%;background:#fff;color:var(--keyInk);
+  --as:38px;position:relative;isolation:isolate;
+  width:44px;height:44px;margin:-3px;border-radius:50%;color:var(--keyInk);
   font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;
+}
+.co-close::before{
+  content:'';position:absolute;inset:0;margin:auto;z-index:-1;
+  width:var(--as);height:var(--as);border-radius:50%;background:#fff;
   box-shadow:0 3px 10px color-mix(in srgb,var(--sh) 16%,transparent);
 }
 .co-body{flex:1;overflow-y:auto;padding:6px 20px 26px;-webkit-overflow-scrolling:touch}
@@ -405,13 +458,24 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .co-model{font-weight:800;font-size:15px;line-height:1.2}
 .co-cw{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--sub);margin-top:2px}
 .co-qty{display:flex;align-items:center;gap:9px;margin-top:8px}
+/* P2-5 (bug-hunt fix): hit area 44x44 (was 26x26) while the visible disc
+   stays 26px — same pattern as the hero .qty buttons: the button box grows,
+   the symmetric negative margin keeps the layout footprint, the disc lives
+   on ::before, the +/- glyph stays centred. */
 .co-qty button{
-  width:26px;height:26px;border-radius:50%;background:var(--esp);color:var(--gold);
+  --as:26px;position:relative;isolation:isolate;
+  width:max(44px,var(--as));height:max(44px,var(--as));
+  margin:calc((var(--as) - max(44px,var(--as)))/2);
+  border-radius:50%;color:var(--gold);
   font-weight:900;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;
+}
+.co-qty button::before{
+  content:'';position:absolute;inset:0;margin:auto;z-index:-1;
+  width:var(--as);height:var(--as);border-radius:50%;background:var(--esp);
 }
 .co-qty .q{font-weight:800;font-size:14px;min-width:16px;text-align:center}
 .co-lineRight{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.co-remove{font-size:12px;font-weight:700;color:var(--sub);text-decoration:underline}
+.co-remove{font-size:12px;font-weight:700;color:var(--sub);text-decoration:underline;padding-block:15px;margin-block:-15px} /* P2-5 (bug-hunt fix): hit height 44px (was 15px) — the padding grows the box and the negative margin takes the same amount back, so the "Remove" text stays pixel-identical */
 .co-sec{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--sub);margin:14px 0 10px;text-transform:uppercase}
 .co-field{margin-bottom:12px}
 .co-field label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--sub);margin-bottom:5px;text-transform:uppercase}
@@ -545,7 +609,12 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
      the text and its underline stay pixel-identical and the layout below
      does not move; the hit box just reaches up over the copy's last line,
      which is not interactive. */
-  margin-top:calc(14*var(--u) - 26px);padding-top:26px;
+  /* P2-5: the P2-4 26px floor assumed the 390px text height — at 320 the
+     link is only 42.3px tall. --csp grows the top padding just enough to
+     reach 44px at any --u (the SG line-height factor 1.31 was measured at
+     320: 13.0px of text on a 9.9px font); min-height is a backstop. */
+  --csp:max(26px,calc(42.5px - 21.65*var(--u)));
+  margin-top:calc(14*var(--u) - var(--csp));padding-top:var(--csp);min-height:44px;
   font-size:calc(15*var(--u));font-weight:800;color:#A34A2E;letter-spacing:.02em;
   border-bottom:2px solid #A34A2E;padding-bottom:calc(2*var(--u));
 }
@@ -567,7 +636,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .brand{width:120px}
   .hdrNav{display:none}
   .hdrRight{gap:calc(10*var(--u))}
-  .savedBtn{width:calc(40*var(--u));height:calc(40*var(--u))}
+  .savedBtn{width:max(44px,calc(40*var(--u)));height:max(44px,calc(40*var(--u)));margin:calc((40*var(--u) - max(44px,calc(40*var(--u))))/2)} /* P2-5: same 44px floor as the base rule, for the 40u mobile size */
   .savedBtn svg{width:26px;height:26px}
   .prod{order:2;align-items:stretch;text-align:left}
   .prod .handbagsLabel{font-size:calc(20*var(--u))}
@@ -583,8 +652,8 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .stage>.sel{order:4;justify-content:center;margin-top:calc(36*var(--u));margin-bottom:calc(36*var(--u))} /* bottom margin clears the pill's "Select" label hanging below the rail */
   .rail{width:calc(298*var(--u));padding:calc(36*var(--u)) calc(18*var(--u)) calc(44*var(--u));margin:calc(-36*var(--u)) calc(-18*var(--u)) calc(-44*var(--u))}
   .track{gap:calc(8*var(--u))}
-  .thumb{width:calc(46*var(--u));height:calc(46*var(--u))}
-  .thumb .disc{border-width:calc(3*var(--u))}
+  .thumb{width:max(44px,calc(46*var(--u)));height:max(44px,calc(46*var(--u)));margin:calc((46*var(--u) - max(44px,calc(46*var(--u))))/2)} /* P2-5: same 44px floor as the base rule, for the 46u mobile size */
+  .thumb .disc{border-width:calc(3*var(--u));width:calc(46*var(--u));height:calc(46*var(--u))}
   .thumb.sel{transform:translateY(calc(-17*var(--u)))}
   .pill{top:calc(36*var(--u) - 17*var(--u));width:calc(46*var(--u));height:calc(84*var(--u));border-radius:calc(23*var(--u))}
   .pill .glyph{bottom:calc(9*var(--u));width:calc(17*var(--u));height:calc(17*var(--u))}
@@ -610,6 +679,12 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .col-catbtn-short{display:inline}
   .col-railzone{height:calc(380*var(--u))}
   .col-bag{width:calc(150*var(--u))}
+  /* P2-5 (bug-hunt fix): 13u rail names overrun the rail pitch on phones —
+     "White Leather Handbag" × "Taupe Bow Handbag" overlapped 19.2px at 390
+     and 14.0px at 320. 11.5u here + the 150u mobile gap in railGeom() clears
+     every adjacent pair at every phone width (worst clearance ~5px at 320);
+     desktop is untouched. */
+  .col-bagname-n{font-size:calc(11.5*var(--u))}
   .col-foot{flex-direction:column;align-items:flex-start}
   .col-foot-right{text-align:left}
   .col-hint{font-size:calc(14*var(--u))}
@@ -776,10 +851,10 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
       <div id="coItems"></div>
       <div class="co-sec">Delivery details</div>
       <form id="coForm" novalidate>
-        <div class="co-field"><label for="coName">Full name</label><input id="coName" type="text" autocomplete="name" placeholder="e.g. Faizan Niaz"><div class="co-err"></div></div>
-        <div class="co-field"><label for="coPhone">Phone (WhatsApp)</label><input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0320 9020941"><div class="co-err"></div></div>
-        <div class="co-field"><label for="coCity">City</label><input id="coCity" type="text" autocomplete="address-level2" placeholder="e.g. Lahore"><div class="co-err"></div></div>
-        <div class="co-field"><label for="coAddress">Delivery address</label><textarea id="coAddress" rows="2" autocomplete="street-address" placeholder="House, street, area"></textarea><div class="co-err"></div></div>
+        <div class="co-field"><label for="coName">Full name</label><input id="coName" type="text" autocomplete="name" placeholder="e.g. Faizan Niaz" maxlength="80"><div class="co-err"></div></div>
+        <div class="co-field"><label for="coPhone">Phone (WhatsApp)</label><input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0320 9020941" maxlength="25"><div class="co-err"></div></div>
+        <div class="co-field"><label for="coCity">City</label><input id="coCity" type="text" autocomplete="address-level2" placeholder="e.g. Lahore" maxlength="80"><div class="co-err"></div></div>
+        <div class="co-field"><label for="coAddress">Delivery address</label><textarea id="coAddress" rows="2" autocomplete="street-address" placeholder="House, street, area" maxlength="300"></textarea><div class="co-err"></div></div>
         <button type="submit" class="co-cta">PLACE ORDER</button>
         <p class="co-note">Price on request — pay cash when your order arrives.<br>No online payment. Your order is sent to us on WhatsApp after you place it.</p>
       </form>
@@ -1117,7 +1192,10 @@ function swapGiant(lines){
   });
 }
 function go(i){
-  i=Math.max(0,Math.min(BAGS.length-1,i));
+  /* P2-5 (bug-hunt fix): the wheel wraps — manual controls (buttons, arrows,
+     wheel, swipe) go last→first and first→last, like autoplay already did.
+     Callers that pass an exact index (thumbs, rail, Saved) are unaffected. */
+  i=((i%BAGS.length)+BAGS.length)%BAGS.length;
   if (i===current) return;
   if (busy){ queued=i; return; }
   busy=true;
@@ -1172,12 +1250,13 @@ function go(i){
 
 /* ================= §7 INPUTS ================= */
 let autoplayTimer=null, autoplayStopped=false;
+let wheelEndWrapped=false; /* P2-5: set when the wheel wraps at the last bag — see the wheel handler */
 function startAutoplay(){
   if (reducedMotion||autoplayStopped) return;
   if (autoplayTimer) clearInterval(autoplayTimer);
   autoplayTimer=setInterval(()=>{ go((current+1)%BAGS.length); },4200);
 }
-function userInteract(){ autoplayStopped=true; if (autoplayTimer){ clearInterval(autoplayTimer); autoplayTimer=null; } }
+function userInteract(keepWheelFlag){ autoplayStopped=true; if (autoplayTimer){ clearInterval(autoplayTimer); autoplayTimer=null; } if (!keepWheelFlag) wheelEndWrapped=false; }
 
 const wheel={hist:[],lastT:0,lastDir:0,armed:true,lastStep:0,queueTimer:null,queuedDir:0};
 function requestStep(dir){
@@ -1198,9 +1277,18 @@ addEventListener('wheel',e=>{
   let d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
   if (e.deltaMode===1) d*=33; else if (e.deltaMode===2) d*=innerHeight;
   const dir=d>0?1:-1;
-  if (dir>0 && current===BAGS.length-1) return; // last bag + scroll down → let the page scroll to the collection
+  if (dir<0) wheelEndWrapped=false; /* P2-5: reversing direction cancels the pending handoff — only a run of wheel-downs hands off */
+  /* P2-5 (bug-hunt fix): the wheel wraps last→first like autoplay — except
+     the SECOND time the user wheels down at the last bag with no other
+     interaction in between, the wheel hands off to the page (so a mouse user
+     can still scroll down to the collection instead of cycling forever).
+     Wheel-up at the first bag always wraps: there is nowhere to scroll up to. */
+  if (dir>0 && current===BAGS.length-1){
+    if (wheelEndWrapped){ wheelEndWrapped=false; return; }
+    wheelEndWrapped=true;
+  }
   e.preventDefault();
-  userInteract();
+  userInteract(true);
   const a=Math.abs(d);
   if (now-wheel.lastT>180||(wheel.lastDir&&dir!==wheel.lastDir)){ wheel.hist=[]; wheel.armed=true; }
   wheel.lastDir=dir; wheel.lastT=now;
@@ -1236,6 +1324,9 @@ addEventListener('keydown',e=>{
   else if (e.key==='ArrowLeft'){ userInteract(); go(current-1); }
   else if (e.key==='b'||e.key==='B'){ addToBag(); }
   else if (e.key==='y'||e.key==='Y'){ toggleWishlist(); }
+  else if (e.key===' '){ /* P2-5: Space steps the wheel forward — but ONLY with body focus, so it still activates a focused button and never types in a field */
+    if (e.target===document.body||e.target===document.documentElement){ e.preventDefault(); userInteract(); go((current+1)%BAGS.length); }
+  }
 });
 let tsX=0, tsY=0;
 addEventListener('touchstart',e=>{ tsX=e.touches[0].clientX; tsY=e.touches[0].clientY; },{passive:true});
@@ -1301,7 +1392,7 @@ const RAIL_ORDER=BAGS.map((b,i)=>i).sort((a,b)=>{
 /* rail geometry in u units (desktop / mobile); each bag hangs at railY(x) on
    the sagging cord, its hook ring sitting on the line */
 const railGeom=()=>isMobile()
-  ? {start:80, gap:132, bagW:150, railTop:56, sag:26}
+  ? {start:80, gap:150, bagW:150, railTop:56, sag:26} /* P2-5: gap was 132u — with 13u names the handbag pairs overlapped; 150u + the 11.5u name font clears every pair */
   : {start:113, gap:170, bagW:210, railTop:64, sag:46};
 const colLabelTotes=$('colLabelTotes'), colLabelHandbags=$('colLabelHandbags');
 let colLabelAnchors={totes:null, handbags:null}; /* group-label anchor x, in u units */
@@ -1363,16 +1454,34 @@ function positionColLabels(){
   const vis=colVisibleIdx();
   const Wc=g.start + Math.max(0,vis.length-1)*g.gap + g.bagW + 60;
   const slU=colRail.scrollLeft/u, zoneWU=colRail.clientWidth/u;
-  [['totes', colLabelTotes], ['handbags', colLabelHandbags]].forEach(([grp, lbl])=>{
+  /* compute both labels' clamped centres first (unhiding to measure) … */
+  const placed=[['totes', colLabelTotes], ['handbags', colLabelHandbags]].map(([grp, lbl])=>{
     const ax=colLabelAnchors[grp];
-    if (ax===null||ax===undefined){ lbl.hidden=true; return; }
+    if (ax===null||ax===undefined) return {grp, lbl, ax:null};
     lbl.hidden=false;
     const lwU=(lbl.offsetWidth||0)/u;
     const vxU=Math.max(lwU/2+6, Math.min(ax-slU, zoneWU-lwU/2-6));
-    lbl.style.left=((slU+vxU)*u)+'px';
+    return {grp, lbl, ax, lwU, vxU};
+  });
+  /* …then hide one if the two would print on top of each other: at max
+     scroll on narrow phones both clamp to the left edge (P2-5). The label
+     whose group anchor is farther from the visible window goes away; the
+     nearer group keeps its label. At 1440 / scroll 0 they never collide. */
+  const pa=placed[0], pb=placed[1];
+  if (pa.ax!==null && pb.ax!==null){
+    const overlap=Math.min(pa.vxU+pa.lwU/2, pb.vxU+pb.lwU/2)-Math.max(pa.vxU-pa.lwU/2, pb.vxU-pb.lwU/2);
+    if (overlap>1){
+      const midU=slU+zoneWU/2;
+      (Math.abs(pa.ax-midU)>=Math.abs(pb.ax-midU)?pa:pb).lbl.hidden=true;
+    }
+  }
+  placed.forEach(p=>{
+    if (p.ax===null){ p.lbl.hidden=true; return; }
+    if (p.lbl.hidden) return;
     /* top from the CLAMPED x: railY dives for off-screen anchors, which
        would otherwise pull the label up into the headline */
-    lbl.style.top=((railYc(slU+vxU, Wc, g)-8)*u)+'px';
+    p.lbl.style.left=((slU+p.vxU)*u)+'px';
+    p.lbl.style.top=((railYc(slU+p.vxU, Wc, g)-8)*u)+'px';
   });
 }
 /* The rail is built only when the section nears the viewport — its 11 lazy
@@ -1558,7 +1667,10 @@ function addToBag(){
 }
 function landBag(){
   const line=cart.get(current);
-  if (line) line.qty+=qty; else cart.set(current,{qty});
+  /* P2-5 (bug-hunt fix): the drawer +/- buttons cap a line at 9, but
+     repeated ADD TO BAG bypassed the cap (10x spam → qty 10). Cap here too;
+     the badge is the capped total via cartQty()/syncBagUI() below. */
+  if (line) line.qty=Math.min(9,line.qty+qty); else cart.set(current,{qty:Math.min(9,qty)});
   qty=1; syncBuyBar();
   syncBagUI();
   if (checkoutOpen) renderCart(); // FIX: drawer opened mid-flight must refresh when the item lands
@@ -1574,7 +1686,8 @@ function landBag(){
 
 /* ================= §9b CHECKOUT (bag drawer — COD, price on request) ================= */
 const WA_NUMBER='923209020941';
-let checkoutOpen=false, lastOrder=null;
+let checkoutOpen=false, lastOrder=null, orderPlacedAt=0; /* P2-5: orderPlacedAt guards the double-click bug (A2) */
+let coCloseTimer=null, lastOpener=null; /* P2-5: close timer (C1 race) + focus return (B4/C2) */
 const coDrawer=$('coDrawer'), coBackdrop=$('coBackdrop'), coCartView=$('coCartView'),
   coConfirmView=$('coConfirmView'), coEmptyView=$('coEmptyView'), coItems=$('coItems'),
   coForm=$('coForm'), bagCountEl=$('bagCount');
@@ -1611,23 +1724,57 @@ coItems.addEventListener('click',e=>{
   else if (act==='dec'){ line.qty--; if (line.qty<=0) cart.delete(idx); }
   else if (act==='rm') cart.delete(idx);
   syncBagUI(); renderCart();
+  /* P2-5: renderCart() rebuilds the lines, which drops focus to <body> — pull
+     it back inside the drawer so Tab keeps cycling here (focus trap, B4/C2) */
+  if (!coDrawer.contains(document.activeElement)){
+    const same=act!=='rm'?coItems.querySelector('.co-line[data-idx="'+idx+'"] button[data-act="'+act+'"]'):null;
+    (same||coItems.querySelector('button')||$('coEmptyClose')).focus();
+  }
 });
 function openCheckout(){
   userInteract();
   if (menuOpen) setMenu(false);
+  lastOpener=document.activeElement; /* P2-5: focus returns here on close */
+  if (coCloseTimer){ clearTimeout(coCloseTimer); coCloseTimer=null; } /* P2-5 (C1): a pending hide from a fast close must not fire after this reopen */
   checkoutOpen=true;
   renderCart();
+  /* drop any stale .open left by a rapid open/close (D6) so the rAF below
+     re-adds it and the slide-in still runs */
+  coBackdrop.classList.remove('open'); coDrawer.classList.remove('open');
   coBackdrop.hidden=false; coDrawer.hidden=false;
-  requestAnimationFrame(()=>{ coBackdrop.classList.add('open'); coDrawer.classList.add('open'); });
+  requestAnimationFrame(()=>{ if (!checkoutOpen) return; coBackdrop.classList.add('open'); coDrawer.classList.add('open'); });
   document.body.style.overflow='hidden';
+  $('coClose').focus(); /* P2-5 (B4/C2): focus moves into the drawer on open */
 }
 function closeCheckout(){
   if (!checkoutOpen) return;
   checkoutOpen=false;
   coBackdrop.classList.remove('open'); coDrawer.classList.remove('open');
   document.body.style.overflow='';
-  setTimeout(()=>{ coBackdrop.hidden=true; coDrawer.hidden=true; },380);
+  if (coCloseTimer) clearTimeout(coCloseTimer);
+  coCloseTimer=setTimeout(()=>{ coCloseTimer=null; if (checkoutOpen) return; coBackdrop.classList.remove('open'); coDrawer.classList.remove('open'); coBackdrop.hidden=true; coDrawer.hidden=true; },380);
+  if (lastOpener && document.contains(lastOpener)){ lastOpener.focus(); lastOpener=null; } /* P2-5 (B4/C2): focus returns to the opener */
 }
+/* P2-5 (B4/C2): Tab / Shift+Tab cycle inside the drawer's focusables while
+   it is open — the global keydown handler already swallows the site
+   shortcuts while checkoutOpen, so only this trap runs here. */
+function drawerFocusables(){
+  return [...coDrawer.querySelectorAll('button, a[href], input, textarea, select, [tabindex]:not([tabindex="-1"])')]
+    .filter(el=>!el.disabled && el.getClientRects().length && !el.closest('[hidden]'));
+}
+coDrawer.addEventListener('keydown', e=>{
+  if (e.key!=='Tab' || !checkoutOpen) return;
+  const f=drawerFocusables();
+  if (!f.length) return;
+  const first=f[0], last=f[f.length-1];
+  if (e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+});
+/* backstop: if focus ever lands outside the open drawer (e.g. the focused
+   element is removed by a re-render), pull it back to the close button */
+document.addEventListener('focusin', e=>{
+  if (checkoutOpen && !coDrawer.hidden && !coDrawer.contains(e.target)) $('coClose').focus();
+});
 $('bagBtn').addEventListener('click',openCheckout);
 $('coClose').addEventListener('click',closeCheckout);
 coBackdrop.addEventListener('click',closeCheckout);
@@ -1666,8 +1813,10 @@ coForm.addEventListener('submit',e=>{
   lastOrder={no, lines,
     name:FIELDS.name.el.value.trim(), phone:FIELDS.phone.el.value.trim(),
     city:FIELDS.city.el.value.trim(), address:FIELDS.address.el.value.trim()};
+  orderPlacedAt=Date.now(); /* P2-5 (A2): arms the double-click guard on "Continue shopping" */
   showConfirmation();
   resetBag();
+  clearCheckoutForm(); /* P2-5 (A3/C3): the next order starts with empty delivery fields */
 });
 function showConfirmation(){
   const o=lastOrder;
@@ -1680,6 +1829,7 @@ function showConfirmation(){
   $('coCopyBtn').textContent='Copy order details';
   $('coCopied').textContent='';
   coCartView.hidden=true; coEmptyView.hidden=true; coConfirmView.hidden=false;
+  $('coClose').focus(); /* P2-5: the submit button just went hidden with the cart view — keep focus inside the drawer */
 }
 $('coCopyBtn').addEventListener('click',async ()=>{
   if (!lastOrder) return;
@@ -1692,7 +1842,20 @@ $('coCopyBtn').addEventListener('click',async ()=>{
   $('coCopyBtn').textContent='Copied!';
   $('coCopied').textContent='Order details copied \u2014 paste them anywhere.';
 });
-$('coDoneBtn').addEventListener('click',closeCheckout);
+/* P2-5 (A2): the confirmation renders synchronously under the submit point,
+   so a double-click/tap on PLACE ORDER would land its second click on this
+   button and dismiss the confirmation before the user sees the order number.
+   Ignore clicks within 600ms of the order being placed; the WhatsApp and
+   Copy buttons stay live immediately. */
+$('coDoneBtn').addEventListener('click',()=>{ if (Date.now()-orderPlacedAt<600) return; closeCheckout(); });
+function clearCheckoutForm(){ /* P2-5 (A3/C3): only called on a completed order — never on a mid-checkout drawer close */
+  Object.keys(FIELDS).forEach(k=>{
+    FIELDS[k].el.value='';
+    const wrap=FIELDS[k].el.closest('.co-field');
+    wrap.classList.remove('invalid');
+    wrap.querySelector('.co-err').textContent='';
+  });
+}
 function resetBag(){
   cart.clear(); qty=1; syncBuyBar(); syncBagUI();
 }
