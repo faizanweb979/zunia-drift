@@ -7,7 +7,7 @@
 <meta name="description" content="ZUNIA — handcrafted handbags and embroidered totes. Price on request, cash on delivery across Pakistan.">
 <title>ZUNIA — Handbags</title>
 <link rel="preload" as="image" type="image/avif" href="images/pr8-hires.avif">
-<link rel="preload" as="image" type="image/avif" href="images/zunia-logo.avif">
+<link rel="preload" as="image" href="images/zunia-lockup.jpg">
 <style>
 /* ============ §2 FONT (Schibsted Grotesk, base64-embedded — copied verbatim from day-01-aero-drift) ============ */
 @font-face{
@@ -92,16 +92,38 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .mask{display:inline-block;overflow:hidden;vertical-align:top}
 .slideTxt{display:inline-block;will-change:transform,opacity}
 
-/* ============ 1. BRAND BLOCK (logo + wordmark; replaces the member-points block) ============ */
-.acct{display:flex;align-items:flex-start;z-index:4}
-.brand{display:flex;align-items:center;gap:calc(12*var(--u));text-decoration:none;color:inherit}
-.brandLogo{width:calc(44*var(--u));height:calc(44*var(--u));border-radius:50%;overflow:hidden;flex:none;box-shadow:0 calc(3*var(--u)) calc(10*var(--u)) color-mix(in srgb,var(--sh) 18%,transparent)}
-.brandLogo picture,.brandLogo img{display:block;width:100%;height:100%}
-.brandLogo img{object-fit:cover}
-.brandTxt{display:flex;flex-direction:column;line-height:1}
-.brandName{font-size:calc(24*var(--u));font-weight:900;letter-spacing:.14em;color:var(--ink)}
-.brandTag{font-size:calc(11*var(--u));font-weight:600;letter-spacing:.18em;color:var(--sub);margin-top:calc(4*var(--u));text-transform:uppercase;white-space:nowrap}
-.brand:focus-visible{outline:calc(2*var(--u)) solid var(--tip);outline-offset:calc(3*var(--u));border-radius:calc(8*var(--u))}
+/* ============ 1. HEADER BAR (white, like the main site .zh-header) ============
+   Real ZUNIA lockup (zunia-lockup.jpg, same artwork as landing.html) on the
+   left, centred nav, saved-bags heart + Bag + burger on the right. Fixed
+   dark ink (#3E3A3C) throughout — the bar is always white, so no theme vars
+   here (on dark bags --ink is cream and would vanish on white). */
+.hdrBar{
+  position:absolute;top:0;left:0;right:0;z-index:5;height:calc(72*var(--u));
+  background:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:0 calc(46*var(--u));box-shadow:0 1px 0 rgba(62,47,47,.08);
+}
+.brand{justify-self:start;display:block;width:calc(160*var(--u));flex:none}
+.brand img{display:block;width:100%;height:auto}
+.brand:focus-visible{outline:calc(2*var(--u)) solid #B08D57;outline-offset:calc(3*var(--u))}
+.hdrNav{display:flex;gap:calc(36*var(--u))}
+.hdrNav a{
+  font-size:calc(15*var(--u));font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:#A79B8E;text-decoration:none;padding:15px 0;transition:color .25s;white-space:nowrap;
+}
+.hdrNav a:hover,.hdrNav a.on{color:#3E3A3C}
+.hdrRight{justify-self:end;display:flex;align-items:center;gap:calc(16*var(--u))}
+.savedBtn{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  width:calc(44*var(--u));height:calc(44*var(--u));color:#3E3A3C;flex:none;
+}
+.savedBtn svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6}
+.savedBtn.has-saved svg{fill:#d8a7a0;stroke:#b98179}
+.savedCount{
+  position:absolute;top:2px;right:2px;min-width:17px;height:17px;padding:0 3px;
+  border-radius:999px;background:#7A5A2E;color:#fff;font-size:11px;font-weight:600;
+  line-height:1;display:flex;align-items:center;justify-content:center;
+}
+.savedCount[hidden]{display:none}
 
 /* ============ 2. PRODUCT PANEL ============ */
 .prod{display:flex;flex-direction:column;align-items:flex-end;z-index:4;text-align:right}
@@ -124,24 +146,17 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 /* ============ HERO LAYER (giant + shadow + bag) ============ */
 .hero{position:absolute;inset:0;z-index:1;pointer-events:none}
 
-/* 3. GIANT NAME — two lines, tonal colour (white is invisible on ivory/blush) */
+/* 3. GIANT NAME — BOTH lines in one layer ABOVE the bag (2026-12-12 fix).
+   The Aero-style overlap is gone: the name sits clear of the bag, the bag
+   sits clear of the name. --y is set by computeGk(): top edge pinned at
+   88u (just below the white header bar), so the block's centre moves with
+   the per-bag shrink factor instead of colliding with the bar. */
 .giant{
   display:flex;flex-direction:column;align-items:center;white-space:nowrap;z-index:1;pointer-events:none;
-  font-size:calc(185*var(--u)*var(--gk,1));font-weight:900;letter-spacing:-.05em;line-height:.94;color:var(--giant);
+  font-size:calc(140*var(--u)*var(--gk,1));font-weight:900;letter-spacing:-.05em;line-height:.94;color:var(--giant);
 }
-.giant .gline,.giantFront .gline{display:flex;overflow:hidden;padding:0 .02em .06em;margin-bottom:-.06em}
-.giant .ch,.giantFront .ch{display:inline-block;will-change:transform}
-
-/* GIANT LINE 2 — rendered in front of the bag so the full name reads.
-   #giant holds line 1 only (its --y is shifted up by half a line); this
-   element holds line 2 at the matching offset, above the bag layer. */
-.giantFront{
-  position:absolute;left:calc(50% + (690 - 720)*var(--u));
-  top:calc(50% + (calc(345 + 87*var(--gk,1)) - 450)*var(--u));
-  transform:translate(-50%,-50%);
-  z-index:3;pointer-events:none;white-space:nowrap;
-  font-size:calc(185*var(--u)*var(--gk,1));font-weight:900;letter-spacing:-.05em;line-height:.94;color:var(--giant);
-}
+.giant .gline{display:flex;overflow:hidden;padding:0 .02em .06em;margin-bottom:-.06em}
+.giant .ch{display:inline-block;will-change:transform}
 
 /* 4. SHADOW */
 .shadow{
@@ -150,9 +165,11 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   background:radial-gradient(ellipse at center,color-mix(in srgb,var(--sh) 34%,transparent) 0%,color-mix(in srgb,var(--sh) 12%,transparent) 55%,transparent 75%);
 }
 
-/* 5. BAG — tall cutouts: shared boxAr box (max ar 0.823, White Leather) so every base sits on one line */
+/* 5. BAG — tall cutouts: shared boxAr box (max ar 0.823, White Leather) so every base sits on one line.
+   --sw 300 (was 380): the bag shrank so the giant name fits above it without
+   pushing the selector off the stage. */
 .bagWrap{
-  --sw:calc(380*var(--u));
+  --sw:calc(300*var(--u));
   width:var(--sw);height:calc(var(--sw)/var(--boxAr));z-index:2;
   perspective:calc(1400*var(--u));
 }
@@ -174,18 +191,18 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .arrow:hover{transform:scale(1.1)}
 .arrow svg{width:42%;height:42%;color:var(--keyInk)}
 .rail{
-  position:relative;width:calc(742*var(--u));
-  padding:calc(64*var(--u)) calc(18*var(--u)) calc(52*var(--u));
-  margin:calc(-64*var(--u)) calc(-18*var(--u)) calc(-52*var(--u));
+  position:relative;width:calc(480*var(--u));
+  padding:calc(48*var(--u)) calc(18*var(--u)) calc(36*var(--u));
+  margin:calc(-48*var(--u)) calc(-18*var(--u)) calc(-36*var(--u));
   overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 calc(18*var(--u)),#000 calc(100% - 18*var(--u)),transparent);
   mask-image:linear-gradient(90deg,transparent 0,#000 calc(18*var(--u)),#000 calc(100% - 18*var(--u)),transparent);
 }
 .track{display:flex;gap:calc(22*var(--u));width:max-content;transition:transform .9s cubic-bezier(.22,1,.36,1);position:relative;z-index:1}
-.thumb{position:relative;width:calc(82*var(--u));height:calc(82*var(--u));flex:none;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.thumb{position:relative;width:calc(64*var(--u));height:calc(64*var(--u));flex:none;transition:transform .7s cubic-bezier(.22,1,.36,1)}
 .thumb .disc{
   width:100%;height:100%;border-radius:50%;background:var(--disc);
-  border:calc(5*var(--u)) solid #fff;
+  border:calc(4*var(--u)) solid #fff;
   box-shadow:0 calc(6*var(--u)) calc(16*var(--u)) color-mix(in srgb,var(--sh) 16%,transparent);
   display:flex;align-items:center;justify-content:center;
   transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .45s ease;
@@ -194,23 +211,23 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .thumb .disc .fit picture{position:absolute;inset:0;display:block}
 .thumb .disc .fit img{position:absolute;inset:0;width:100%;height:100%}
 .thumb:hover .disc{transform:scale(1.07)}
-.thumb.sel{transform:translateY(calc(-31*var(--u)))}
+.thumb.sel{transform:translateY(calc(-24*var(--u)))}
 .thumb.sel .disc{transform:scale(.88);box-shadow:none}
 .pill{
-  position:absolute;left:0;top:calc(64*var(--u) - 31*var(--u));
-  width:calc(82*var(--u));height:calc(126*var(--u));border-radius:calc(41*var(--u));
+  position:absolute;left:0;top:calc(48*var(--u) - 24*var(--u));
+  width:calc(64*var(--u));height:calc(100*var(--u));border-radius:calc(32*var(--u));
   background:#fff;box-shadow:0 calc(8*var(--u)) calc(22*var(--u)) color-mix(in srgb,var(--sh) 18%,transparent);
   z-index:0;
 }
 .pill .glyph{
-  position:absolute;bottom:calc(16*var(--u));left:50%;transform:translateX(-50%);
-  width:calc(30*var(--u));height:calc(30*var(--u));border-radius:50%;background:var(--esp);
+  position:absolute;bottom:calc(12*var(--u));left:50%;transform:translateX(-50%);
+  width:calc(24*var(--u));height:calc(24*var(--u));border-radius:50%;background:var(--esp);
   display:flex;align-items:center;justify-content:center;
 }
-.pill .glyph::after{content:'';width:calc(12*var(--u));height:calc(12*var(--u));border-radius:50%;border:calc(3.4*var(--u)) solid var(--gold)}
+.pill .glyph::after{content:'';width:calc(10*var(--u));height:calc(10*var(--u));border-radius:50%;border:calc(3*var(--u)) solid var(--gold)}
 .pill .pillLabel{
   position:absolute;top:calc(100% + 7*var(--u));left:50%;transform:translateX(-50%);
-  font-size:calc(18*var(--u));font-weight:700;color:var(--ink);white-space:nowrap;
+  font-size:calc(16*var(--u));font-weight:700;color:var(--ink);white-space:nowrap;
 }
 
 /* ============ 7. DESCRIPTION ============ */
@@ -247,27 +264,8 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .addBtn:hover{transform:scale(1.04)}
 .addBtn:active{transform:translateY(2px);box-shadow:none}
 
-/* ============ 9. ACTIONS ============ */
-.actionsWrap{position:absolute;inset:0;z-index:4;pointer-events:none}
-.act{
-  display:flex;align-items:center;gap:calc(10*var(--u));
-  font-size:calc(17*var(--u));font-weight:600;color:var(--ink);pointer-events:auto;white-space:nowrap;
-}
-.act .key{
-  width:calc(36*var(--u));height:calc(36*var(--u));border-radius:50%;background:#fff;flex:none;
-  display:flex;align-items:center;justify-content:center;
-  font-size:calc(18*var(--u));font-weight:800;color:var(--keyInk);position:relative;
-  box-shadow:0 calc(3*var(--u)) calc(10*var(--u)) color-mix(in srgb,var(--sh) 14%,transparent);
-  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
-}
-.act:hover .key{transform:scale(1.1)}
-.act .badge{
-  position:absolute;top:calc(-7*var(--u));right:calc(-7*var(--u));
-  min-width:calc(18*var(--u));height:calc(18*var(--u));padding:0 calc(4*var(--u));
-  border-radius:calc(9*var(--u));background:var(--burnt);color:#fff;
-  font-size:calc(11*var(--u));font-weight:800;display:flex;align-items:center;justify-content:center;
-  scale:0;
-}
+/* ============ 9. ACTIONS — REMOVED 2026-12-12 (duplicate Wishlist / Add to bag
+   buttons at the right; the buy bar below is the only set) ============ */
 
 /* ============ 9. FLYER ============ */
 .flyer{position:fixed;z-index:50;pointer-events:none}
@@ -277,16 +275,16 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 
 /* ============ §10 PRE-INTRO STATE ============ */
 .pre .ch{transform:translateY(105%)}
-.pre .bagWrap,.pre .shadow,.pre .acct,.pre .prod,.pre .featRow,.pre .desc,.pre .buybar,.pre .act,
-.pre .thumb,.pre .arrow,.pre .pill,.pre .bagBtn,.pre .burger{opacity:0}
+.pre .bagWrap,.pre .shadow,.pre .hdrBar,.pre .prod,.pre .featRow,.pre .desc,.pre .buybar,
+.pre .thumb,.pre .arrow,.pre .pill{opacity:0}
 
 /* ============ §12 REDUCED MOTION ============ */
 .rm *,.rm *::before,.rm *::after{transition:none !important;animation:none !important}
 
 /* ============ CHECKOUT (bag drawer — COD, price on request, no totals) ============ */
 .bagBtn{
-  display:flex;align-items:center;gap:calc(10*var(--u));z-index:5;
-  font-size:calc(17*var(--u));font-weight:700;color:var(--ink);white-space:nowrap;
+  display:flex;align-items:center;gap:calc(10*var(--u));flex:none;
+  font-size:calc(17*var(--u));font-weight:700;color:#3E3A3C;white-space:nowrap;
 }
 .bagBtn .key{
   width:calc(40*var(--u));height:calc(40*var(--u));border-radius:50%;background:#fff;flex:none;
@@ -306,8 +304,8 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 
 /* ============ HAMBURGER + MENU (fixed header chrome; re-themes with the bag) ============ */
 .burger{
-  position:fixed;top:calc(24*var(--u));right:calc(6*var(--u));z-index:60;
-  width:calc(38*var(--u));height:calc(38*var(--u));border-radius:50%;background:#fff;flex:none;
+  position:static;flex:none;
+  width:calc(38*var(--u));height:calc(38*var(--u));border-radius:50%;background:#fff;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(4*var(--u));
   box-shadow:0 calc(3*var(--u)) calc(10*var(--u)) color-mix(in srgb,var(--sh) 14%,transparent);
 }
@@ -420,9 +418,12 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .co-drawer.open{transform:translateY(0)}
 }
 
-/* ============ OUR COLLECTION (rail section, adapted from ZUNIA landing #rail-section) ============
-   Fixed cream palette from the landing page (proven readable); the rail reuses the
-   existing cutouts (AVIF primary + WebP fallback, lazy). No prices anywhere. */
+/* ============ OUR COLLECTION (hanging rail, adapted from ZUNIA landing #rail-section) ============
+   Fixed cream palette from the landing page (proven readable). A visible
+   sagging gold rail cord (SVG, drawn in JS across the track) with the bags
+   HANGING from it by hooks — large whole cutouts, rectangular, slightly
+   overlapping, grouped 7 totes then 4 handbags. The rail thumbs are the
+   existing prX-320 images; heroes stay separate. No prices anywhere. */
 .collection{
   position:relative;z-index:2;
   background:#F9F2E9;color:#3E2F2F;
@@ -443,42 +444,62 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .col-catbtn:hover,.col-catbtn:focus-visible{background:#B08D57;color:#F9F2E9;outline:none}
 .col-catbtn[aria-pressed="true"]{background:#3E2F2F;border-color:#3E2F2F;color:#F9F2E9}
 .col-catbtn-short{display:none}
-.col-groups{display:flex;gap:calc(24*var(--u));margin-top:calc(26*var(--u));flex-wrap:wrap}
+/* rail zone: native horizontal scroll; the track inside is as wide as the
+   hanging bags, so the SVG cord and the hooks scroll together. */
+.col-railzone{
+  position:relative;height:calc(500*var(--u));margin-top:calc(16*var(--u));
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#B08D57 transparent;
+  -webkit-overflow-scrolling:touch;cursor:grab;
+}
+.col-railzone:focus-visible{outline:2px solid #B08D57;outline-offset:4px}
+.col-railtrack{position:relative;height:100%}
+.col-railsvg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .col-grouplabel{
+  position:absolute;transform:translate(-50%,-100%);
   font-size:calc(13*var(--u));font-weight:700;letter-spacing:.18em;color:#6E6258;
-  white-space:nowrap;text-transform:uppercase;
+  white-space:nowrap;text-transform:uppercase;pointer-events:none;z-index:2;
 }
-.col-grouplabel.on{color:#3E2F2F}
-.col-rail{
-  display:flex;gap:calc(20*var(--u));overflow-x:auto;scroll-snap-type:x mandatory;
-  margin-top:calc(16*var(--u));padding:calc(10*var(--u)) calc(4*var(--u)) calc(18*var(--u));
-  scrollbar-width:thin;scrollbar-color:#B08D57 transparent;
-  -webkit-overflow-scrolling:touch;
+.col-grouplabel[hidden]{display:none}
+.col-bag{position:absolute;left:0;top:0;width:calc(210*var(--u));transform:translateX(-50%);z-index:1}
+.col-bag[hidden]{display:none}
+.col-bag.col-sel{z-index:4}
+.col-bag:hover{z-index:5}
+.col-lift{position:relative;transition:transform .42s cubic-bezier(.22,1,.36,1);transform-origin:50% 0}
+.col-bag.col-sel .col-lift{transform:translateY(calc(4*var(--u))) scale(1.02)}
+.col-bag:hover .col-lift{transform:translateY(calc(8*var(--u))) scale(1.04)}
+.col-hook{display:block;width:calc(12*var(--u));height:calc(18*var(--u));margin:0 auto}
+.col-bagimg{position:relative;margin-top:calc(-2*var(--u))}
+.col-bagimg picture{display:block}
+.col-bagimg img{display:block;width:100%;height:auto}
+.col-bagshadow{
+  width:70%;height:calc(14*var(--u));margin:calc(4*var(--u)) auto 0;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(70,52,34,.16),transparent);
 }
-.col-rail:focus-visible{outline:2px solid #B08D57;outline-offset:4px}
-.col-card{
-  flex:none;width:calc(210*var(--u));scroll-snap-align:start;text-align:left;
-  background:#fff;border-radius:calc(18*var(--u));padding:calc(16*var(--u)) calc(16*var(--u)) calc(14*var(--u));
-  box-shadow:0 calc(6*var(--u)) calc(18*var(--u)) rgba(80,60,35,.14);
-  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;
+.col-bagname{margin-top:calc(8*var(--u));text-align:center;line-height:1.35;pointer-events:none}
+.col-bagname-n{display:block;font-size:calc(13*var(--u));font-weight:700;letter-spacing:.05em;color:#5A5148;white-space:nowrap}
+.col-bagname-c{display:block;font-size:calc(11*var(--u));font-weight:600;letter-spacing:.14em;color:#6E6258;margin-top:calc(2*var(--u))}
+.col-fav{
+  position:absolute;left:calc(6*var(--u));top:calc(14*var(--u));z-index:2;
+  width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(249,242,233,.88);border:1px solid #E6D9D2;color:#3E3A3C;
 }
-.col-card[hidden]{display:none}
-.col-card:hover,.col-card:focus-visible{transform:translateY(calc(-6*var(--u)));box-shadow:0 calc(12*var(--u)) calc(26*var(--u)) rgba(80,60,35,.2);outline:none}
-.col-card.col-sel{box-shadow:0 0 0 calc(2.5*var(--u)) #B08D57,0 calc(8*var(--u)) calc(20*var(--u)) rgba(80,60,35,.18)}
-.col-card .disc{width:100%;aspect-ratio:1;border-radius:50%;background:#F3ECE6;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.col-card .fit{width:84%;aspect-ratio:var(--ar);overflow:hidden;position:relative}
-.col-card .fit picture{position:absolute;inset:0;display:block}
-.col-card .fit img{position:absolute;inset:0;width:100%;height:100%}
-.col-card .cName{font-size:calc(16*var(--u));font-weight:800;color:#241812;margin-top:calc(12*var(--u));line-height:1.2}
-.col-card .cCode{font-size:calc(11*var(--u));font-weight:700;letter-spacing:.14em;color:#6E6258;margin-top:calc(3*var(--u))}
-.col-card .cCat{font-size:calc(11*var(--u));font-weight:700;letter-spacing:.12em;color:#A34A2E;margin-top:calc(6*var(--u));text-transform:uppercase}
+.col-fav svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.4}
+.col-fav[aria-pressed="true"] svg{fill:#d8a7a0;stroke:#b98179}
+.col-hit{position:absolute;left:0;top:calc(16*var(--u));width:100%;aspect-ratio:var(--ar);background:transparent;border:0;padding:0;cursor:pointer}
+.col-bag.col-in .col-lift{animation:col-drop .62s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes col-drop{from{transform:translateY(calc(-42*var(--u)));opacity:0;filter:blur(6px)}to{transform:translateY(0);opacity:1;filter:blur(0)}}
 .col-progress{margin-top:calc(6*var(--u))}
 .col-track{height:calc(4*var(--u));border-radius:calc(2*var(--u));background:rgba(80,60,35,.16);position:relative;overflow:hidden}
 .col-thumb{position:absolute;top:0;left:0;height:100%;border-radius:inherit;background:#B08D57;width:20%}
 .col-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(20*var(--u));margin-top:calc(26*var(--u));flex-wrap:wrap}
+.col-hint{display:flex;align-items:center;gap:calc(13*var(--u));font-size:calc(16*var(--u));font-weight:600;color:#776D63;white-space:nowrap}
+.col-hint-touch{display:none}
+@media (hover:none){.col-hint-hover{display:none}.col-hint-touch{display:inline}}
+.col-hint-rule{width:calc(27*var(--u));height:1px;background:#8E857A;flex:none}
+.col-foot-right{text-align:right}
 .col-copy{font-size:calc(16*var(--u));line-height:1.5;color:#6E6258;font-weight:600}
 .col-shop-link{
-  display:inline-flex;align-items:center;gap:calc(8*var(--u));
+  display:inline-flex;align-items:center;gap:calc(8*var(--u));margin-top:calc(14*var(--u));
   font-size:calc(15*var(--u));font-weight:800;color:#A34A2E;letter-spacing:.02em;
   border-bottom:2px solid #A34A2E;padding-bottom:calc(2*var(--u));
 }
@@ -491,21 +512,28 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .stage{
     position:relative;min-height:100svh;display:grid;
     grid-template-columns:minmax(0,1fr);
-    grid-template-rows:auto auto calc(380*var(--u)) auto auto auto auto;
+    grid-template-rows:auto auto calc(430*var(--u)) auto auto auto;
     padding:calc(20*var(--u)) calc(20*var(--u)) calc(26*var(--u));gap:calc(10*var(--u));
   }
   .stage>*{position:relative;left:auto;top:auto;right:auto;bottom:auto;transform:none}
-  .acct{order:1}
+  /* white header bar, full-bleed (bleeds past the stage's 20u padding); nav hides, links live in the burger menu */
+  .hdrBar{order:1;position:relative;height:auto;grid-template-columns:1fr auto;padding:calc(10*var(--u)) calc(20*var(--u)) calc(9*var(--u));margin:calc(-20*var(--u)) calc(-20*var(--u)) 0}
+  .brand{width:120px}
+  .hdrNav{display:none}
+  .hdrRight{gap:calc(10*var(--u))}
+  .savedBtn{width:calc(40*var(--u));height:calc(40*var(--u))}
+  .savedBtn svg{width:26px;height:26px}
   .prod{order:2;align-items:stretch;text-align:left}
   .prod .handbagsLabel{font-size:calc(20*var(--u))}
   .prod .plist{margin-top:calc(12*var(--u));width:100%}
   .prod .headRow{justify-content:flex-start}
   .featList{display:grid;grid-template-columns:1fr 1fr;gap:calc(4*var(--u)) calc(12*var(--u));margin-top:calc(8*var(--u))}
   .featRow{margin-left:0;padding:calc(4*var(--u)) 0}
-  .hero{order:3;position:relative;height:calc(380*var(--u));overflow:hidden}
-  .hero .giant{left:50%;top:40%;transform:translate(-50%,-50%);font-size:calc(64*var(--u)*var(--gk,1))}
-  .hero .shadow{left:50%;top:88%;transform:translate(-50%,-50%);width:calc(300*var(--u));height:calc(24*var(--u))}
-  .hero .bagWrap{left:50%;top:52%;transform:translate(-50%,-50%);--sw:calc(300*var(--u))}
+  .hero{order:3;position:relative;height:calc(430*var(--u));overflow:hidden}
+  /* giant: BOTH lines stacked at the top of the hero, clear of the bag below */
+  .hero .giant{left:50%;top:calc(12*var(--u));transform:translateX(-50%);font-size:calc(56*var(--u)*var(--gk,1))}
+  .hero .shadow{left:50%;top:92%;transform:translate(-50%,-50%);width:calc(240*var(--u));height:calc(24*var(--u))}
+  .hero .bagWrap{left:50%;top:calc(250*var(--u));transform:translate(-50%,-50%);--sw:calc(210*var(--u))}
   .stage>.sel{order:4;justify-content:center;margin-top:calc(36*var(--u));margin-bottom:calc(36*var(--u))} /* bottom margin clears the pill's "Select" label hanging below the rail */
   .rail{width:calc(298*var(--u));padding:calc(36*var(--u)) calc(18*var(--u)) calc(44*var(--u));margin:calc(-36*var(--u)) calc(-18*var(--u)) calc(-44*var(--u))}
   .track{gap:calc(8*var(--u))}
@@ -519,29 +547,26 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .desc{order:5;max-width:none}
   .buybar{order:6;flex-wrap:wrap;gap:calc(8*var(--u))}
   .buybar .addBtn{flex:1;padding:0 calc(14*var(--u))}
-  .actionsWrap{order:7;position:relative;display:flex;justify-content:space-between;align-items:center;inset:auto}
-  .actionsWrap .act{position:relative;left:auto;top:auto;right:auto;bottom:auto;transform:none;font-size:calc(14*var(--u));gap:calc(6*var(--u))}
-  .actionsWrap .act .key{width:calc(30*var(--u));height:calc(30*var(--u));font-size:calc(15*var(--u))}
-  .bagBtn{position:fixed;top:calc(14*var(--u));right:calc(14*var(--u));z-index:6;font-size:calc(14*var(--u));gap:calc(6*var(--u))}
+  /* Bag + burger live inside the white header bar now (no fixed overlay) */
+  .bagBtn{font-size:calc(14*var(--u));gap:calc(6*var(--u))}
   .bagBtn .key{width:calc(34*var(--u));height:calc(34*var(--u))}
   /* stage grows with content on small screens (desktop height:100svh must not clip it) */
   .stage{height:auto}
   /* selector row must fit the viewport: smaller arrows + gap (was 426u > content width, first thumb clipped) */
   .sel{gap:calc(10*var(--u))}
   .arrow{width:calc(30*var(--u));height:calc(30*var(--u))}
-  /* hamburger sits left of the fixed Bag button */
-  .stage>.burger{position:fixed;top:calc(14*var(--u));right:calc(96*var(--u));z-index:6;width:calc(34*var(--u));height:calc(34*var(--u))}
+  .hdrBar .burger{width:calc(34*var(--u));height:calc(34*var(--u))}
   .stage>.menu{position:fixed;top:calc(56*var(--u));right:calc(14*var(--u));width:min(280px,calc(100vw - 28px))}
-  /* giant line 2 (front clone) sits half a line below the mobile giant centre */
-  .hero #giantFront{left:50%;top:calc(40% + 30*var(--u)*var(--gk,1));transform:translate(-50%,-50%);font-size:calc(64*var(--u)*var(--gk,1))}
-  .hero .giant{top:calc(40% - 30*var(--u)*var(--gk,1))}
   /* collection on small screens */
   .collection{padding:calc(40*var(--u)) calc(20*var(--u)) calc(44*var(--u))}
   .col-headline{font-size:calc(30*var(--u))}
   .col-catbtn-full{display:none}
   .col-catbtn-short{display:inline}
-  .col-card{width:calc(160*var(--u))}
+  .col-railzone{height:calc(380*var(--u))}
+  .col-bag{width:calc(150*var(--u))}
   .col-foot{flex-direction:column;align-items:flex-start}
+  .col-foot-right{text-align:left}
+  .col-hint{font-size:calc(14*var(--u))}
 }
 </style>
 </head>
@@ -560,23 +585,31 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 </defs></svg>
 
 <div class="stage pre" id="stage">
-  <!-- 1. BRAND -->
-  <div class="acct tl px" style="--x:55;--y:24" data-d="8">
+  <!-- 1. HEADER BAR (white, like the main site): lockup + nav + saved heart + Bag + burger -->
+  <header class="hdrBar" id="hdrBar">
     <a class="brand" href="#stage" aria-label="ZUNIA — back to the top">
-      <span class="brandLogo"><picture><source type="image/avif" srcset="images/zunia-logo.avif"><source type="image/webp" srcset="images/zunia-logo.webp"><img src="images/zunia-logo.webp" alt="ZUNIA logo" width="96" height="96"></picture></span>
-      <span class="brandTxt"><span class="brandName">ZUNIA</span><span class="brandTag">Carried in gold light.</span></span>
+      <img src="images/zunia-lockup.jpg" alt="ZUNIA — Style Your Everyday" width="480" height="168">
     </a>
-  </div>
+    <nav class="hdrNav" aria-label="Sections">
+      <a href="#collection" data-nav="all" class="on">The Collection</a><a href="#collection" data-nav="totes">Totes</a><a href="#collection" data-nav="handbags">Handbags</a>
+    </nav>
+    <div class="hdrRight">
+      <button type="button" class="savedBtn" id="savedBtn" aria-label="Saved bags"><svg><use href="#ic-heart"/></svg><span class="savedCount" id="savedCount" hidden>0</span></button>
+      <button class="bagBtn" id="bagBtn" aria-label="Open bag and checkout"><span class="key"><svg><use href="#ic-bag"/></svg><span class="count" id="bagCount" hidden>0</span></span><span>Bag</span></button>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
 
   <!-- HEADER MENU -->
-  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   <nav class="menu" id="menu" aria-label="Site menu" hidden>
     <button type="button" id="menuCollection"><span class="mName">Our Collection</span><span class="mSub">11 styles — totes &amp; handbags</span></button>
+    <button type="button" id="menuTotes"><span class="mName">Totes</span><span class="mSub">7 styles — embroidered totes</span></button>
+    <button type="button" id="menuHandbags"><span class="mName">Handbags</span><span class="mSub">4 styles — structured handbags</span></button>
     <button type="button" id="menuHome"><span class="mName">Home</span><span class="mSub">Back to the wheel</span></button>
   </nav>
 
   <!-- 2. PRODUCT PANEL -->
-  <div class="prod tr px" style="--x:1388;--y:26" data-d="8">
+  <div class="prod tr px" style="--x:1388;--y:96" data-d="8">
     <div class="handbagsLabel" id="handbagsLabel">HANDBAGS</div>
     <div class="plist">
       <div class="headRow">
@@ -606,21 +639,17 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
     </div>
   </div>
 
-  <!-- BAG -->
-  <button class="bagBtn tr px" style="--x:1388;--y:400" data-d="6" id="bagBtn" aria-label="Open bag and checkout"><span class="key"><svg><use href="#ic-bag"/></svg><span class="count" id="bagCount" hidden>0</span></span><span>Bag</span></button>
-
-  <!-- HERO: giant name + shadow + bag -->
+  <!-- HERO: giant name (above the bag, never overlapping) + shadow + bag -->
   <div class="hero">
-    <div class="giant c px" style="--x:690;--y:calc(345 - 87*var(--gk,1))" data-d="14" id="giant"></div>
-    <div class="giantFront" id="giantFront" aria-hidden="true"></div>
-    <div class="shadow c" style="--x:700;--y:592" id="shadow"></div>
-    <div class="bagWrap c" style="--x:695;--y:350" id="bagWrap">
+    <div class="giant c px" style="--x:650;--y:220" data-d="14" id="giant"></div>
+    <div class="shadow c" style="--x:695;--y:750" id="shadow"></div>
+    <div class="bagWrap c" style="--x:695;--y:554" id="bagWrap">
       <div class="bagFloat" id="bagFloat"></div>
     </div>
   </div>
 
   <!-- 6. SELECTOR -->
-  <div class="sel c px" style="--x:720;--y:610" data-d="5">
+  <div class="sel c px" style="--x:695;--y:806" data-d="5">
     <button class="arrow" id="prevBtn" aria-label="Previous bag"><svg><use href="#ic-chev-l"/></svg></button>
     <div class="rail" id="rail">
       <div class="pill" id="pill"><div class="glyph"></div><div class="pillLabel">Select</div></div>
@@ -635,8 +664,8 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
     Our flagship — made for every day, made to be noticed.
   </div>
 
-  <!-- 8. BUY BAR -->
-  <div class="buybar bc px" style="--x:513;--y:836" data-d="6">
+  <!-- 8. BUY BAR (only Wishlist / Add to bag set — the duplicate right-side buttons are gone) -->
+  <div class="buybar br px" style="--x:1388;--y:836" data-d="6">
     <button class="wishBtn" id="wishBtn" aria-label="Add to wishlist" aria-pressed="false"><svg><use href="#ic-heart"/></svg></button>
     <div class="qty">
       <button type="button" id="qtyDec" aria-label="Decrease quantity">−</button>
@@ -646,14 +675,9 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
     <button class="addBtn" id="addBtn" type="button">ADD TO BAG</button>
   </div>
 
-  <!-- 9. ACTIONS -->
-  <div class="actionsWrap">
-    <button class="act bc px" style="--x:1022;--y:832" data-d="6" id="actY"><span class="key">Y</span><span>Wishlist</span></button>
-    <button class="act br px" style="--x:1388;--y:832" data-d="6" id="actB"><span class="key">B<span class="badge" id="badge">0</span></span><span>Add to bag</span></button>
-  </div>
 </div>
 
-<!-- OUR COLLECTION (adapted from ZUNIA landing #rail-section) -->
+<!-- OUR COLLECTION (hanging rail, adapted from ZUNIA landing #rail-section) -->
 <section class="collection" id="collection" aria-label="Our Collection">
   <div class="col-inner">
     <h2 class="col-headline">Our Collection</h2>
@@ -661,15 +685,32 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
       <button type="button" class="col-catbtn" data-cat="totes" aria-pressed="false"><span class="col-catbtn-full">Shop Totes &mdash; 7 styles</span><span class="col-catbtn-short">Totes &mdash; 7</span></button>
       <button type="button" class="col-catbtn" data-cat="handbags" aria-pressed="false"><span class="col-catbtn-full">Shop Handbags &mdash; 4 styles</span><span class="col-catbtn-short">Handbags &mdash; 4</span></button>
     </div>
-    <div class="col-groups" aria-label="Collection groups">
-      <span class="col-grouplabel on" data-group="totes">Totes &mdash; 7 styles</span>
-      <span class="col-grouplabel on" data-group="handbags">Handbags &mdash; 4 styles</span>
+    <div class="col-railzone" id="colRail" tabindex="0" role="region" aria-label="Collection rail — scroll sideways to browse the bags">
+      <div class="col-railtrack" id="colRailTrack">
+        <svg class="col-railsvg" id="colRailSvg" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="col-rail-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#E9DCBC"></stop>
+              <stop offset=".45" stop-color="#C2A877"></stop>
+              <stop offset="1" stop-color="#7F6743"></stop>
+            </linearGradient>
+          </defs>
+          <path class="col-rail-shadow" fill="none" stroke="rgba(80,60,35,.12)"></path>
+          <path class="col-rail-main" fill="none" stroke="url(#col-rail-grad)"></path>
+          <path class="col-rail-hi" fill="none" stroke="rgba(255,247,226,.85)"></path>
+        </svg>
+        <div class="col-grouplabel" id="colLabelTotes" data-group="totes">Totes &mdash; 7 styles</div>
+        <div class="col-grouplabel" id="colLabelHandbags" data-group="handbags">Handbags &mdash; 4 styles</div>
+        <!-- bags injected by JS -->
+      </div>
     </div>
-    <div class="col-rail" id="colRail" tabindex="0" role="region" aria-label="Collection rail — scroll sideways to browse the bags"></div>
     <div class="col-progress" aria-hidden="true"><div class="col-track"><div class="col-thumb" id="colProgThumb"></div></div></div>
     <div class="col-foot">
-      <p class="col-copy">Handcrafted in small batches.<br>Ordered on WhatsApp. Made to be carried.</p>
-      <button type="button" class="col-shop-link" id="colShopLink">Shop the Collection <svg width="15" height="10" viewBox="0 0 15 10" aria-hidden="true"><path d="M0 5 H13 M9 1 L13 5 L9 9" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></button>
+      <div class="col-hint"><span class="col-hint-rule"></span><span class="col-hint-text"><span class="col-hint-hover">Hover a bag &middot; click to open the ring</span><span class="col-hint-touch">Tap a bag to open the ring</span></span></div>
+      <div class="col-foot-right">
+        <p class="col-copy">Handcrafted in small batches.<br>Ordered on WhatsApp. Made to be carried.</p>
+        <button type="button" class="col-shop-link" id="colShopLink">Shop the Collection <svg width="15" height="10" viewBox="0 0 15 10" aria-hidden="true"><path d="M0 5 H13 M9 1 L13 5 L9 9" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></button>
+      </div>
     </div>
   </div>
 </section>
@@ -786,12 +827,13 @@ BAGS.forEach(b=>{ b.theme=themeFor(b); });
 
 /* ================= DOM ================= */
 const $=id=>document.getElementById(id);
-const root=document.documentElement, stage=$('stage'), giant=$('giant'), giantFront=$('giantFront'), shadowEl=$('shadow'),
+const root=document.documentElement, stage=$('stage'), giant=$('giant'), shadowEl=$('shadow'),
   bagWrap=$('bagWrap'), bagFloat=$('bagFloat'), track=$('track'), rail=$('rail'), pill=$('pill'),
   modelNumEl=$('modelNum'), modelNameEl=$('modelName'), colourwayEl=$('colourway'),
-  badge=$('badge'), descEl=$('desc'),
+  descEl=$('desc'),
   burger=$('burger'), menuEl=$('menu'),
-  colRail=$('colRail'), colProgThumb=$('colProgThumb'),
+  colRail=$('colRail'), colRailTrack=$('colRailTrack'), colRailSvg=$('colRailSvg'), colProgThumb=$('colProgThumb'),
+  savedBtn=$('savedBtn'), savedCountEl=$('savedCount'),
   wishBtn=$('wishBtn'), qtyVal=$('qtyVal');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (reducedMotion) document.body.classList.add('rm');
@@ -801,7 +843,7 @@ const isMobile=()=>mobileMQ.matches;
 const uPx=()=>isMobile()?Math.min(innerWidth/430,innerHeight/860):Math.min(innerWidth/1440,innerHeight/900);
 const layout=()=>isMobile()
   ? {thumb:46, gap:8,  pad:18, view:5*46+4*8,   trackW:11*46+10*8, lift:17}
-  : {thumb:82, gap:22, pad:18, view:7*82+6*22, trackW:11*82+10*22, lift:31};
+  : {thumb:64, gap:22, pad:18, view:5*64+4*22, trackW:11*64+10*22, lift:24};
 
 /* ================= THEME ================= */
 function setTheme(i){
@@ -831,23 +873,34 @@ document.body.appendChild(measureSpan);
 function measureEm(text){ measureSpan.textContent=text; return measureSpan.offsetWidth/100; }
 function computeGk(lines){
   const longest=Math.max(...lines.map(measureEm));
-  /* base font 185u; shrink only if the longest line would exceed 900u (clears the product panel) */
-  const gk=Math.min(1, 900/(185*longest));
-  root.style.setProperty('--gk', gk); /* on :root so #giant and #giantFront share it */
+  /* base font 140u; shrink only if the longest line would exceed 860u (clears
+     the product panel's hexagons at x>=1110 with the giant centred at 650).
+     Worst-case block is 2 lines x 0.94 x 140 = 263u, so with the top pinned
+     at 88u the name always ends by 351u — clear of the bag top at 372u. */
+  const gk=Math.min(1, 860/(140*longest));
+  root.style.setProperty('--gk', gk); /* on :root so the giant shares it */
+  /* pin the giant block's TOP edge at 88u (just below the white header bar):
+     the centre moves with the per-bag shrink factor, so the name never runs
+     under the bar on the longest names ("White Leather Handbag") */
+  const blockH=2*0.94*140*gk;
+  giant.style.setProperty('--y', 88+blockH/2);
   return gk;
 }
 function buildGiant(lines, startDown){
-  /* line 1 lives in #giant (behind the bag), line 2 in #giantFront (in front of
-     the bag) so the full name reads; both share the --gk shrink factor */
-  giant.innerHTML=''; giantFront.innerHTML='';
-  lines.forEach((line,li)=>{
+  /* BOTH lines live in #giant, stacked ABOVE the bag (2026-12-12 fix) — the
+     name and the bag never overlap on any bag; both share the --gk factor */
+  giant.innerHTML='';
+  lines.forEach((line)=>{
     const row=document.createElement('div'); row.className='gline';
     [...line].forEach(ch=>{
-      const c=document.createElement('span'); c.className='ch'; c.textContent=ch;
+      const c=document.createElement('span'); c.className='ch';
+      /* a plain space in an inline-block span collapses to zero width
+         ("BlushPink") — a non-breaking space keeps the word gap */
+      c.textContent=ch===' '?'\u00A0':ch;
       if (startDown) c.style.transform='translateY(105%)';
       row.appendChild(c);
     });
-    (li===0?giant:giantFront).appendChild(row);
+    giant.appendChild(row);
   });
   computeGk(lines);
 }
@@ -946,8 +999,8 @@ function slidePill(i, instant){
 function markThumb(i){
   track.querySelectorAll('.thumb').forEach((t,k)=>t.classList.toggle('sel', k===i));
 }
-/* all visible giant letters, line 1 (#giant) then line 2 (#giantFront), in stagger order */
-const giantLetters=()=>[...giant.querySelectorAll('.ch'), ...giantFront.querySelectorAll('.ch')];
+/* all visible giant letters, line 1 then line 2, in stagger order */
+const giantLetters=()=>[...giant.querySelectorAll('.ch')];
 
 /* ================= §6 SWITCHING go(i) ================= */
 let current=START, busy=false, queued=null, swapToken=0;
@@ -958,11 +1011,17 @@ function syncBuyBar(){
   wishBtn.classList.toggle('active', wishlist.has(current));
   wishBtn.setAttribute('aria-pressed', wishlist.has(current)?'true':'false');
   wishBtn.setAttribute('aria-label', (wishlist.has(current)?'Remove from wishlist: ':'Add to wishlist: ')+BAGS[current].name);
+  /* header "Saved bags" heart mirrors the same wishlist state (count badge
+     like the main site's zh-saved-count; filled while anything is saved) */
+  const n=wishlist.size;
+  savedCountEl.textContent=n; savedCountEl.hidden=n===0;
+  savedBtn.classList.toggle('has-saved', n>0);
+  savedBtn.setAttribute('aria-label', n>0?('Saved bags ('+n+')'):'Saved bags');
 }
 function toggleWishlist(){
   userInteract();
   if (wishlist.has(current)) wishlist.delete(current); else wishlist.add(current);
-  syncBuyBar();
+  syncBuyBar(); syncColFav();
 }
 function swapGiant(lines){
   const token=++swapToken;
@@ -1084,13 +1143,10 @@ addEventListener('wheel',e=>{
 
 $('prevBtn').addEventListener('click',()=>{ userInteract(); go(current-1); });
 $('nextBtn').addEventListener('click',()=>{ userInteract(); go(current+1); });
-$('actY').addEventListener('click',toggleWishlist);
-$('actB').addEventListener('click',()=>{ addToBag(); });
 $('addBtn').addEventListener('click',()=>{ addToBag(); });
 $('wishBtn').addEventListener('click',toggleWishlist);
 $('qtyDec').addEventListener('click',()=>{ qty=Math.max(1,qty-1); syncBuyBar(); });
 $('qtyInc').addEventListener('click',()=>{ qty=Math.min(9,qty+1); syncBuyBar(); });
-$('badge').addEventListener('click',e=>{ e.stopPropagation(); openCheckout(); }); // bag count badge opens checkout
 addEventListener('keydown',e=>{
   const tg=(e.target&&e.target.tagName)||'';
   if (tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA'){
@@ -1130,17 +1186,122 @@ function setMenu(open, focusBurger){
 function scrollToTop(){ window.scrollTo({top:0, behavior: reducedMotion?'auto':'smooth'}); }
 function scrollToCollection(){ ensureCollection(); $('collection').scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'start'}); }
 burger.addEventListener('click', ()=>{ userInteract(); setMenu(!menuOpen); });
-$('menuCollection').addEventListener('click', ()=>{ setMenu(false); scrollToCollection(); });
+$('menuCollection').addEventListener('click', ()=>{ setMenu(false); navToCollection('all'); });
+$('menuTotes').addEventListener('click', ()=>{ setMenu(false); navToCollection('totes'); });
+$('menuHandbags').addEventListener('click', ()=>{ setMenu(false); navToCollection('handbags'); });
 $('menuHome').addEventListener('click', ()=>{ setMenu(false); scrollToTop(); });
+/* header nav (desktop) + burger-menu links: same destinations as the main
+   site's header links — The Collection shows all, Totes/Handbags filter */
+function navToCollection(cat){
+  ensureCollection();
+  setColFilter(cat, false);
+  document.querySelectorAll('.hdrNav a').forEach(a=>a.classList.toggle('on', a.dataset.nav===cat));
+  scrollToCollection();
+}
+document.querySelectorAll('.hdrNav a').forEach(a=>a.addEventListener('click', e=>{
+  e.preventDefault(); userInteract(); navToCollection(a.dataset.nav);
+}));
+/* header "Saved bags" heart: jumps the wheel to the first saved bag (same
+   wishlist state as the buy-bar heart — no second system) */
+savedBtn.addEventListener('click', ()=>{
+  userInteract();
+  if (wishlist.size===0){ scrollToTop(); return; }
+  const first=[...wishlist].sort((a,b)=>a-b)[0];
+  go(first); scrollToTop();
+});
 document.addEventListener('click', e=>{
   if (!menuOpen) return;
   if (e.target.closest('#menu') || e.target.closest('#burger')) return;
   setMenu(false);
 });
 
-/* ================= OUR COLLECTION (rail below the hero) ================= */
+/* ================= OUR COLLECTION (hanging rail below the hero) ================= */
 const isTote=b=>b.name.endsWith('Tote');
 let colFilter='all', colBuilt=false;
+/* Rail order (the main site's rail order): all 7 totes first in code order,
+   then the 4 handbags in code order — derived from the BAGS array, never
+   retyped. Wheel order (flagship first) is untouched. */
+const RAIL_ORDER=BAGS.map((b,i)=>i).sort((a,b)=>{
+  const ta=isTote(BAGS[a])?0:1, tb=isTote(BAGS[b])?0:1;
+  return ta-tb || (BAGS[a].num<BAGS[b].num?-1:1);
+});
+/* rail geometry in u units (desktop / mobile); each bag hangs at railY(x) on
+   the sagging cord, its hook ring sitting on the line */
+const railGeom=()=>isMobile()
+  ? {start:80, gap:132, bagW:150, railTop:56, sag:26}
+  : {start:113, gap:170, bagW:210, railTop:64, sag:46};
+const colLabelTotes=$('colLabelTotes'), colLabelHandbags=$('colLabelHandbags');
+let colLabelAnchors={totes:null, handbags:null}; /* group-label anchor x, in u units */
+function colVisibleIdx(){
+  return RAIL_ORDER.filter(idx=>{
+    if (colFilter==='all') return true;
+    return colFilter==='totes'?isTote(BAGS[idx]):!isTote(BAGS[idx]);
+  });
+}
+function railYc(x, Wc, g){
+  const t=(x-Wc/2)/(Wc/2);
+  return g.railTop + g.sag*(1-t*t);
+}
+/* positions every visible bag on the cord + draws the cord + places the group
+   labels above their groups; re-run on build / filter / resize */
+function layoutRail(){
+  if (!colBuilt) return;
+  const g=railGeom(), u=uPx(), vis=colVisibleIdx();
+  const Wc=g.start + Math.max(0,vis.length-1)*g.gap + g.bagW + 60;
+  colRailTrack.style.width=(Wc*u)+'px';
+  /* the sagging cord: one quadratic across the whole track */
+  colRailSvg.setAttribute('width', Wc*u);
+  colRailSvg.setAttribute('height', colRail.clientHeight);
+  const y0=g.railTop*u, yc=(g.railTop+2*g.sag)*u;
+  const d='M0 '+y0.toFixed(2)+' Q '+(Wc*u/2).toFixed(2)+' '+yc.toFixed(2)+' '+(Wc*u).toFixed(2)+' '+y0.toFixed(2);
+  colRailSvg.querySelectorAll('path').forEach(p=>p.setAttribute('d', d));
+  colRailSvg.querySelector('.col-rail-shadow').setAttribute('stroke-width', (3*u).toFixed(2));
+  colRailSvg.querySelector('.col-rail-main').setAttribute('stroke-width', (5.2*u).toFixed(2));
+  colRailSvg.querySelector('.col-rail-hi').setAttribute('stroke-width', (1.1*u).toFixed(2));
+  colRailSvg.querySelector('.col-rail-shadow').setAttribute('transform', 'translate(0 '+(4*u).toFixed(2)+')');
+  colRailSvg.querySelector('.col-rail-hi').setAttribute('transform', 'translate(0 '+(-1.3*u).toFixed(2)+')');
+  const bags=colRailTrack.querySelectorAll('.col-bag');
+  bags.forEach(el=>{
+    const idx=+el.dataset.idx;
+    const j=vis.indexOf(idx);
+    el.hidden=j<0;
+    if (j<0) return;
+    const x=g.start + j*g.gap;
+    el.style.left=(x*u)+'px';
+    el.style.top=((railYc(x, Wc, g)-13)*u)+'px'; /* hook ring (cy 13) sits on the cord */
+  });
+  /* group-label anchors: the first visible bag of each group; the labels
+     themselves are clamped into the visible window by positionColLabels()
+     (like the main site) so they never clip off-screen */
+  colLabelAnchors={totes:null, handbags:null};
+  [['totes', colLabelTotes], ['handbags', colLabelHandbags]].forEach(([grp, lbl])=>{
+    const first=vis.find(idx=>isTote(BAGS[idx])===(grp==='totes'));
+    if (first===undefined){ lbl.hidden=true; return; }
+    colLabelAnchors[grp]=g.start + vis.indexOf(first)*g.gap;
+  });
+  positionColLabels();
+  updateColProgress();
+}
+/* group labels ride above the rail over their groups, clamped so they never
+   clip off-screen (main-site behaviour); re-run on rail scroll */
+function positionColLabels(){
+  if (!colBuilt) return;
+  const g=railGeom(), u=uPx();
+  const vis=colVisibleIdx();
+  const Wc=g.start + Math.max(0,vis.length-1)*g.gap + g.bagW + 60;
+  const slU=colRail.scrollLeft/u, zoneWU=colRail.clientWidth/u;
+  [['totes', colLabelTotes], ['handbags', colLabelHandbags]].forEach(([grp, lbl])=>{
+    const ax=colLabelAnchors[grp];
+    if (ax===null||ax===undefined){ lbl.hidden=true; return; }
+    lbl.hidden=false;
+    const lwU=(lbl.offsetWidth||0)/u;
+    const vxU=Math.max(lwU/2+6, Math.min(ax-slU, zoneWU-lwU/2-6));
+    lbl.style.left=((slU+vxU)*u)+'px';
+    /* top from the CLAMPED x: railY dives for off-screen anchors, which
+       would otherwise pull the label up into the headline */
+    lbl.style.top=((railYc(slU+vxU, Wc, g)-8)*u)+'px';
+  });
+}
 /* The rail is built only when the section nears the viewport — its 11 lazy
    thumbs would otherwise all load at boot (Chrome's lazy threshold reaches
    below-fold content) and blow the ~369 KB initial-load budget. */
@@ -1153,29 +1314,58 @@ function initCollectionLazy(){
     io.observe($('collection'));
   } else ensureCollection();
 }
-function colCatOf(bag){ return (isTote(bag)?'Tote':'Handbag')+' · '+(bag.cat.includes('Signature')?'Signature':'Everyday'); }
 function buildCollection(){
   const frag=document.createDocumentFragment();
-  BAGS.forEach((bag,i)=>{
-    const card=document.createElement('button');
-    card.type='button'; card.className='col-card'; card.dataset.idx=i;
-    card.setAttribute('aria-label', bag.name+' — '+bag.code+' — select in the wheel');
-    const disc=document.createElement('div'); disc.className='disc';
-    const fit=document.createElement('div'); fit.className='fit'; fit.style.setProperty('--ar', bag.ar);
-    fit.appendChild(makePicture(bag,'thumb',true).pic);
-    disc.appendChild(fit); card.appendChild(disc);
-    const nm=document.createElement('div'); nm.className='cName'; nm.textContent=bag.name; card.appendChild(nm);
-    const cd=document.createElement('div'); cd.className='cCode'; cd.textContent=bag.code; card.appendChild(cd);
-    const ct=document.createElement('div'); ct.className='cCat'; ct.textContent=colCatOf(bag); card.appendChild(ct);
-    card.addEventListener('click', ()=>{ userInteract(); go(i); scrollToTop(); });
-    frag.appendChild(card);
+  RAIL_ORDER.forEach((idx,k)=>{
+    const bag=BAGS[idx];
+    const g=document.createElement('div');
+    g.className='col-bag col-in'; g.dataset.idx=idx;
+    const lift=document.createElement('div'); lift.className='col-lift';
+    lift.style.animationDelay=(k*60)+'ms';
+    lift.innerHTML='<svg class="col-hook" viewBox="0 0 12 18" aria-hidden="true"><path d="M6 1 C6 5 6 7 6 9.5" stroke="#3E2F2F" stroke-width="1.6" fill="none"></path><circle cx="6" cy="13" r="3.4" fill="none" stroke="#B08D57" stroke-width="1.4"></circle></svg>';
+    const imgWrap=document.createElement('div'); imgWrap.className='col-bagimg';
+    imgWrap.appendChild(makePicture(bag,'thumb',true).pic);
+    lift.appendChild(imgWrap);
+    const sh=document.createElement('div'); sh.className='col-bagshadow'; lift.appendChild(sh);
+    const nm=document.createElement('div'); nm.className='col-bagname';
+    const nn=document.createElement('span'); nn.className='col-bagname-n'; nn.textContent=bag.name; nm.appendChild(nn);
+    const nc=document.createElement('span'); nc.className='col-bagname-c'; nc.textContent=bag.num+' / '+bag.code; nm.appendChild(nc);
+    lift.appendChild(nm);
+    const fav=document.createElement('button');
+    fav.type='button'; fav.className='col-fav';
+    fav.setAttribute('aria-pressed', wishlist.has(idx)?'true':'false');
+    fav.setAttribute('aria-label', 'Save '+bag.name);
+    fav.innerHTML='<svg><use href="#ic-heart"/></svg>';
+    fav.addEventListener('click', e=>{ e.stopPropagation(); toggleFav(idx); });
+    lift.appendChild(fav);
+    const hit=document.createElement('button');
+    hit.type='button'; hit.className='col-hit';
+    hit.style.setProperty('--ar', bag.ar);
+    hit.setAttribute('aria-label', bag.name+', '+bag.code+' — select in the wheel');
+    hit.addEventListener('click', ()=>{ userInteract(); go(idx); scrollToTop(); });
+    lift.appendChild(hit);
+    g.appendChild(lift);
+    frag.appendChild(g);
   });
-  colRail.appendChild(frag);
-  syncColSel(START);
-  updateColProgress();
+  colRailTrack.appendChild(frag);
+  layoutRail();
+  syncColSel(START); syncColFav();
+}
+function toggleFav(idx){
+  userInteract();
+  if (wishlist.has(idx)) wishlist.delete(idx); else wishlist.add(idx);
+  syncBuyBar(); syncColFav();
+}
+function syncColFav(){
+  if (!colBuilt) return;
+  colRailTrack.querySelectorAll('.col-bag').forEach(g=>{
+    const f=g.querySelector('.col-fav');
+    if (f) f.setAttribute('aria-pressed', wishlist.has(+g.dataset.idx)?'true':'false');
+  });
 }
 function syncColSel(i){
-  colRail.querySelectorAll('.col-card').forEach((c,k)=>c.classList.toggle('col-sel', k===i));
+  if (!colBuilt) return;
+  colRailTrack.querySelectorAll('.col-bag').forEach(c=>c.classList.toggle('col-sel', +c.dataset.idx===i));
 }
 function updateColProgress(){
   const max=colRail.scrollWidth-colRail.clientWidth;
@@ -1189,17 +1379,24 @@ function setColFilter(cat, toggle){
   if (toggle && colFilter===cat) cat='all';
   colFilter=cat;
   document.querySelectorAll('.col-catbtn').forEach(b=>b.setAttribute('aria-pressed', String(colFilter===b.dataset.cat)));
-  document.querySelectorAll('.col-grouplabel').forEach(l=>l.classList.toggle('on', colFilter==='all'||colFilter===l.dataset.group));
-  colRail.querySelectorAll('.col-card').forEach(card=>{
-    const bag=BAGS[+card.dataset.idx];
-    card.hidden=!(colFilter==='all' || (colFilter==='totes'?isTote(bag):!isTote(bag)));
-  });
+  layoutRail();
   colRail.scrollTo({left:0, behavior: reducedMotion?'auto':'smooth'});
   updateColProgress();
 }
 document.querySelectorAll('.col-catbtn').forEach(b=>b.addEventListener('click', ()=>setColFilter(b.dataset.cat, true)));
 $('colShopLink').addEventListener('click', ()=>{ ensureCollection(); setColFilter('all', false); colRail.scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'nearest'}); });
-colRail.addEventListener('scroll', updateColProgress, {passive:true});
+colRail.addEventListener('scroll', ()=>{ updateColProgress(); positionColLabels(); }, {passive:true});
+/* vertical wheel over the rail scrolls the rail sideways (like the main site);
+   at either end the page scrolls instead */
+colRail.addEventListener('wheel', e=>{
+  if (Math.abs(e.deltaX)>Math.abs(e.deltaY)) return; /* native horizontal scroll */
+  const max=colRail.scrollWidth-colRail.clientWidth;
+  if (max<=0) return;
+  const next=colRail.scrollLeft+e.deltaY;
+  if (next<0||next>max) return;
+  e.preventDefault();
+  colRail.scrollLeft=next;
+},{passive:false});
 
 /* ================= §8 HOVER PARALLAX + IDLE FLOAT ================= */
 let mx=0,my=0,tx=0,ty=0,introDone=false;
@@ -1257,9 +1454,11 @@ function landBag(){
   qty=1; syncBuyBar();
   syncBagUI();
   if (checkoutOpen) renderCart(); // FIX: drawer opened mid-flight must refresh when the item lands
-  const pop=badge.animate([{scale:0},{scale:1.35,offset:.55},{scale:1}],{duration:480,fill:'forwards'});
-  pop.onfinish=()=>{ badge.style.scale='1'; pop.cancel(); };
-  $('actB').querySelector('.key').animate(
+  /* the old actB badge is gone with the duplicate buttons — pop the header
+     Bag count and squash the main ADD TO BAG button instead */
+  const pop=bagCountEl.animate([{scale:0},{scale:1.35,offset:.55},{scale:1}],{duration:480,fill:'forwards'});
+  pop.onfinish=()=>{ bagCountEl.style.scale='1'; pop.cancel(); };
+  $('addBtn').animate(
     [{scale:'1 1'},{scale:'1.28 .8',offset:.4},{scale:'.9 1.1',offset:.7},{scale:'1 1'}],
     {duration:520,easing:'ease-out'});
 }
@@ -1274,8 +1473,7 @@ const coDrawer=$('coDrawer'), coBackdrop=$('coBackdrop'), coCartView=$('coCartVi
 
 function cartQty(){ let n=0; cart.forEach(l=>n+=l.qty); return n; }
 function syncBagUI(){
-  const n=cartQty(); badge.textContent=n;
-  badge.style.scale=n>0?'1':'0';
+  const n=cartQty();
   bagCountEl.textContent=n; bagCountEl.hidden=n===0;
 }
 function lineHTML(idx,line){
@@ -1326,7 +1524,6 @@ $('bagBtn').addEventListener('click',openCheckout);
 $('coClose').addEventListener('click',closeCheckout);
 coBackdrop.addEventListener('click',closeCheckout);
 $('coEmptyClose').addEventListener('click',closeCheckout);
-$('badge').addEventListener('click',e=>{ e.stopPropagation(); openCheckout(); });
 
 /* ---- form validation + place order ---- */
 const FIELDS={
@@ -1421,12 +1618,11 @@ function startIntro(){
   ],{duration:1500,delay:380,easing:'cubic-bezier(.33,1,.68,1)',fill:'backwards'}));
   anims.push(shadowEl.animate([{opacity:0,scale:'.5 .6'},{opacity:1,scale:'1 1'}],
     {duration:1300,delay:520,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
-  anims.push(...fadeUp([document.querySelector('.acct')],650,14));
+  anims.push(...fadeUp([document.querySelector('.hdrBar')],650,14));
   anims.push(...fadeUp([document.querySelector('.handbagsLabel')],720,14));
   anims.push(...fadeUp([...document.querySelectorAll('.headRow,.featRow')],800,12,90));
   anims.push(...fadeUp([document.querySelector('.desc')],1000,14));
   anims.push(...fadeUp([document.querySelector('.buybar')],1080,14));
-  anims.push(...fadeUp([...document.querySelectorAll('.act')],1120,10,70));
   anims.push(...fadeUp([document.querySelector('.bagBtn')],1180,10));
   anims.push(...fadeUp([document.querySelector('.burger')],1180,10));
   const pops=[$('prevBtn'),...track.querySelectorAll('.thumb'),$('nextBtn')];
@@ -1458,7 +1654,7 @@ setTimeout(()=>startIntro(),4000); // failsafe
 let rzT;
 addEventListener('resize',()=>{
   clearTimeout(rzT);
-  rzT=setTimeout(()=>{ computeGk(BAGS[current].giant); slideRail(current,true); slidePill(current,true); updateColProgress(); },150);
+  rzT=setTimeout(()=>{ computeGk(BAGS[current].giant); slideRail(current,true); slidePill(current,true); if (colBuilt) layoutRail(); updateColProgress(); },150);
 });
 </script>
 </body>
