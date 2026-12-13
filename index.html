@@ -1731,6 +1731,14 @@ requestAnimationFrame(raf);
 const cart=new Map(); // bag index -> {qty}
 function addToBag(){
   userInteract();
+  /* INSTANT BADGE: the count + header badge update synchronously here, at
+     tap time. The 950ms flight below is purely visual — landBag() must NOT
+     re-count (see landBag). Same 9-cap as before. */
+  const line=cart.get(current);
+  if (line) line.qty=Math.min(9,line.qty+qty); else cart.set(current,{qty:Math.min(9,qty)});
+  qty=1; syncBuyBar();
+  syncBagUI();
+  if (checkoutOpen) renderCart(); // drawer open mid-tap refreshes at once
   const wr=bagWrap.getBoundingClientRect();
   const key=$('addBtn').getBoundingClientRect();
   const sx=wr.left, sy=wr.top, ex=key.left+key.width/2, ey=key.top+key.height/2;
@@ -1756,14 +1764,10 @@ function addToBag(){
   anim.onfinish=()=>{ flyer.hidden=true; anim.cancel(); landBag(); };
 }
 function landBag(){
-  const line=cart.get(current);
-  /* P2-5 (bug-hunt fix): the drawer +/- buttons cap a line at 9, but
-     repeated ADD TO BAG bypassed the cap (10x spam → qty 10). Cap here too;
-     the badge is the capped total via cartQty()/syncBagUI() below. */
-  if (line) line.qty=Math.min(9,line.qty+qty); else cart.set(current,{qty:Math.min(9,qty)});
-  qty=1; syncBuyBar();
-  syncBagUI();
-  if (checkoutOpen) renderCart(); // FIX: drawer opened mid-flight must refresh when the item lands
+  /* VISUAL-ONLY: the cart count + badge were already updated synchronously
+     in addToBag() at tap time — do NOT re-count here (a second increment
+     would double-count every tap). Only the badge pop + button squash. */
+  if (checkoutOpen) renderCart(); // harmless re-render; drawer lines already current
   /* the old actB badge is gone with the duplicate buttons — pop the header
      Bag count and squash the main ADD TO BAG button instead */
   const pop=bagCountEl.animate([{scale:0},{scale:1.35,offset:.55},{scale:1}],{duration:480,fill:'forwards'});
