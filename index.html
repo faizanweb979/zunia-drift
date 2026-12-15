@@ -797,9 +797,12 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .heartPop svg{width:100%;height:100%;fill:currentColor;filter:drop-shadow(0 6px 16px rgba(42,27,22,.35))}
 .heartPop.hollow svg{fill:none;stroke:currentColor;stroke-width:1.6}
 
-/* Rail hover lift REMOVED (15 Dec, Faizan's call): rail cards stay still on
-   hover/focus/active — no lift, no shadow, no name-colour change. Keyboard
-   focus keeps its own visible outline on the hit button below. */
+/* Rail hover lift RESTORED (15 Dec, Faizan's correction: only the shadow was
+   to go — the lift stays). No box-shadow on hover/focus/active. */
+.col-bag:hover .col-lift{transform:translateY(calc(8*var(--u))) scale(1.04)}
+.col-bag:hover{z-index:5}
+.col-bag:focus-within .col-lift,.col-bag:active .col-lift{transform:translateY(calc(8*var(--u))) scale(1.04)}
+.col-bag:hover .col-bagname-n,.col-bag:focus-within .col-bagname-n,.col-bag:active .col-bagname-n{color:#A34A2E}
 .col-bag:focus-within{outline:none}
 .col-hit:focus-visible{outline:2px solid #B08D57;outline-offset:2px}
 
