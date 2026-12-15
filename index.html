@@ -607,10 +607,8 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .col-bag{position:absolute;left:0;top:0;width:calc(210*var(--u));transform:translateX(-50%);z-index:1}
 .col-bag[hidden]{display:none}
 .col-bag.col-sel{z-index:4}
-.col-bag:hover{z-index:5}
-.col-lift{position:relative;transition:transform .42s cubic-bezier(.22,1,.36,1),box-shadow .42s cubic-bezier(.22,1,.36,1);transform-origin:50% 0}
+.col-lift{position:relative;transition:transform .42s cubic-bezier(.22,1,.36,1);transform-origin:50% 0}
 .col-bag.col-sel .col-lift{transform:translateY(calc(4*var(--u))) scale(1.02)}
-.col-bag:hover .col-lift{transform:translateY(calc(8*var(--u))) scale(1.04)}
 .col-hook{display:block;width:calc(12*var(--u));height:calc(18*var(--u));margin:0 auto}
 .col-bagimg{position:relative;margin-top:calc(-2*var(--u))}
 .col-bagimg picture{display:block}
@@ -799,16 +797,9 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .heartPop svg{width:100%;height:100%;fill:currentColor;filter:drop-shadow(0 6px 16px rgba(42,27,22,.35))}
 .heartPop.hollow svg{fill:none;stroke:currentColor;stroke-width:1.6}
 
-/* ============ RAIL HOVER LIFT (bughunt3 #9) ============
-   The hover lift already existed; focus (keyboard tab onto the card's hit
-   button) and active (touch tap) now lift identically, and the bag name
-   highlights so the hover/focus target reads clearly. Pure CSS — no JS, so
-   drag-to-scroll and click-to-open are untouched. */
-.col-bag:focus-within .col-lift,.col-bag:active .col-lift{transform:translateY(calc(8*var(--u))) scale(1.04)}
-/* bughunt3 shadow fix: the lift state carries a soft warm drop shadow so the
-   lift reads (previously box-shadow was none in every state). */
-.col-bag:hover .col-lift,.col-bag:focus-within .col-lift,.col-bag:active .col-lift{box-shadow:0 calc(12*var(--u)) calc(28*var(--u)) rgba(62,46,32,.25)}
-.col-bag:hover .col-bagname-n,.col-bag:focus-within .col-bagname-n{color:#A34A2E}
+/* Rail hover lift REMOVED (15 Dec, Faizan's call): rail cards stay still on
+   hover/focus/active — no lift, no shadow, no name-colour change. Keyboard
+   focus keeps its own visible outline on the hit button below. */
 .col-bag:focus-within{outline:none}
 .col-hit:focus-visible{outline:2px solid #B08D57;outline-offset:2px}
 
