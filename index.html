@@ -178,6 +178,12 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   --sw:calc(300*var(--u));
   width:var(--sw);height:calc(var(--sw)/var(--boxAr));z-index:2;
   perspective:calc(1400*var(--u));
+  /* BUGHUNT3 #10 (double-tap hero to save): .hero is pointer-events:none,
+     so the bag never received clicks — re-enable them on the bag box only
+     (it overlaps nothing interactive: giant is pointer-events:none, the
+     selector sits below it, the product panel is right of it). touch-action
+     stops mobile double-tap zoom so dblclick still fires. */
+  pointer-events:auto;touch-action:manipulation;
 }
 .bagFloat{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 .bag{position:absolute;inset:0;opacity:0}
@@ -418,11 +424,23 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .co-backdrop[hidden],.co-drawer[hidden]{display:none}
 .co-drawer{
   position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:100;
-  background:linear-gradient(180deg,var(--bgA),var(--bgB));
+  /* BUGHUNT3-DARK (fix #4): the drawer background used to flip with the bag
+     theme (linear-gradient(var(--bgA),var(--bgB))) — on the 3 dark bags it
+     went dark maroon, so the theme --sub/--ink (pale cream on dark bags)
+     printed near-invisible on the white cards (measured 1.15–1.62 vs white)
+     AND on the gradient itself (labels 2.92–4.15 vs bgB). A fixed warm-cream
+     background lets ALL drawer text use one fixed dark ink, readable on
+     every bag; on the 8 light bags the cream is visually near-identical to
+     the old light gradient. Buttons keep their themed --esp/--gold/--burnt. */
+  background:linear-gradient(180deg,#FCF7F0,#F7EEE2);
+  --ink:#241812; --sub:#4A3B34;
   color:var(--ink);box-shadow:-14px 0 44px rgba(0,0,0,.28);
   transform:translateX(103%);transition:transform .38s cubic-bezier(.22,1,.36,1);
   display:flex;flex-direction:column;
 }
+/* BUGHUNT3-DARK: the "copied" status line is --burnt (3.52 vs cream on dark
+   bags) — scope it to the same fixed dark ink as the rest of the drawer. */
+.co-drawer .co-copied{color:var(--sub)}
 .co-drawer.open{transform:translateX(0)}
 .co-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}
 .co-head h2{font-size:22px;font-weight:900;letter-spacing:-.01em}
@@ -590,7 +608,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .col-bag[hidden]{display:none}
 .col-bag.col-sel{z-index:4}
 .col-bag:hover{z-index:5}
-.col-lift{position:relative;transition:transform .42s cubic-bezier(.22,1,.36,1);transform-origin:50% 0}
+.col-lift{position:relative;transition:transform .42s cubic-bezier(.22,1,.36,1),box-shadow .42s cubic-bezier(.22,1,.36,1);transform-origin:50% 0}
 .col-bag.col-sel .col-lift{transform:translateY(calc(4*var(--u))) scale(1.02)}
 .col-bag:hover .col-lift{transform:translateY(calc(8*var(--u))) scale(1.04)}
 .col-hook{display:block;width:calc(12*var(--u));height:calc(18*var(--u));margin:0 auto}
@@ -744,6 +762,88 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
      +68px on scrollHeight). 64u keeps the desktop bottom padding as the base. */
   .collection{padding-bottom:calc(64*var(--u) + 68px + env(safe-area-inset-bottom,0px))}
 }
+
+/* ============ ADDED ✓ TOAST (bughunt3 #8) ============
+   Fixed pill above the sticky CTA on phones (bar is 68px tall), bottom-right
+   on desktop. One toast at a time; a new add replaces/refreshes it. */
+.bagToast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(8px);z-index:70;
+  display:flex;align-items:center;gap:14px;width:max-content;max-width:min(92vw,420px);
+  padding:12px 12px 12px 18px;border-radius:999px;background:#2A1B16;color:#F9F2E9;
+  box-shadow:0 10px 28px rgba(42,27,22,.35);
+  font-size:14px;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s cubic-bezier(.22,1,.36,1);
+}
+.bagToast span{min-width:0}
+.bagToast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.bagToast[hidden]{display:none}
+.bagToast button{
+  flex:none;min-height:36px;padding:0 14px;border-radius:999px;background:#E8A85C;color:#2A1B16;
+  font-size:13px;font-weight:800;letter-spacing:.02em;
+}
+.bagToast button:active{transform:translateY(1px)}
+@media (max-width:900px){
+  .bagToast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ============ HEART BURST + HEART POP (bughunt3 #7 / #10) ============
+   Burst hearts are pointer-events:none so they never block clicks; the pop
+   is a single big heart centred on the hero bag. Both are WAAPI-driven from
+   JS (no CSS animation to disable) and skipped entirely under
+   prefers-reduced-motion. */
+.burst{position:fixed;left:0;top:0;z-index:80;pointer-events:none;width:0;height:0}
+.burst i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;color:#B98179}
+.burst i:nth-child(even){color:#D8A7A0}
+.burst i svg{width:100%;height:100%;fill:currentColor}
+.heartPop{position:absolute;left:50%;top:50%;z-index:6;pointer-events:none;width:96px;height:96px;margin:-48px 0 0 -48px;color:#B98179}
+.heartPop svg{width:100%;height:100%;fill:currentColor;filter:drop-shadow(0 6px 16px rgba(42,27,22,.35))}
+.heartPop.hollow svg{fill:none;stroke:currentColor;stroke-width:1.6}
+
+/* ============ RAIL HOVER LIFT (bughunt3 #9) ============
+   The hover lift already existed; focus (keyboard tab onto the card's hit
+   button) and active (touch tap) now lift identically, and the bag name
+   highlights so the hover/focus target reads clearly. Pure CSS — no JS, so
+   drag-to-scroll and click-to-open are untouched. */
+.col-bag:focus-within .col-lift,.col-bag:active .col-lift{transform:translateY(calc(8*var(--u))) scale(1.04)}
+/* bughunt3 shadow fix: the lift state carries a soft warm drop shadow so the
+   lift reads (previously box-shadow was none in every state). */
+.col-bag:hover .col-lift,.col-bag:focus-within .col-lift,.col-bag:active .col-lift{box-shadow:0 calc(12*var(--u)) calc(28*var(--u)) rgba(62,46,32,.25)}
+.col-bag:hover .col-bagname-n,.col-bag:focus-within .col-bagname-n{color:#A34A2E}
+.col-bag:focus-within{outline:none}
+.col-hit:focus-visible{outline:2px solid #B08D57;outline-offset:2px}
+
+/* ============ SHARE BUTTONS (bughunt3 #11) ============
+   Hero share is a white circle like the wishlist heart; rail share mirrors
+   the rail heart on the opposite corner; Saved-row share is a small round
+   button under the row heart. All are plain wa.me text links (no attach). */
+.shareBtn{
+  --as:calc(46*var(--u));
+  position:relative;isolation:isolate;
+  width:max(44px,var(--as));height:max(44px,var(--as));
+  margin:calc((var(--as) - max(44px,var(--as)))/2);
+  border-radius:50%;flex:none;text-decoration:none;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.shareBtn::before{
+  content:'';position:absolute;inset:0;margin:auto;z-index:-1;
+  width:var(--as);height:var(--as);border-radius:50%;background:#fff;
+  box-shadow:0 calc(3*var(--u)) calc(10*var(--u)) color-mix(in srgb,var(--sh) 14%,transparent);
+}
+.shareBtn:hover{transform:scale(1.1)}
+.shareBtn svg{width:calc(.52*var(--as));height:calc(.52*var(--as));color:var(--keyInk);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.col-share{
+  position:absolute;right:calc(6*var(--u));top:calc(14*var(--u));z-index:2;
+  width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(249,242,233,.88);border:1px solid #E6D9D2;color:#3E3A3C;text-decoration:none;
+}
+.col-share svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sv-share{
+  width:44px;height:44px;flex:none;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--sub);text-decoration:none;
+}
+.sv-share svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
 </style>
 </head>
 <body>
@@ -758,6 +858,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.5 9C20.5 15 12 20 12 20Z"/></symbol>
   <symbol id="ic-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.8H8a1.8 1.8 0 0 1-1.8-1.8L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></g></symbol>
   <symbol id="ic-wa" viewBox="0 0 24 24"><path d="M12 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4Zm-3.6 4.6c-.2 0-.5.1-.7.4-.3.4-.2 1.3.5 2.4.7 1 1.6 1.8 2.3 2.3.6.4 1.2.6 1.7.6.6 0 1-.3 1.2-.7.2-.3.5-.8.7-1.1.1-.3 0-.5-.2-.7l-1.1-.7c-.2-.1-.4 0-.6.2l-.4.5c-.1.2-.3.2-.5.1-.5-.3-1.1-.9-1.5-1.5-.2-.3-.1-.4.1-.6l.5-.4c.2-.2.3-.4.2-.6-.1-.3-.3-.9-.4-1.2-.2-.4-.3-.6-.8-.6Z" fill="currentColor"/></symbol>
+  <symbol id="ic-share" viewBox="0 0 24 24"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
 <div class="sr-only" id="liveRegion" aria-live="polite" aria-atomic="true">Blush Pink Handbag, 01 of 11</div>
@@ -850,6 +951,8 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
       <button type="button" id="qtyInc" aria-label="Increase quantity">+</button>
     </div>
     <button class="addBtn" id="addBtn" type="button">ADD TO BAG</button>
+    <!-- BUGHUNT3 #11: per-bag WhatsApp share (href is set per bag by syncBuyBar) -->
+    <a class="shareBtn" id="shareBtn" href="https://wa.me/?text=Blush%20Pink%20Handbag%20(ZUNIA-02)%20%E2%80%94%20Price%20on%20request%0APhoto%3A%20https%3A%2F%2Fzunia-drift.vercel.app%2Fimages%2Fpr8-hires.webp%0AShop%3A%20https%3A%2F%2Fzunia-drift.vercel.app%2F" target="_blank" rel="noopener" aria-label="Share Blush Pink Handbag on WhatsApp"><svg><use href="#ic-share"/></svg></a>
   </div>
 
 </div>
@@ -857,6 +960,9 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 <!-- STICKY CTA (#3): fixed ADD TO BAG bar on ≤900px — the in-flow buy bar
      sits below the fold at 390×844 / 320×640 -->
 <div class="stickyCta" id="stickyCta"><button type="button" id="stickyAddBtn">ADD TO BAG</button></div>
+
+<!-- BUGHUNT3 #8: "Added ✓" toast — filled by JS on every add to bag -->
+<div class="bagToast" id="bagToast" role="status" hidden><span id="bagToastMsg"></span><button type="button" id="bagToastView">View Bag</button></div>
 
 <!-- OUR COLLECTION (hanging rail, adapted from ZUNIA landing #rail-section) -->
 <section class="collection" id="collection" aria-label="Our Collection">
@@ -1011,8 +1117,16 @@ function themeFor(bag){
        visually the same dark-ink / pale-cream label, just past the bar. */
     label: dark?H(38,40,100):H(h,Math.max(28,s*0.7),10),
     /* tonal giant: white is invisible on ivory/blush, so the giant is a deeper
-       tint of the theme on light bags and near-white on dark bags */
-    giant:dark?H(h,30,80):H(h,s*0.75,Math.max(28,l-28))
+       tint of the theme on light bags and near-white on dark bags.
+       BUGHUNT3-GIANT (approved fix #5): the old L28 floor / l-28 measured
+       2.18–2.83 vs --bgA on the 8 light bags. Floor 20 / l-42 clears 3.2
+       vs --bgA on all 11 (worst Grey Mirror 3.45) — the smallest change
+       that does it; dark bags already cleared (4.62–6.31) and are untouched.
+       (l-40 cleared the flat-bgA bar too, but a pixel scan of the rendered
+       gradient showed White Leather dipping to ~2.94 where the bgDeep radial
+       darkens the top of the block — the extra 2 points of subtraction lift
+       that worst rendered point to ~3.2 with no visible tone change.) */
+    giant:dark?H(h,30,80):H(h,s*0.75,Math.max(20,l-42))
   };
 }
 const THEME_KEYS=['bgA','bgB','bgDeep','glow','ink','sub','esp','gold','burnt','tip','pale','sh','disc','keyInk','hexS','giant','label'];
@@ -1061,6 +1175,11 @@ function setTheme(i){
   const t=BAGS[i].theme;
   THEME_KEYS.forEach(k=>root.style.setProperty('--'+k, t[k]));
   document.querySelector('meta[name="theme-color"]').setAttribute('content', t.bgA);
+  /* BUGHUNT3-LABEL (approved fix #6 / F25): the top-right hero label is
+     per-bag — "TOTES" on the 7 totes, "HANDBAGS" on the 4 handbags. Driven
+     here so it updates on every wheel change; the --label colour (round-1
+     fix, ≥4.5 on all 11) is untouched. */
+  $('handbagsLabel').textContent=BAGS[i].name.endsWith('Tote')?'TOTES':'HANDBAGS';
 }
 
 /* ================= PICTURES (AVIF primary + WebP fallback, lazy except the flagship hero) ================= */
@@ -1250,13 +1369,101 @@ function syncBuyBar(){
   /* Saved Bags panel open: re-render its rows so a change made anywhere
      (panel heart, rail heart, hero heart) shows immediately */
   if (typeof savedOpen!=='undefined' && savedOpen) renderSaved();
+  /* BUGHUNT3 #11: the hero share link follows the current bag */
+  const sh=$('shareBtn');
+  sh.href=shareHref(current);
+  sh.setAttribute('aria-label','Share '+BAGS[current].name+' on WhatsApp');
 }
-function toggleWishlist(){
+function toggleWishlist(srcEl){
   userInteract();
-  if (wishlist.has(current)) wishlist.delete(current); else wishlist.add(current);
+  const wasSaved=wishlist.has(current);
+  if (wasSaved) wishlist.delete(current); else wishlist.add(current);
   saveWishlist(); /* P2-1 */
   syncBuyBar(); syncColFav();
+  if (!wasSaved) heartBurst(srcEl||wishBtn); /* BUGHUNT3 #7: burst only on save, not on unsave */
 }
+
+/* ================= BUGHUNT3 #7 HEART BURST + #8 TOAST + #10 HEART POP + #11 SHARE ================= */
+const HEART_PATH='M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.5 9C20.5 15 12 20 12 20Z';
+/* #7: a small burst of hearts animates out from the saved heart, plus a
+   gentle bounce on the heart itself. pointer-events:none on the burst so it
+   never blocks clicks; skipped entirely under prefers-reduced-motion. */
+function heartBurst(srcEl){
+  if (reducedMotion || !srcEl) return;
+  const r=srcEl.getBoundingClientRect();
+  if (!r.width) return;
+  const cx=r.left+r.width/2, cy=r.top+r.height/2;
+  const box=document.createElement('div');
+  box.className='burst'; box.style.left=cx+'px'; box.style.top=cy+'px';
+  box.setAttribute('aria-hidden','true');
+  const anims=[];
+  for (let k=0;k<6;k++){
+    const i=document.createElement('i');
+    i.innerHTML='<svg viewBox="0 0 24 24"><path d="'+HEART_PATH+'"/></svg>';
+    box.appendChild(i);
+    const ang=(k/6)*Math.PI*2+0.35, dist=34+((k%3)*10);
+    const dx=Math.cos(ang)*dist, dy=Math.sin(ang)*dist-14;
+    anims.push(i.animate(
+      [{transform:'translate(0,0) scale(.6) rotate(0deg)',opacity:1},
+       {transform:'translate('+(dx*0.6)+'px,'+(dy*0.6)+'px) scale(1.05) rotate('+((k%2?1:-1)*22)+'deg)',opacity:1,offset:.55},
+       {transform:'translate('+dx+'px,'+dy+'px) scale(.85) rotate('+((k%2?1:-1)*34)+'deg)',opacity:0}],
+      {duration:650,delay:k*28,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'}));
+  }
+  document.body.appendChild(box);
+  srcEl.animate([{transform:'scale(1)'},{transform:'scale(1.28)',offset:.4},{transform:'scale(1)'}],
+    {duration:380,easing:'cubic-bezier(.34,1.56,.64,1)'});
+  Promise.all(anims.map(a=>a.finished.catch(()=>{}))).then(()=>box.remove());
+}
+/* #8: one toast at a time — a new add replaces/refreshes the timer. */
+let toastTimer=null;
+function showAddedToast(bag){
+  const t=$('bagToast');
+  $('bagToastMsg').textContent=bag.giant[0]+' added to your bag';
+  t.hidden=false;
+  void t.offsetWidth; /* restart the .show transition when re-showing fast */
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(hideAddedToast,3000);
+}
+function hideAddedToast(){
+  const t=$('bagToast');
+  t.classList.remove('show');
+  if (toastTimer){ clearTimeout(toastTimer); toastTimer=null; }
+  setTimeout(()=>{ if (!$('bagToast').classList.contains('show')) $('bagToast').hidden=true; },280);
+}
+$('bagToastView').addEventListener('click',()=>{ hideAddedToast(); openCheckout(); });
+/* #11: WhatsApp share link (text only, no file attach): bag name + code +
+   "Price on request" + the bag's absolute photo URL + the site link.
+   wa.me/?text= opens WhatsApp so the user picks who to send it to. */
+const SITE_URL='https://zunia-drift.vercel.app/';
+function shareHref(idx){
+  const b=BAGS[idx];
+  const text=b.name+' ('+b.code+') — Price on request\nPhoto: '+SITE_URL+'images/'+b.file+'-hires.webp\nShop: '+SITE_URL;
+  return 'https://wa.me/?text='+encodeURIComponent(text);
+}
+/* #10: double-click / double-tap on the hero bag toggles the wishlist for
+   the current bag, with a big heart pop. Single taps do nothing extra;
+   wheel, drag and buy-bar controls sit outside #bagWrap and are unaffected. */
+function heartPop(saved){
+  if (reducedMotion) return; /* no animation, just the state change */
+  const old=bagWrap.querySelector('.heartPop'); if (old) old.remove();
+  const pop=document.createElement('div');
+  pop.className='heartPop'+(saved?'':' hollow');
+  pop.setAttribute('aria-hidden','true');
+  pop.innerHTML='<svg viewBox="0 0 24 24"><path d="'+HEART_PATH+'"/></svg>';
+  bagWrap.appendChild(pop);
+  const a=pop.animate(
+    [{transform:'scale(.3)',opacity:0},
+     {transform:'scale(1.18)',opacity:1,offset:.35},
+     {transform:'scale(1)',opacity:1,offset:.62},
+     {transform:'scale(1.06)',opacity:0}],
+    {duration:750,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+  a.onfinish=()=>pop.remove();
+}
+bagWrap.addEventListener('dblclick',()=>{
+  toggleWishlist();
+  heartPop(wishlist.has(current));
+});
 function swapGiant(lines){
   const token=++swapToken;
   if (reducedMotion){ buildGiant(lines,false); return; }
@@ -1394,7 +1601,7 @@ $('prevBtn').addEventListener('click',()=>{ userInteract(); go(current-1); });
 $('nextBtn').addEventListener('click',()=>{ userInteract(); go(current+1); });
 $('addBtn').addEventListener('click',()=>{ addToBag(); });
 $('stickyAddBtn').addEventListener('click',()=>{ addToBag(); }); /* #3: sticky CTA bar (≤900px) adds the same bag */
-$('wishBtn').addEventListener('click',toggleWishlist);
+$('wishBtn').addEventListener('click',()=>toggleWishlist(wishBtn));
 $('qtyDec').addEventListener('click',()=>{ qty=Math.max(1,qty-1); syncBuyBar(); });
 $('qtyInc').addEventListener('click',()=>{ qty=Math.min(9,qty+1); syncBuyBar(); });
 addEventListener('keydown',e=>{
@@ -1416,7 +1623,7 @@ addEventListener('keydown',e=>{
   if (e.key==='ArrowRight'){ userInteract(); go(current+1); }
   else if (e.key==='ArrowLeft'){ userInteract(); go(current-1); }
   else if (e.key==='b'||e.key==='B'){ addToBag(); }
-  else if (e.key==='y'||e.key==='Y'){ toggleWishlist(); }
+  else if (e.key==='y'||e.key==='Y'){ toggleWishlist(wishBtn); }
   else if (e.key===' '){ /* P2-5: Space steps the wheel forward — but ONLY with body focus, so it still activates a focused button and never types in a field */
     if (e.target===document.body||e.target===document.documentElement){ e.preventDefault(); userInteract(); go((current+1)%BAGS.length); }
   }
@@ -1608,8 +1815,17 @@ function buildCollection(){
     fav.setAttribute('aria-pressed', wishlist.has(idx)?'true':'false');
     fav.setAttribute('aria-label', 'Save '+bag.name);
     fav.innerHTML='<svg><use href="#ic-heart"/></svg>';
-    fav.addEventListener('click', e=>{ e.stopPropagation(); toggleFav(idx); });
+    fav.addEventListener('click', e=>{ e.stopPropagation(); toggleFav(idx, fav); });
     lift.appendChild(fav);
+    /* BUGHUNT3 #11: per-bag WhatsApp share (top-right, mirroring the heart).
+       A plain link, not a button — it navigates on its own and never triggers
+       the card's click-to-open-the-ring (.col-hit is a sibling). */
+    const share=document.createElement('a');
+    share.className='col-share'; share.href=shareHref(idx);
+    share.target='_blank'; share.rel='noopener';
+    share.setAttribute('aria-label','Share '+bag.name+' on WhatsApp');
+    share.innerHTML='<svg><use href="#ic-share"/></svg>';
+    lift.appendChild(share);
     const hit=document.createElement('button');
     hit.type='button'; hit.className='col-hit';
     hit.style.setProperty('--ar', bag.ar);
@@ -1623,11 +1839,13 @@ function buildCollection(){
   layoutRail();
   syncColSel(START); syncColFav();
 }
-function toggleFav(idx){
+function toggleFav(idx, srcEl){
   userInteract();
-  if (wishlist.has(idx)) wishlist.delete(idx); else wishlist.add(idx);
+  const wasSaved=wishlist.has(idx);
+  if (wasSaved) wishlist.delete(idx); else wishlist.add(idx);
   saveWishlist(); /* P2-1 */
   syncBuyBar(); syncColFav();
+  if (!wasSaved) heartBurst(srcEl); /* BUGHUNT3 #7: burst only on save */
 }
 function syncColFav(){
   if (!colBuilt) return;
@@ -1729,6 +1947,28 @@ requestAnimationFrame(raf);
 
 /* ================= §9 ADD TO BAG ================= */
 const cart=new Map(); // bag index -> {qty}
+/* BUGHUNT3-T1b (fix #1): the cart was an in-memory Map only — a reload
+   wiped the bag while the wishlist survived. Persist the cart in
+   localStorage under its own key on every mutation (add, qty change,
+   remove, clear-after-order) and restore it at boot, before the first
+   syncBagUI(). Same 9-cap as before; bad/stale entries are dropped. */
+const CART_KEY='zunia-drift:cart:v1';
+function saveCart(){
+  try{ localStorage.setItem(CART_KEY, JSON.stringify([...cart].map(([idx,line])=>[idx,line.qty]))); }catch(e){}
+}
+(function restoreCart(){
+  try{
+    const raw=localStorage.getItem(CART_KEY);
+    if (!raw) return;
+    const arr=JSON.parse(raw);
+    if (!Array.isArray(arr)) return;
+    arr.forEach(pair=>{
+      if (!Array.isArray(pair)) return;
+      const idx=pair[0], q=pair[1];
+      if (Number.isInteger(idx)&&idx>=0&&idx<BAGS.length&&Number.isInteger(q)&&q>=1) cart.set(idx,{qty:Math.min(9,q)});
+    });
+  }catch(e){}
+})();
 function addToBag(){
   userInteract();
   /* INSTANT BADGE: the count + header badge update synchronously here, at
@@ -1737,7 +1977,8 @@ function addToBag(){
   const line=cart.get(current);
   if (line) line.qty=Math.min(9,line.qty+qty); else cart.set(current,{qty:Math.min(9,qty)});
   qty=1; syncBuyBar();
-  syncBagUI();
+  syncBagUI(); saveCart(); /* BUGHUNT3-T1b */
+  showAddedToast(BAGS[current]); /* BUGHUNT3 #8 */
   if (checkoutOpen) renderCart(); // drawer open mid-tap refreshes at once
   const wr=bagWrap.getBoundingClientRect();
   const key=$('addBtn').getBoundingClientRect();
@@ -1817,7 +2058,7 @@ coItems.addEventListener('click',e=>{
   if (act==='inc') line.qty=Math.min(9,line.qty+1);
   else if (act==='dec'){ line.qty--; if (line.qty<=0) cart.delete(idx); }
   else if (act==='rm') cart.delete(idx);
-  syncBagUI(); renderCart();
+  syncBagUI(); saveCart(); /* BUGHUNT3-T1b */ renderCart();
   /* P2-5: renderCart() rebuilds the lines, which drops focus to <body> — pull
      it back inside the drawer so Tab keeps cycling here (focus trap, B4/C2) */
   if (!coDrawer.contains(document.activeElement)){
@@ -1952,7 +2193,7 @@ function clearCheckoutForm(){ /* P2-5 (A3/C3): only called on a completed order 
   });
 }
 function resetBag(){
-  cart.clear(); qty=1; syncBuyBar(); syncBagUI();
+  cart.clear(); qty=1; syncBuyBar(); syncBagUI(); saveCart(); /* BUGHUNT3-T1b: the stored cart clears with the placed order */
 }
 
 /* ================= §9c SAVED BAGS (panel — same drawer language as checkout) =================
@@ -1971,7 +2212,8 @@ function renderSaved(){
       +'<div class="co-thumb"><div class="fit" style="--ar:'+bag.ar+'"><picture><source type="image/avif" srcset="images/'+bag.file+'-320.avif"><source type="image/webp" srcset="images/'+bag.file+'-320.webp"><img alt="'+bag.name+'" src="images/'+bag.file+'-320.webp" loading="lazy" decoding="async"></picture></div></div>'
       +'<div class="co-info"><div class="co-model">'+bag.name+'</div><div class="co-cw">'+bag.code+'</div>'
       +'<button type="button" class="sv-order" data-act="order">Order</button></div>'
-      +'<div class="co-lineRight"><button type="button" class="sv-unsave" data-act="unsave" aria-label="Remove '+bag.name+' from saved bags" aria-pressed="true"><svg><use href="#ic-heart"/></svg></button></div>'
+      +'<div class="co-lineRight"><button type="button" class="sv-unsave" data-act="unsave" aria-label="Remove '+bag.name+' from saved bags" aria-pressed="true"><svg><use href="#ic-heart"/></svg></button>'
+      +'<a class="sv-share" href="'+shareHref(idx)+'" target="_blank" rel="noopener" aria-label="Share '+bag.name+' on WhatsApp"><svg><use href="#ic-share"/></svg></a></div>'
       +'</div>';
   }).join('');
 }
@@ -2009,13 +2251,15 @@ function orderSaved(idx){
   userInteract();
   const line=cart.get(idx);
   if (line) line.qty=Math.min(9,line.qty+1); else cart.set(idx,{qty:1});
-  syncBagUI();
+  syncBagUI(); saveCart(); /* BUGHUNT3-T1b */
+  showAddedToast(BAGS[idx]); /* BUGHUNT3 #8 */
   go(idx); scrollToTop();
   openCheckout();
 }
 svItems.addEventListener('click', e=>{
   const row=e.target.closest('.sv-row'); if (!row) return;
   const idx=+row.dataset.idx;
+  if (e.target.closest('.sv-share')) return; /* BUGHUNT3 #11: share link navigates on its own — don't jump the wheel */
   const btn=e.target.closest('button[data-act]');
   if (btn && btn.dataset.act==='unsave'){
     userInteract();
@@ -2032,10 +2276,10 @@ svItems.addEventListener('click', e=>{
   if (btn && btn.dataset.act==='order'){ orderSaved(idx); return; }
   jumpToSaved(idx);
 });
-/* keyboard: Enter / Space on a row jumps to that bag (buttons handle their own keys) */
+/* keyboard: Enter / Space on a row jumps to that bag (buttons AND links handle their own keys) */
 svItems.addEventListener('keydown', e=>{
   if (e.key!=='Enter' && e.key!==' ') return;
-  if (e.target.closest('button')) return;
+  if (e.target.closest('button')||e.target.closest('a')) return;
   const row=e.target.closest('.sv-row'); if (!row) return;
   e.preventDefault();
   jumpToSaved(+row.dataset.idx);
