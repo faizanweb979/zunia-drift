@@ -575,7 +575,7 @@ $('phoneForm').addEventListener('submit', function(ev){
 
 function requestCode(phone, btn, label){
   setBusy(btn, true, 'Sending…');
-  api('/api/auth/request-code', {method:'POST', auth:false, body:{phone:phone}})
+  api('/api/auth?step=request-code', {method:'POST', auth:false, body:{phone:phone}})
     .then(function(r){
       setBusy(btn, false, label);
       var d = r.data || {};
@@ -616,7 +616,7 @@ $('codeForm').addEventListener('submit', function(ev){
   hideErr($('codeErr'));
   var btn = $('verifyBtn');
   setBusy(btn, true, 'Verifying…');
-  api('/api/auth/verify-code', {method:'POST', auth:false, body:{phone:currentPhone, code:code}})
+  api('/api/auth?step=verify-code', {method:'POST', auth:false, body:{phone:currentPhone, code:code}})
     .then(function(r){
       setBusy(btn, false, 'Verify & log in');
       var d = r.data || {};

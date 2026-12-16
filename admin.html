@@ -387,7 +387,7 @@
     $('loginError').classList.remove('show');
     btn.disabled = true;
     btn.textContent = 'Signing in…';
-    api('/api/admin/login', {method:'POST', noLogout401:true, body:{
+    api('/api/admin?route=login', {method:'POST', noLogout401:true, body:{
       username: $('adminId').value.trim(),
       password: $('adminPass').value
     }}).then(function(data){
@@ -498,7 +498,7 @@
     }
     btn.disabled = true;
     if(act === 'deliver'){
-      api('/api/admin/orders/' + encodeURIComponent(id) + '/deliver', {method:'POST'})
+      api('/api/admin?route=order-deliver&id=' + encodeURIComponent(id), {method:'POST'})
         .then(function(data){
           if(data && data.ok){
             toast('+' + EARN_POINTS + ' credited ✓');
@@ -510,7 +510,7 @@
         }).catch(function(err){ if(err.message !== 'unauthorized'){ toast('Could not reach the server.', true); btn.disabled = false; } });
     }
     if(act === 'cancel'){
-      api('/api/admin/orders/' + encodeURIComponent(id) + '/cancel', {method:'POST'})
+      api('/api/admin?route=order-cancel&id=' + encodeURIComponent(id), {method:'POST'})
         .then(function(data){
           if(data && data.ok){
             toast('Order cancelled.');
@@ -528,8 +528,8 @@
 
   function loadOrders(){
     var status = $('orderFilter').value;
-    var q = status ? '?status=' + encodeURIComponent(status) : '';
-    return api('/api/admin/orders' + q).then(function(data){
+    var q = status ? '&status=' + encodeURIComponent(status) : '';
+    return api('/api/admin?route=orders' + q).then(function(data){
       if(data && data.ok){
         ordersCache = data.orders || [];
         renderOrders();
@@ -633,7 +633,7 @@
       var bagName = bagCode;
       for(var bi = 0; bi < BAGS.length; bi++){ if(BAGS[bi].code === bagCode){ bagName = BAGS[bi].name; break; } }
       btn.disabled = true;
-      api('/api/admin/claims/' + encodeURIComponent(id) + '/approve', {method:'POST', body:{bag_code: bagCode, bag_name: bagName, delivery_fee_pkr: fee}})
+      api('/api/admin?route=claim-approve&id=' + encodeURIComponent(id), {method:'POST', body:{bag_code: bagCode, bag_name: bagName, delivery_fee_pkr: fee}})
         .then(function(data){
           if(data && data.ok){
             toast('Reward approved ✓');
@@ -652,7 +652,7 @@
       var reason = rp.querySelector('[data-field="reason"]').value.trim();
       if(!reason){ toast('Please write a reason for the rejection.', true); return; }
       btn.disabled = true;
-      api('/api/admin/claims/' + encodeURIComponent(id) + '/reject', {method:'POST', body:{reason: reason}})
+      api('/api/admin?route=claim-reject&id=' + encodeURIComponent(id), {method:'POST', body:{reason: reason}})
         .then(function(data){
           if(data && data.ok){
             toast('Claim rejected.');
@@ -667,7 +667,7 @@
   });
 
   function loadClaims(){
-    return api('/api/admin/claims').then(function(data){
+    return api('/api/admin?route=claims').then(function(data){
       if(data && data.ok){
         claimsCache = data.claims || [];
         renderClaims();
@@ -696,14 +696,14 @@
   }
 
   function loadLedger(){
-    return api('/api/admin/ledger?limit=100').then(function(data){
+    return api('/api/admin?route=ledger&limit=100').then(function(data){
       if(data && data.ok) renderLedger(data.ledger || []);
     }).catch(function(err){ if(err.message !== 'unauthorized') toast('Could not load the ledger.', true); });
   }
 
   /* ---------- customers + adjust ---------- */
   function loadCustomers(){
-    return api('/api/admin/customers').then(function(data){
+    return api('/api/admin?route=customers').then(function(data){
       if(data && data.ok){
         customersCache = data.customers || [];
         var sel = $('adjustCustomer');
@@ -728,7 +728,7 @@
     var btn = $('adjustBtn');
     btn.disabled = true;
     btn.textContent = 'Posting…';
-    api('/api/admin/adjust', {method:'POST', body:{customer_id: cid, points: pts, note: note}})
+    api('/api/admin?route=adjust', {method:'POST', body:{customer_id: cid, points: pts, note: note}})
       .then(function(data){
         if(data && data.ok){
           toast('Adjustment posted ' + fmtPts(pts) + ' ✓');

@@ -2140,7 +2140,7 @@ function recordOrder(o){
     const ctl=new AbortController();
     const t=setTimeout(function(){ ctl.abort(); },3000);
     const done=function(){ clearTimeout(t); };
-    fetch('/api/orders/record',{
+    fetch('/api/orders',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({order_number:o.no, customer_name:o.name, phone:o.phone, city:o.city, address:o.address, lines:o.lines.map(function(l){ return {bag_code:l.code, bag_name:l.name}; })}),

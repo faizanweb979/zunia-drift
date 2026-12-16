@@ -45,7 +45,7 @@ function requireMethod(req, res, method) {
 }
 
 // Wrap a handler so an unexpected throw becomes a clean 500 JSON response
-// instead of an unhandled crash (the checkout calls /api/orders/record
+// instead of an unhandled crash (the checkout calls /api/orders
 // best-effort and must never see a raw crash).
 function safe(handler) {
   return async (req, res) => {
