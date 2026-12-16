@@ -2,7 +2,9 @@
 
 Status: BUILT 16 Dec 2026 — code complete, independent re-QA SHIP (52/52 checks pass,
 0 defects). NOT YET LIVE — the parent pushes it. The backend needs Supabase +
-Vercel env vars + WhatsApp OTP setup before it works live (see loyalty-README.md).
+Vercel env vars before it works live (see loyalty-README.md). PIN login
+replaced the WhatsApp OTP login 16 Dec 2026 (OTP abandoned: Meta charges
+~$0.015/message and needs a payment method, so it could never be free).
 Implementation notes vs this doc: orders/record accepts ONE payload with
 `lines:[{bag_code,bag_name}]` (one row per line, UNIQUE(order_number, bag_code));
 credit_points is order-level (+300 once per order even for multi-bag orders);
@@ -80,8 +82,9 @@ the existing design, wheel, rail, checkout and WhatsApp flow are untouched.
 - Order history: each order with status (Placed / Delivered +300 / Cancelled).
 - Rewards: past claims with status (Pending / Approved / Rejected / Fulfilled).
 - Claim button (enabled only at >= 1,000 and with no claim already pending).
-- Login: phone number + 6-digit code sent on WhatsApp (OTP). No passwords.
-  One account per phone number. This is also the identity the order is linked to.
+- Login: phone number + 4-digit PIN set by the admin (see "Backend" below).
+  No passwords for customers to invent, no codes sent anywhere. One account
+  per phone number. This is also the identity the order is linked to.
 
 ## Admin dashboard (new protected page: admin.html, or a small separate admin view)
 
@@ -98,20 +101,28 @@ the existing design, wheel, rail, checkout and WhatsApp flow are untouched.
 - **Hosting:** Vercel Serverless Functions inside the same zunia-drift project.
   The static site stays static; the functions are separate endpoints.
 - **Database:** Supabase (free tier is enough at this size) — Postgres.
-- **Auth:** phone + WhatsApp OTP for customers (no passwords). Admin: password login.
-  OPEN SETUP CHOICE: OTP delivery needs a WhatsApp Business API sender (utility
-  message, ~$0.015/message) or an SMS provider. This is the one setup step that
-  needs Faizan's call on provider + cost. (Note: the ZUNIA WhatsApp AI agent is
-  PAUSED — this OTP sender is a different, much smaller thing, but it does need
-  Meta WhatsApp Business setup if WhatsApp is the OTP channel.)
+- **Auth:** phone + 4-digit PIN for customers (no passwords, no codes).
+  PINs are set ONLY by the admin in the dashboard (never self-set on first
+  login — that would let anyone claim any phone number) and shared with the
+  customer on the existing WhatsApp order chat. Stored only as a bcrypt hash
+  (cost 10) in `customers.pin_hash`; the plain PIN is returned exactly once,
+  by the admin "Reset PIN" response, and never logged. A customer can change
+  their own PIN after logging in (current PIN required). 5 wrong PINs lock
+  the account for 15 minutes (`failed_login_attempts`, `locked_until`);
+  setting/resetting a PIN clears the lock. Admin: password login.
 - **Endpoints (only these — 5 Serverless Functions total, under Vercel's
   12-function Hobby limit; consolidated 16 Dec 2026 after a 15-function
   deploy failed at the deploy step):**
-  - `POST /api/auth?step=request-code` { phone } → sends OTP (rate-limited).
-  - `POST /api/auth?step=verify-code` { phone, code } → session.
+  - `POST /api/auth?step=login` { phone, pin } → 7-day customer token.
+    Errors: invalid_phone, invalid_pin (bad format or wrong PIN),
+    pin_not_set (no PIN yet — ask Faizan/Zain on WhatsApp), account_locked
+    (429, 5 wrong PINs → 15 min lock).
+  - `POST /api/auth?step=change-pin` { old_pin, new_pin } → customer Bearer
+    token required; current PIN must match.
   - `GET /api/me` → balance, orders, rewards for the logged-in customer.
   - `POST /api/orders` { order_number, bag_code, name, phone, city, address }
-    → creates a PLACED order (called by the checkout, best-effort).
+    → creates a PLACED order (called by the checkout, best-effort). Creates
+    the customer row by phone if missing, so the admin can set their PIN.
   - `POST /api/claims` → creates a PENDING claim (only if balance >= 1,000 and no
     claim already pending).
   - Admin (all in `api/admin.js`, dispatch on `?route=`): `POST /api/admin?route=login`,
@@ -120,7 +131,11 @@ the existing design, wheel, rail, checkout and WhatsApp flow are untouched.
     `POST /api/admin?route=claim-approve&id=...` { bag_code, delivery_fee_pkr },
     `POST /api/admin?route=claim-reject&id=...` { reason },
     `GET /api/admin?route=ledger`, `POST /api/admin?route=adjust`
-    { customer_id, points, note }, `GET /api/admin?route=customers`.
+    { customer_id, points, note }, `GET /api/admin?route=customers`
+    (includes `pin_set` per customer, never the hash),
+    `POST /api/admin?route=pin-set` { customer_id | phone, pin },
+    `POST /api/admin?route=pin-reset` { customer_id | phone } → returns the
+    new random 4-digit PIN once, so the admin can share it on WhatsApp.
 
 ## Database structure
 
@@ -129,7 +144,10 @@ customers
   id            uuid PK
   phone         text UNIQUE NOT NULL        -- E.164, e.g. 923209020941; one account per phone
   name          text
-  points_balance int NOT NULL DEFAULT 0    -- cached total; ledger is the source of truth
+  points_balance int NOT NULL DEFAULT 0    -- cached total; ledger is source of truth
+  pin_hash      text                        -- bcrypt hash (cost 10) of the 4-digit login PIN; NULL = no PIN set yet
+  failed_login_attempts int NOT NULL DEFAULT 0  -- wrong-PIN counter; 5 -> locked 15 min
+  locked_until  timestamptz                 -- NULL = not locked
   created_at    timestamptz DEFAULT now()
 
 orders
@@ -180,10 +198,11 @@ admin_users
   password_hash text NOT NULL   -- bcrypt; never store plain text
   created_at    timestamptz DEFAULT now()
 
-otps  (or use the auth provider's own store)
+otps  (UNUSED since 16 Dec 2026 — the WhatsApp OTP login was removed; the
+  table is left in place, harmless. No code reads or writes it.)
   phone         text NOT NULL
-  code_hash     text NOT NULL   -- hash the code; never store it plain
-  expires_at    timestamptz NOT NULL  -- 10 minutes
+  code_hash     text NOT NULL
+  expires_at    timestamptz NOT NULL
   attempts      int NOT NULL DEFAULT 0
   created_at    timestamptz DEFAULT now()
 ```
@@ -202,8 +221,13 @@ otps  (or use the auth provider's own store)
    deducted atomically). Two simultaneous claims cannot both succeed.
 4. **Admin-only actions are server-checked.** The dashboard being hidden is not
    the protection; every admin endpoint re-checks the admin session on the server.
-5. **OTP codes are hashed, short-lived (10 min), and rate-limited** (a few tries,
-   then a cooldown). No passwords for customers, so there is nothing to leak.
+5. **PINs are bcrypt-hashed, admin-set, and lockout-guarded.** A customer
+   PIN is never stored or logged in plain text (the reset response returns it
+   once, for the admin to share on WhatsApp). PINs are never self-set on
+   first login, so nobody can claim someone else's phone number. 5 wrong
+   PINs lock the account for 15 minutes, and a wrong PIN never reveals
+   whether the phone exists. The "no PIN set" message only tells the
+   customer to ask Faizan/Zain on WhatsApp — that is the intended UX.
 6. **Ledger is append-only.** Balances are recomputed from it; corrections go in
    as ADJUST entries with a note. No silent edits, no hidden history.
 7. **Customer data (names, phones, addresses) lives in the database, not in a
@@ -217,5 +241,7 @@ otps  (or use the auth provider's own store)
 ## What is still needed from Faizan before building
 
 1. Standard delivery fee for free-bag orders (Rs amount)?
-2. OTP channel: WhatsApp Business API (needs Meta setup) or SMS provider?
+2. ~~OTP channel: WhatsApp Business API (needs Meta setup) or SMS provider?~~
+   RESOLVED 16 Dec 2026 — PIN login (option A): 100% free, no provider, no
+   Meta setup. WhatsApp OTP (and Firebase OTP) rejected on cost.
 3. Admin login: who is the admin (Faizan only, or Faizan + Zain)?

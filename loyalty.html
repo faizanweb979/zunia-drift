@@ -359,45 +359,24 @@ section:nth-of-type(3){animation-delay:.16s}
   <section class="panel" id="authView" aria-label="Loyalty login">
     <div id="authLoading" class="loading"><span class="spinner" aria-hidden="true"></span> Checking your session…</div>
 
-    <div id="authSetup" hidden>
-      <div class="setup-box">
-        <div class="glyph" aria-hidden="true">✦</div>
-        <h2>Loyalty login is being set up</h2>
-        <p>Loyalty login is being set up — please check back soon. Your points are safe; nothing is lost while we finish the setup.</p>
-        <div class="form-actions" style="max-width:320px;margin-left:auto;margin-right:auto">
-          <a class="btn btn-gold" href="index.html">Back to the shop</a>
-        </div>
-      </div>
-    </div>
-
     <div id="authForm" hidden>
       <h2>Log in to your loyalty</h2>
-      <p class="sub">We’ll send a 6-digit code to your phone — no password needed. One account per phone number.</p>
-      <div class="steps" aria-hidden="true"><div class="step" id="step1"><i></i></div><div class="step" id="step2"><i></i></div></div>
+      <p class="sub">Log in with your phone number and your 4-digit PIN. One account per phone number.</p>
 
-      <form id="phoneForm" novalidate>
+      <form id="loginForm" novalidate>
         <div class="field">
           <label for="phoneInput">Phone number</label>
           <input id="phoneInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX" maxlength="20" required>
           <p class="hint">Enter your WhatsApp number, e.g. 0320 9020941 or +92 320 9020941.</p>
         </div>
-        <div class="err" id="phoneErr" role="alert"></div>
-        <div class="form-actions">
-          <button class="btn btn-gold btn-block" type="submit" id="sendCodeBtn">Send code</button>
-        </div>
-      </form>
-
-      <form id="codeForm" novalidate hidden>
         <div class="field">
-          <label for="codeInput">6-digit code</label>
-          <input id="codeInput" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="••••••" maxlength="6" required>
-          <p class="hint" id="codeHint">Code sent. It expires in 10 minutes.</p>
+          <label for="pinInput">4-digit PIN</label>
+          <input id="pinInput" class="code-input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" maxlength="4" required>
+          <p class="hint">PIN nahi hai? Order wale WhatsApp pe Faizan/Zain se PIN lein.</p>
         </div>
-        <div class="err" id="codeErr" role="alert"></div>
+        <div class="err" id="loginErr" role="alert"></div>
         <div class="form-actions">
-          <button class="btn btn-gold btn-block" type="submit" id="verifyBtn">Verify &amp; log in</button>
-          <button class="btn btn-ghost btn-block" type="button" id="resendBtn">Send code again</button>
-          <button class="link-btn" type="button" id="changePhoneBtn">Use a different number</button>
+          <button class="btn btn-gold btn-block" type="submit" id="loginBtn">Log in</button>
         </div>
       </form>
     </div>
@@ -435,6 +414,26 @@ section:nth-of-type(3){animation-delay:.16s}
         <button class="btn btn-gold" type="button" id="claimBtn" disabled>Claim my free bag</button>
         <p class="claim-why" id="claimWhy"></p>
       </div>
+    </div>
+
+    <div class="panel">
+      <h2>Change your PIN</h2>
+      <p class="sub">Only you know your PIN — keep it private. It stays 4 digits.</p>
+      <form id="changePinForm" novalidate>
+        <div class="field">
+          <label for="oldPinInput">Current PIN</label>
+          <input id="oldPinInput" class="code-input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" maxlength="4" required>
+        </div>
+        <div class="field">
+          <label for="newPinInput">New PIN</label>
+          <input id="newPinInput" class="code-input" type="password" inputmode="numeric" autocomplete="new-password" placeholder="••••" maxlength="4" required>
+          <p class="hint">Exactly 4 digits, different from your current PIN.</p>
+        </div>
+        <div class="err" id="changePinErr" role="alert"></div>
+        <div class="form-actions">
+          <button class="btn btn-gold" type="submit" id="changePinBtn">Change PIN</button>
+        </div>
+      </form>
     </div>
 
     <div class="panel">
@@ -541,133 +540,71 @@ function isNetworkFailure(e){ return e && (e instanceof TypeError); }
 /* ---------- view switching ---------- */
 function showAuth(){ $('authView').hidden = false; $('loyaltyView').hidden = true; }
 function showLoyalty(){ $('authView').hidden = true; $('loyaltyView').hidden = false; }
-function showSetup(){
-  $('authLoading').hidden = true;
-  $('authForm').hidden = true;
-  $('authSetup').hidden = false;
-  showAuth();
-}
 function showAuthForm(){
   $('authLoading').hidden = true;
-  $('authSetup').hidden = true;
   $('authForm').hidden = false;
   showAuth();
 }
 
-/* ---------- auth flow ---------- */
-var currentPhone = null;
-
+/* ---------- auth flow: phone + 4-digit PIN (no OTP — PIN login is free) ---------- */
 function setBusy(btn, busy, label){
   btn.disabled = !!busy;
   if(label!=null) btn.textContent = label;
 }
 
-$('phoneForm').addEventListener('submit', function(ev){
+$('loginForm').addEventListener('submit', function(ev){
   ev.preventDefault();
   var phone = normalizePhone($('phoneInput').value);
+  var pin = $('pinInput').value.replace(/\D/g,'');
   if(!phone){
-    showErr($('phoneErr'), 'Please enter a valid Pakistani mobile number, e.g. 0320 9020941 or +92 320 9020941.');
+    showErr($('loginErr'), 'Please enter a valid Pakistani mobile number, e.g. 0320 9020941 or +92 320 9020941.');
     return;
   }
-  hideErr($('phoneErr'));
-  requestCode(phone, $('sendCodeBtn'), 'Send code');
-});
-
-function requestCode(phone, btn, label){
-  setBusy(btn, true, 'Sending…');
-  api('/api/auth?step=request-code', {method:'POST', auth:false, body:{phone:phone}})
-    .then(function(r){
-      setBusy(btn, false, label);
-      var d = r.data || {};
-      if(d.ok){
-        currentPhone = phone;
-        $('codeHint').textContent = 'Code sent to ' + prettyPhone(phone) + '. It expires in 10 minutes.';
-        $('phoneForm').hidden = true;
-        $('codeForm').hidden = false;
-        $('step1').classList.add('done');
-        $('codeInput').value = '';
-        hideErr($('codeErr'));
-        $('codeInput').focus();
-        toast('Code sent ✓');
-      } else if(d.error === 'otp_not_configured'){
-        showSetup();
-      } else if(d.error === 'invalid_phone'){
-        showErr($('phoneErr'), 'Please enter a valid Pakistani mobile number, e.g. 0320 9020941 or +92 320 9020941.');
-      } else if(d.error === 'rate_limited'){
-        showErr($('phoneErr'), 'Too many codes requested. Please wait a little while and try again.');
-      } else {
-        showErr($('phoneErr'), 'We couldn’t send the code right now. Please try again.');
-      }
-    })
-    .catch(function(e){
-      setBusy(btn, false, label);
-      if(isNetworkFailure(e)) showErr($('phoneErr'), 'Couldn’t reach the server — check your connection and try again.');
-      else showErr($('phoneErr'), 'We couldn’t send the code right now. Please try again.');
-    });
-}
-
-$('codeForm').addEventListener('submit', function(ev){
-  ev.preventDefault();
-  var code = $('codeInput').value.replace(/\D/g,'');
-  if(code.length !== 6){
-    showErr($('codeErr'), 'Please enter the 6-digit code we sent you.');
+  if(pin.length !== 4){
+    showErr($('loginErr'), 'Please enter your 4-digit PIN.');
     return;
   }
-  hideErr($('codeErr'));
-  var btn = $('verifyBtn');
-  setBusy(btn, true, 'Verifying…');
-  api('/api/auth?step=verify-code', {method:'POST', auth:false, body:{phone:currentPhone, code:code}})
+  hideErr($('loginErr'));
+  var btn = $('loginBtn');
+  setBusy(btn, true, 'Logging in…');
+  api('/api/auth?step=login', {method:'POST', auth:false, body:{phone:phone, pin:pin}})
     .then(function(r){
-      setBusy(btn, false, 'Verify & log in');
+      setBusy(btn, false, 'Log in');
       var d = r.data || {};
       if(d.ok && d.token){
         localStorage.setItem(TOKEN_KEY, d.token);
-        $('step2').classList.add('done');
+        $('pinInput').value = '';
         toast('Welcome back ✓');
         loadMe();
-      } else if(d.error === 'otp_not_configured'){
-        showSetup();
-      } else if(d.error === 'invalid_code'){
-        showErr($('codeErr'), 'That code doesn’t match or has expired. Please check it, or send a new code.');
-      } else if(d.error === 'expired' || d.error === 'code_expired'){
-        showErr($('codeErr'), 'That code has expired. Please send a new code.');
-      } else if(d.error === 'too_many_attempts'){
-        showErr($('codeErr'), 'Too many wrong tries — that code is now locked. Please request a new code.');
-      } else if(d.error === 'rate_limited'){
-        showErr($('codeErr'), 'Too many attempts. Please wait a little while and request a new code.');
+      } else if(d.error === 'invalid_phone'){
+        showErr($('loginErr'), 'Please enter a valid Pakistani mobile number, e.g. 0320 9020941 or +92 320 9020941.');
+      } else if(d.error === 'invalid_pin'){
+        showErr($('loginErr'), 'Wrong phone number or PIN. Please try again.');
+      } else if(d.error === 'pin_not_set'){
+        showErr($('loginErr'), 'No PIN is set for this number yet. Please ask Faizan or Zain on WhatsApp for your PIN.');
+      } else if(d.error === 'account_locked'){
+        showErr($('loginErr'), d.message || 'Too many wrong PINs. Your account is locked — please try again later.');
       } else {
-        showErr($('codeErr'), 'We couldn’t verify the code right now. Please try again.');
+        showErr($('loginErr'), 'We couldn’t log you in right now. Please try again.');
       }
     })
-    .catch(function(){
-      setBusy(btn, false, 'Verify & log in');
-      showErr($('codeErr'), 'Couldn’t reach the server — check your connection and try again.');
+    .catch(function(e){
+      setBusy(btn, false, 'Log in');
+      if(isNetworkFailure(e)) showErr($('loginErr'), 'Couldn’t reach the server — check your connection and try again.');
+      else showErr($('loginErr'), 'We couldn’t log you in right now. Please try again.');
     });
 });
 
-$('resendBtn').addEventListener('click', function(){
-  if(currentPhone) requestCode(currentPhone, $('resendBtn'), 'Send code again');
+$('pinInput').addEventListener('input', function(){
+  this.value = this.value.replace(/\D/g,'').slice(0,4);
+  hideErr($('loginErr'));
 });
-$('changePhoneBtn').addEventListener('click', function(){
-  $('codeForm').hidden = true;
-  $('phoneForm').hidden = false;
-  $('step1').classList.remove('done');
-  hideErr($('phoneErr'));
-  $('phoneInput').focus();
-});
-$('codeInput').addEventListener('input', function(){
-  this.value = this.value.replace(/\D/g,'').slice(0,6);
-});
-$('phoneInput').addEventListener('input', function(){ hideErr($('phoneErr')); });
+$('phoneInput').addEventListener('input', function(){ hideErr($('loginErr')); });
 
 $('logoutBtn').addEventListener('click', function(){
   localStorage.removeItem(TOKEN_KEY);
-  $('phoneForm').hidden = false;
-  $('codeForm').hidden = true;
-  $('step1').classList.remove('done');
-  $('step2').classList.remove('done');
   $('phoneInput').value = '';
-  $('codeInput').value = '';
+  $('pinInput').value = '';
   showAuthForm();
   toast('Logged out');
 });
@@ -814,7 +751,6 @@ function loadMe(){
   if(!token){ showAuthForm(); return; }
   $('authLoading').hidden = false;
   $('authForm').hidden = true;
-  $('authSetup').hidden = true;
   showAuth();
   api('/api/me', {method:'GET'})
     .then(function(r){
@@ -827,14 +763,69 @@ function loadMe(){
         renderMe(r.data);
       } else {
         showAuthForm();
-        showErr($('phoneErr'), 'We couldn’t load your loyalty right now. Please try logging in again.');
+        showErr($('loginErr'), 'We couldn’t load your loyalty right now. Please try logging in again.');
       }
     })
     .catch(function(){
       showAuthForm();
-      showErr($('phoneErr'), 'Couldn’t load your loyalty — please check your connection and try again.');
+      showErr($('loginErr'), 'Couldn’t load your loyalty — please check your connection and try again.');
     });
 }
+
+/* ---------- change PIN (logged-in view) ---------- */
+$('changePinForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var oldPin = $('oldPinInput').value.replace(/\D/g,'');
+  var newPin = $('newPinInput').value.replace(/\D/g,'');
+  if(oldPin.length !== 4){
+    showErr($('changePinErr'), 'Please enter your current 4-digit PIN.');
+    return;
+  }
+  if(newPin.length !== 4){
+    showErr($('changePinErr'), 'Your new PIN must be exactly 4 digits.');
+    return;
+  }
+  if(oldPin === newPin){
+    showErr($('changePinErr'), 'Your new PIN must be different from your current one.');
+    return;
+  }
+  hideErr($('changePinErr'));
+  var btn = $('changePinBtn');
+  setBusy(btn, true, 'Changing…');
+  api('/api/auth?step=change-pin', {method:'POST', body:{old_pin: oldPin, new_pin: newPin}})
+    .then(function(r){
+      setBusy(btn, false, 'Change PIN');
+      var d = r.data || {};
+      if(r.status === 401){
+        localStorage.removeItem(TOKEN_KEY);
+        showAuthForm();
+        return;
+      }
+      if(d.ok){
+        $('oldPinInput').value = '';
+        $('newPinInput').value = '';
+        toast('PIN changed ✓');
+      } else if(d.error === 'invalid_pin'){
+        showErr($('changePinErr'), d.message || 'Your current PIN is wrong. Please try again.');
+      } else if(d.error === 'pin_not_set'){
+        showErr($('changePinErr'), 'No PIN is set for this number yet. Please ask Faizan or Zain on WhatsApp for your PIN.');
+      } else {
+        showErr($('changePinErr'), 'We couldn’t change your PIN right now. Please try again.');
+      }
+    })
+    .catch(function(){
+      setBusy(btn, false, 'Change PIN');
+      showErr($('changePinErr'), 'Couldn’t reach the server — check your connection and try again.');
+    });
+});
+$('oldPinInput').addEventListener('input', function(){
+  this.value = this.value.replace(/\D/g,'').slice(0,4);
+  hideErr($('changePinErr'));
+});
+$('newPinInput').addEventListener('input', function(){
+  this.value = this.value.replace(/\D/g,'').slice(0,4);
+  hideErr($('changePinErr'));
+});
 
 /* ---------- claim ---------- */
 $('claimBtn').addEventListener('click', function(){

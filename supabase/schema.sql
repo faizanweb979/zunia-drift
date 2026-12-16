@@ -15,6 +15,9 @@ create table if not exists public.customers (
   phone          text unique not null,          -- digits starting 92, e.g. 923209020941
   name           text,
   points_balance int not null default 0,        -- cached total; ledger is source of truth
+  pin_hash       text,                          -- bcrypt hash of the 4-digit login PIN (cost 10); NULL = no PIN set yet, admin sets it
+  failed_login_attempts int not null default 0, -- wrong-PIN counter; 5 -> locked 15 min
+  locked_until   timestamptz,                   -- NULL = not locked
   created_at     timestamptz not null default now()
 );
 
@@ -37,18 +40,6 @@ create table if not exists public.orders (
   unique (order_number, bag_code)
 );
 
-create table if not exists public.points_ledger (
-  id            uuid primary key default gen_random_uuid(),
-  customer_id   uuid references public.customers(id) not null,
-  order_id      uuid references public.orders(id),
-  reward_id     uuid references public.rewards(id),
-  type          text not null check (type in ('EARN', 'REDEEM', 'ADJUST')),
-  points        int not null,                   -- +300 | -1000 | +/-adjust
-  balance_after int not null,
-  note          text,
-  created_at    timestamptz not null default now()
-);
-
 create table if not exists public.rewards (
   id               uuid primary key default gen_random_uuid(),
   customer_id      uuid references public.customers(id) not null,
@@ -63,6 +54,21 @@ create table if not exists public.rewards (
   created_at       timestamptz not null default now(),
   decided_at       timestamptz,
   decided_by       text                         -- admin username
+);
+
+-- NOTE: rewards is created BEFORE points_ledger because points_ledger
+-- references it (reward_id). A fresh single-pass run failed on this
+-- forward reference on 16 Dec 2026; keep this order.
+create table if not exists public.points_ledger (
+  id            uuid primary key default gen_random_uuid(),
+  customer_id   uuid references public.customers(id) not null,
+  order_id      uuid references public.orders(id),
+  reward_id     uuid references public.rewards(id),
+  type          text not null check (type in ('EARN', 'REDEEM', 'ADJUST')),
+  points        int not null,                   -- +300 | -1000 | +/-adjust
+  balance_after int not null,
+  note          text,
+  created_at    timestamptz not null default now()
 );
 
 create table if not exists public.admin_users (

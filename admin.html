@@ -140,6 +140,17 @@
   .adjust-grid .field{margin-bottom:14px}
   .adjust-note{font-size:13px;color:var(--muted);margin-top:4px}
 
+  /* ---------- PIN panel (customers) ---------- */
+  .pin-box{margin-top:14px;background:var(--amber-bg);border:1px solid #E3C98F;border-radius:12px;padding:14px 16px;display:none}
+  .pin-box.open{display:block}
+  .pin-box .pin-value{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;letter-spacing:.35em;color:var(--ink);margin:4px 0}
+  .pin-box .pin-note{font-size:13px;color:var(--muted)}
+  .pin-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .pin-row input{width:110px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+    background:var(--ivory);outline:none;text-align:center;letter-spacing:.35em;font-size:17px;font-weight:600}
+  .pin-row input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,87,.18);background:#fff}
+  .pin-status{font-size:13px;color:var(--muted)}
+
   /* ---------- toast ---------- */
   #toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;display:flex;
     flex-direction:column;gap:8px;align-items:center;width:min(92vw,480px);pointer-events:none}
@@ -215,6 +226,7 @@
       <button class="tab" type="button" data-tab="claims" aria-pressed="false">Claims <span class="count" id="countClaims">0</span></button>
       <button class="tab" type="button" data-tab="ledger" aria-pressed="false">Ledger</button>
       <button class="tab" type="button" data-tab="adjust" aria-pressed="false">Adjust</button>
+      <button class="tab" type="button" data-tab="customers" aria-pressed="false">Customers</button>
     </nav>
 
     <!-- ORDERS -->
@@ -277,6 +289,13 @@
         </div>
         <button class="btn btn-dark" id="adjustBtn" type="submit">Post adjustment</button>
       </form>
+    </section>
+
+    <!-- CUSTOMERS / PINS -->
+    <section class="panel fade-in hidden" id="panel-customers">
+      <h2>Customers &amp; login PINs</h2>
+      <p class="panel-sub">Every customer logs in with phone + a 4-digit PIN. Only you set or reset a PIN — share it with the customer on the order WhatsApp chat. A reset PIN is shown once, right here, and never again.</p>
+      <div id="customersList"></div>
     </section>
   </div>
 </main>
@@ -424,7 +443,7 @@
     tab.addEventListener('click', function(){
       tabs.forEach(function(t){ t.setAttribute('aria-pressed','false'); });
       tab.setAttribute('aria-pressed','true');
-      ['orders','claims','ledger','adjust'].forEach(function(name){
+      ['orders','claims','ledger','adjust','customers'].forEach(function(name){
         $('panel-' + name).classList.toggle('hidden', name !== tab.dataset.tab);
       });
     });
@@ -702,6 +721,98 @@
   }
 
   /* ---------- customers + adjust ---------- */
+  function renderCustomers(){
+    var box = $('customersList');
+    if(!customersCache.length){
+      box.innerHTML = '<p class="empty">No customers yet. A customer appears here as soon as they place an order.</p>';
+      return;
+    }
+    box.innerHTML = customersCache.map(function(c){
+      var pinPill = c.pin_set
+        ? '<span class="pill pill-delivered">PIN set</span>'
+        : '<span class="pill pill-placed">PIN not set</span>';
+      var html = '<div class="row" data-id="' + esc(c.id) + '">'
+        + '<div class="row-top"><div>'
+        + '<div class="row-title">' + esc(c.name || '—') + ' · ' + esc(c.phone || '') + '</div>'
+        + '<div class="row-meta">Balance: <b>' + (Number(c.points_balance) || 0).toLocaleString('en-US') + ' points</b>'
+        + (c.created_at ? ' · Joined ' + fmtDate(c.created_at) : '') + '</div>'
+        + '</div><div>' + pinPill + '</div></div>'
+        + '<div class="pin-row">'
+        + '<input type="text" inputmode="numeric" maxlength="4" placeholder="••••" data-field="pin" aria-label="New 4-digit PIN for ' + esc(c.phone || '') + '">'
+        + '<button class="btn btn-gold btn-sm" data-act="pin-set" type="button">Set PIN</button>'
+        + '<button class="btn btn-ghost btn-sm" data-act="pin-reset" type="button">Reset PIN</button>'
+        + '<span class="pin-status">' + (c.pin_set
+            ? 'PIN is set — the customer can log in. Reset only if they forgot it.'
+            : 'No PIN yet — set one and share it on the order WhatsApp chat.') + '</span>'
+        + '</div>'
+        + '<div class="pin-box" data-pinbox>'
+        + '<div><b>New PIN for ' + esc(c.phone || '') + '</b></div>'
+        + '<div class="pin-value" data-pinvalue></div>'
+        + '<div class="pin-note">Share this PIN with the customer on WhatsApp. It is shown once and never stored as plain text.</div>'
+        + '<div class="row-actions"><button class="btn btn-dark btn-sm" data-act="pin-copy" type="button">Copy PIN</button></div>'
+        + '</div>'
+        + '</div>';
+      return html;
+    }).join('');
+  }
+
+  $('customersList').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-act]');
+    if(!btn) return;
+    var row = e.target.closest('.row');
+    var id = row && row.dataset.id;
+    if(!id) return;
+    var act = btn.dataset.act;
+    var box = row.querySelector('[data-pinbox]');
+    if(act === 'pin-copy'){
+      var val = row.querySelector('[data-pinvalue]').textContent.trim();
+      if(!val) return;
+      var done = function(){ toast('PIN copied ✓'); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(val).then(done, function(){ toast('Copy it from the box above.', true); });
+      } else {
+        toast('Copy it from the box above.', true);
+      }
+      return;
+    }
+    if(act === 'pin-set'){
+      var pinInput = row.querySelector('[data-field="pin"]');
+      var pin = (pinInput.value || '').replace(/\D/g,'').slice(0,4);
+      if(pin.length !== 4){ toast('PIN must be exactly 4 digits.', true); pinInput.focus(); return; }
+      btn.disabled = true;
+      api('/api/admin?route=pin-set', {method:'POST', body:{customer_id: id, pin: pin}})
+        .then(function(data){
+          if(data && data.ok){
+            toast('PIN set ✓ — share it with the customer on WhatsApp.');
+            pinInput.value = '';
+            if(box) box.classList.remove('open');
+            loadCustomers();
+          } else {
+            toast((data && data.error) || 'Could not set the PIN.', true);
+            btn.disabled = false;
+          }
+        }).catch(function(err){ if(err.message !== 'unauthorized'){ toast('Could not reach the server.', true); btn.disabled = false; } });
+      return;
+    }
+    if(act === 'pin-reset'){
+      btn.disabled = true;
+      api('/api/admin?route=pin-reset', {method:'POST', body:{customer_id: id}})
+        .then(function(data){
+          if(data && data.ok && data.pin){
+            var valEl = row.querySelector('[data-pinvalue]');
+            if(valEl) valEl.textContent = data.pin;
+            if(box) box.classList.add('open');
+            toast('New PIN generated — share it on WhatsApp.');
+            loadCustomers();
+          } else {
+            toast((data && data.error) || 'Could not reset the PIN.', true);
+            btn.disabled = false;
+          }
+        }).catch(function(err){ if(err.message !== 'unauthorized'){ toast('Could not reach the server.', true); btn.disabled = false; } });
+      return;
+    }
+  });
+
   function loadCustomers(){
     return api('/api/admin?route=customers').then(function(data){
       if(data && data.ok){
@@ -713,6 +824,7 @@
                 + ' (' + (Number(c.points_balance) || 0).toLocaleString('en-US') + ' pts)</option>';
             }).join('')
           : '<option value="">No customers yet</option>';
+        renderCustomers();
       }
     }).catch(function(){ /* adjust form stays usable once customers exist */ });
   }

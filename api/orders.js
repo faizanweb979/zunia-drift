@@ -87,14 +87,27 @@ module.exports = safe(async (req, res) => {
   const missing = lines.filter((l) => !existingByCode.has(l.bag_code));
 
   if (missing.length > 0) {
-    // Link to an existing customer with this phone, if any.
+    // Create the customer row by phone if it does not exist yet (idempotent
+    // upsert on the phone unique key), so the admin sees every ordering
+    // customer and can set their login PIN at delivery time. Every order
+    // row is then linked to that customer.
     let customerId = null;
-    const { data: customer } = await db
+    const { data: upserted, error: upsertErr } = await db
       .from('customers')
+      .upsert({ phone }, { onConflict: 'phone' })
       .select('id')
-      .eq('phone', phone)
-      .maybeSingle();
-    if (customer) customerId = customer.id;
+      .single();
+    if (!upsertErr && upserted) {
+      customerId = upserted.id;
+    } else {
+      // Fallback: re-read the row (a concurrent upsert may have won).
+      const { data: customer } = await db
+        .from('customers')
+        .select('id')
+        .eq('phone', phone)
+        .maybeSingle();
+      if (customer) customerId = customer.id;
+    }
 
     const { data: inserted, error } = await db
       .from('orders')

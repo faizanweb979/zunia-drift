@@ -1,0 +1,33 @@
+# Files that must NEVER be deployed to Vercel.
+# Vercel serves everything in this directory that is not ignored, so local
+# working files would become public URLs. (QA 16 Dec 2026: the live site
+# already serves loyalty-system-design.md and supabase/schema.sql with
+# HTTP 200 — only the deploy predating loyalty-README.md keeps the live
+# Supabase DB password out of public reach today.)
+#
+# SHIPPED (must stay deployable — NOT listed here):
+#   index.html, loyalty.html, admin.html, api/, images/, README.md
+
+# Secret-bearing ops doc — contains the live Supabase DB password in plain
+# text + the ADMIN_PASSWORD_HASH value. NEVER deploy, NEVER commit.
+loyalty-README.md
+
+# Internal design doc (no secrets, but not a site page).
+loyalty-system-design.md
+
+# Pre-change full-page backups (12 files, index-before-*.html). Local
+# rollback copies only — the live site serves index.html.
+index-before-*.html
+
+# QA / probe working files: reports, scripts, screenshots (large).
+qa/
+
+# Supabase SQL (schema + migrations) — applied via dashboard/psql, not HTTP.
+supabase/
+
+# Design reference copy of the landing page — local reference only.
+refs/
+
+# Dependencies — Vercel installs these itself at build time.
+node_modules/
+api/node_modules/

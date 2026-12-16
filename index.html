@@ -863,7 +863,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
       <img src="images/zunia-lockup.jpg" alt="ZUNIA — Style Your Everyday" width="480" height="168">
     </a>
     <nav class="hdrNav" aria-label="Sections">
-      <a href="#collection" data-nav="all" class="on">The Collection</a><a href="#collection" data-nav="totes">Totes</a><a href="#collection" data-nav="handbags">Handbags</a>
+      <a href="#collection" data-nav="all" class="on">The Collection</a><a href="#collection" data-nav="totes">Totes</a><a href="#collection" data-nav="handbags">Handbags</a><a href="loyalty.html">My Points</a>
     </nav>
     <div class="hdrRight">
       <button type="button" class="savedBtn" id="savedBtn" aria-label="Saved bags"><svg><use href="#ic-heart"/></svg><span class="savedCount" id="savedCount" hidden>0</span></button>
@@ -878,6 +878,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
     <button type="button" id="menuTotes"><span class="mName">Totes</span><span class="mSub">7 styles — embroidered totes</span></button>
     <button type="button" id="menuHandbags"><span class="mName">Handbags</span><span class="mSub">4 styles — structured handbags</span></button>
     <button type="button" id="menuHome"><span class="mName">Home</span><span class="mSub">Back to the wheel</span></button>
+    <button type="button" id="menuPoints"><span class="mName">My Points</span><span class="mSub">300 per order · free bag at 1,000</span></button>
   </nav>
 
   <!-- 2. PRODUCT PANEL -->
@@ -1649,6 +1650,7 @@ $('menuCollection').addEventListener('click', ()=>{ setMenu(false); navToCollect
 $('menuTotes').addEventListener('click', ()=>{ setMenu(false); navToCollection('totes'); });
 $('menuHandbags').addEventListener('click', ()=>{ setMenu(false); navToCollection('handbags'); });
 $('menuHome').addEventListener('click', ()=>{ setMenu(false); scrollToTop(); });
+$('menuPoints').addEventListener('click', ()=>{ location.href='loyalty.html'; });
 /* header nav (desktop) + burger-menu links: same destinations as the main
    site's header links — The Collection shows all, Totes/Handbags filter */
 function navToCollection(cat){

@@ -1,6 +1,6 @@
 // Admin API — ONE Serverless Function (Vercel Hobby plan allows max 12
 // functions per deployment; the loyalty API is consolidated to 5 files).
-// All 10 admin actions are merged here; dispatch on ?route. Logic is
+// All 12 admin actions are merged here; dispatch on ?route. Logic is
 // identical to the former api/admin/*.js files — only the entry points
 // changed (old URLs: /api/admin/login, /api/admin/orders,
 // /api/admin/orders/:id/deliver, /api/admin/orders/:id/cancel,
@@ -18,9 +18,13 @@
 //   GET  /api/admin?route=ledger[&limit=...]
 //   POST /api/admin?route=adjust
 //   GET  /api/admin?route=customers
+//   POST /api/admin?route=pin-set    { customer_id | phone, pin }
+//   POST /api/admin?route=pin-reset  { customer_id | phone } -> returns the new PIN once
 const bcrypt = require('bcryptjs');
 const { supabase } = require('./_lib/supabase');
 const { requireAdmin, issueAdminToken } = require('./_lib/auth');
+const { normalizePhone } = require('./_lib/otp');
+const { isValidPin, hashPin, generatePin } = require('./_lib/pin');
 const { readJson, requireMethod, fail, ok, safe } = require('./_lib/http');
 
 const BAG_CODES = [
@@ -480,8 +484,12 @@ async function adjustPoints(req, res) {
 }
 
 // --- GET /api/admin?route=customers  (admin Bearer) ---
-// Customer list for the admin dashboard (used by the adjust form).
-// Only id, phone, name, points_balance and created_at — no addresses.
+// Customer list for the admin dashboard (used by the adjust form and the
+// PIN panel). Only id, phone, name, points_balance, created_at and pin_set
+// (whether a login PIN exists) — never the PIN hash, never a plain PIN.
+// The hash itself is never fetched: the main query selects only the
+// response columns, and a second id-only query filtered on
+// pin_hash IS NOT NULL supplies the pin_set booleans.
 async function listCustomers(req, res) {
   if (!requireMethod(req, res, 'GET')) return;
   const auth = requireAdmin(req);
@@ -494,7 +502,153 @@ async function listCustomers(req, res) {
     .order('created_at', { ascending: false })
     .limit(500);
   if (error) return fail(res, 500, 'server_error', 'Could not load customers.');
-  return ok(res, { customers: data || [] });
+  const { data: withPin, error: pinError } = await db
+    .from('customers')
+    .select('id')
+    .not('pin_hash', 'is', null);
+  if (pinError) return fail(res, 500, 'server_error', 'Could not load customers.');
+  const pinSetIds = new Set((withPin || []).map((r) => r.id));
+  const customers = (data || []).map((c) => ({
+    id: c.id,
+    phone: c.phone,
+    name: c.name,
+    points_balance: c.points_balance,
+    created_at: c.created_at,
+    pin_set: pinSetIds.has(c.id),
+  }));
+  return ok(res, { customers });
+}
+
+// --- PIN helpers: find a customer by id or phone, creating the row by phone
+// when it does not exist yet (an ordering customer always has a row — see
+// api/orders.js — but a PIN can also be set ahead of the first order).
+async function findOrCreateCustomerByPhone(db, phone) {
+  const { data: existing } = await db
+    .from('customers')
+    .select('id, phone, name, points_balance, created_at')
+    .eq('phone', phone)
+    .maybeSingle();
+  if (existing) return { customer: existing, created: false };
+  const { data: created, error } = await db
+    .from('customers')
+    .insert({ phone })
+    .select('id, phone, name, points_balance, created_at')
+    .single();
+  if (error) {
+    // Race: another call created the row first — re-read it.
+    if (error.code === '23505') {
+      const { data: raced } = await db
+        .from('customers')
+        .select('id, phone, name, points_balance, created_at')
+        .eq('phone', phone)
+        .maybeSingle();
+      if (raced) return { customer: raced, created: false };
+    }
+    return { error };
+  }
+  return { customer: created, created: true };
+}
+
+async function resolvePinCustomer(db, body) {
+  const customerId = typeof body.customer_id === 'string' ? body.customer_id.trim() : '';
+  const phone = normalizePhone(body.phone);
+  if (customerId) {
+    const { data, error } = await db
+      .from('customers')
+      .select('id, phone, name, points_balance, created_at')
+      .eq('id', customerId)
+      .maybeSingle();
+    if (error) return { error };
+    if (!data) return { notFound: true };
+    return { customer: data };
+  }
+  if (!phone) return { badRequest: true };
+  return findOrCreateCustomerByPhone(db, phone);
+}
+
+// --- POST /api/admin?route=pin-set  (admin Bearer) ---
+// { customer_id OR phone, pin } — sets (or replaces) a customer's 4-digit
+// login PIN. Stores only the bcrypt hash; also clears any lockout so a
+// locked customer can log in with the new PIN right away. The PIN is never
+// returned and never logged.
+async function setPin(req, res) {
+  if (!requireMethod(req, res, 'POST')) return;
+  const auth = requireAdmin(req);
+  if (!auth) return fail(res, 401, 'unauthorized', 'Admin login required.');
+
+  const body = await readJson(req);
+  if (body === null) return fail(res, 400, 'invalid_json', 'Body must be JSON.');
+  const pin = typeof body.pin === 'string' ? body.pin.trim() : '';
+  if (!isValidPin(pin)) {
+    return fail(res, 400, 'invalid_pin', 'PIN must be exactly 4 digits.');
+  }
+
+  const db = supabase();
+  const resolved = await resolvePinCustomer(db, body);
+  if (resolved.error) return fail(res, 500, 'server_error', 'Could not load the customer.');
+  if (resolved.notFound) return fail(res, 404, 'customer_not_found', 'Customer not found.');
+  if (resolved.badRequest) {
+    return fail(res, 400, 'missing_field', 'customer_id or a valid phone is required.');
+  }
+
+  const pinHash = await hashPin(pin);
+  const { error: updErr } = await db
+    .from('customers')
+    .update({ pin_hash: pinHash, failed_login_attempts: 0, locked_until: null })
+    .eq('id', resolved.customer.id);
+  if (updErr) return fail(res, 500, 'server_error', 'Could not set the PIN.');
+
+  return ok(res, {
+    customer: {
+      id: resolved.customer.id,
+      phone: resolved.customer.phone,
+      name: resolved.customer.name,
+      points_balance: resolved.customer.points_balance,
+      pin_set: true,
+    },
+  });
+}
+
+// --- POST /api/admin?route=pin-reset  (admin Bearer) ---
+// { customer_id OR phone } — generates a random 4-digit PIN, stores only
+// its bcrypt hash, clears any lockout, and returns the plain PIN ONCE in
+// the response so the admin can share it with the customer on the existing
+// WhatsApp order chat. The plain PIN is never logged and never stored —
+// after this response, the only copy is the one the admin just saw.
+async function resetPin(req, res) {
+  if (!requireMethod(req, res, 'POST')) return;
+  const auth = requireAdmin(req);
+  if (!auth) return fail(res, 401, 'unauthorized', 'Admin login required.');
+
+  const body = await readJson(req);
+  if (body === null) return fail(res, 400, 'invalid_json', 'Body must be JSON.');
+
+  const db = supabase();
+  const resolved = await resolvePinCustomer(db, body);
+  if (resolved.error) return fail(res, 500, 'server_error', 'Could not load the customer.');
+  if (resolved.notFound) return fail(res, 404, 'customer_not_found', 'Customer not found.');
+  if (resolved.badRequest) {
+    return fail(res, 400, 'missing_field', 'customer_id or a valid phone is required.');
+  }
+
+  const pin = generatePin();
+  const pinHash = await hashPin(pin);
+  const { error: updErr } = await db
+    .from('customers')
+    .update({ pin_hash: pinHash, failed_login_attempts: 0, locked_until: null })
+    .eq('id', resolved.customer.id);
+  if (updErr) return fail(res, 500, 'server_error', 'Could not reset the PIN.');
+
+  return ok(res, {
+    pin,
+    customer: {
+      id: resolved.customer.id,
+      phone: resolved.customer.phone,
+      name: resolved.customer.name,
+      points_balance: resolved.customer.points_balance,
+      pin_set: true,
+    },
+  });
 }
 
 module.exports = safe(async (req, res) => {
@@ -510,9 +664,11 @@ module.exports = safe(async (req, res) => {
     case 'ledger': return listLedger(req, res);
     case 'adjust': return adjustPoints(req, res);
     case 'customers': return listCustomers(req, res);
+    case 'pin-set': return setPin(req, res);
+    case 'pin-reset': return resetPin(req, res);
     default:
       return fail(res, 400, 'invalid_route',
         'route must be login, orders, order-deliver, order-cancel, claims, ' +
-        'claim-approve, claim-reject, ledger, adjust or customers.');
+        'claim-approve, claim-reject, ledger, adjust, customers, pin-set or pin-reset.');
   }
 });

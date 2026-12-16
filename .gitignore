@@ -6,3 +6,8 @@ api/node_modules/
 .env
 .env.*
 !.env.example
+
+# NEVER COMMIT — loyalty-README.md contains the live Supabase DB password
+# in plain text + the ADMIN_PASSWORD_HASH value (QA blocker 16 Dec 2026).
+# Also excluded from deployment in .vercelignore.
+loyalty-README.md
