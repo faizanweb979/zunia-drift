@@ -1,0 +1,8 @@
+# Dependencies — never commit (api/node_modules/ is 9.5 MB).
+node_modules/
+api/node_modules/
+
+# Local env files — secrets live only in Vercel's settings, never in git.
+.env
+.env.*
+!.env.example

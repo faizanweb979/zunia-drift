@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ZUNIA — Admin · Loyalty Points</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#B08D57; --gold-dark:#7A5A2E; --ivory:#F9F2E9; --ivory-2:#F3ECE6;
+    --espresso:#3E2F2F; --ink:#241812; --muted:#6E6258; --line:#E7DCCB;
+    --white:#fff; --green:#2E7D4F; --green-bg:#E6F2EA; --amber:#8A6D1B; --amber-bg:#F7EFDA;
+    --red:#A33B2E; --red-bg:#F9E9E5; --grey-bg:#EFEAE4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:'Jost',system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.5;min-height:100vh}
+  a{color:var(--gold-dark)}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
+
+  /* ---------- header (same lockup spirit as the shop: white bar, gold wordmark) ---------- */
+  header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .hdr-in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;line-height:1.05}
+  .brand .word{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;letter-spacing:.22em}
+  .brand .word em{font-style:normal;color:var(--gold)}
+  .brand .tag{font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  .hdr-right{display:flex;align-items:center;gap:14px}
+  .admin-chip{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);border:1px solid var(--gold);border-radius:999px;padding:6px 12px;background:var(--ivory)}
+  .back-link{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+  .back-link:hover{color:var(--gold-dark)}
+
+  main{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+  h1{font-family:'Playfair Display',serif;font-size:30px;font-weight:600;line-height:1.2}
+  .sub{color:var(--muted);font-size:15px;margin-top:6px}
+  .fade-in{animation:fadeIn .35s ease both}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;
+    padding:11px 22px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    transition:background .2s,color .2s,transform .12s,box-shadow .2s;white-space:nowrap}
+  .btn:active{transform:scale(.96)}
+  .btn-gold{background:var(--gold);color:#fff}
+  .btn-gold:hover{background:var(--gold-dark)}
+  .btn-dark{background:var(--espresso);color:var(--ivory)}
+  .btn-dark:hover{background:var(--ink)}
+  .btn-ghost{border:1px solid var(--gold);color:var(--gold-dark);background:transparent}
+  .btn-ghost:hover{background:var(--gold);color:#fff}
+  .btn-danger{border:1px solid var(--red);color:var(--red);background:transparent}
+  .btn-danger:hover{background:var(--red);color:#fff}
+  .btn-sm{padding:8px 16px;font-size:12px}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+  /* ---------- login ---------- */
+  .login-wrap{max-width:420px;margin:56px auto 0;background:var(--white);border:1px solid var(--line);
+    border-radius:16px;padding:36px 32px;box-shadow:0 10px 30px rgba(62,47,47,.08)}
+  .login-wrap h1{text-align:center}
+  .login-wrap .sub{text-align:center;margin-bottom:24px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;background:var(--ivory);outline:none;transition:border-color .2s,box-shadow .2s}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,87,.18);background:#fff}
+  .field textarea{resize:vertical;min-height:64px}
+  .login-wrap .btn{width:100%;margin-top:8px}
+  .form-error{display:none;margin-top:14px;background:var(--red-bg);color:var(--red);border-radius:10px;
+    padding:11px 14px;font-size:14px;font-weight:500;text-align:center}
+  .form-error.show{display:block}
+
+  /* ---------- dashboard nav ---------- */
+  .dash-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+  .tab{border:1px solid var(--gold);border-radius:999px;padding:9px 20px;font-size:12px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark);transition:background .2s,color .2s}
+  .tab:hover{background:var(--gold);color:#fff}
+  .tab[aria-pressed="true"]{background:var(--espresso);border-color:var(--espresso);color:var(--ivory)}
+  .tab .count{background:var(--gold);color:#fff;border-radius:999px;padding:1px 7px;margin-left:6px;font-size:11px}
+  .tab[aria-pressed="true"] .count{background:var(--gold)}
+
+  section.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:24px}
+  section.panel h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;margin-bottom:4px}
+  section.panel .panel-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .empty{color:var(--muted);text-align:center;padding:28px 12px;font-size:15px}
+
+  /* ---------- rows / cards ---------- */
+  .row{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px;background:#fff;
+    transition:box-shadow .2s,border-color .2s}
+  .row:hover{box-shadow:0 6px 18px rgba(62,47,47,.08);border-color:#D8C9AE}
+  .row-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .row-title{font-weight:600;font-size:16px}
+  .row-meta{color:var(--muted);font-size:14px;margin-top:3px}
+  .row-meta b{color:var(--ink);font-weight:600}
+  .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .pill{display:inline-block;border-radius:999px;padding:4px 12px;font-size:11px;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+  .pill-placed{background:var(--amber-bg);color:var(--amber)}
+  .pill-delivered{background:var(--green-bg);color:var(--green)}
+  .pill-cancelled{background:var(--red-bg);color:var(--red)}
+  .pill-pending{background:var(--amber-bg);color:var(--amber)}
+  .pill-approved{background:var(--green-bg);color:var(--green)}
+  .pill-rejected{background:var(--red-bg);color:var(--red)}
+  .pill-fulfilled{background:var(--grey-bg);color:var(--espresso)}
+  .credit-note{color:var(--green);font-weight:600;font-size:14px;margin-top:10px}
+  .detail-line{font-size:14px;margin-top:8px;color:var(--espresso)}
+  .detail-line b{font-weight:600}
+  .reject-note{font-size:14px;color:var(--red);margin-top:8px}
+
+  /* ---------- approve panel ---------- */
+  .approve-panel{margin-top:16px;border-top:1px dashed var(--line);padding-top:16px;display:none}
+  .approve-panel.open{display:block}
+  .approve-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .approve-grid .field{margin-bottom:0}
+  .approve-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .fee-hint{font-size:12px;color:var(--muted);margin-top:5px}
+  .approve-panel .form-error{margin-top:8px;text-align:left;padding:8px 12px}
+
+  /* ---------- ledger table ---------- */
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+  th{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  td{padding:12px;border-bottom:1px solid var(--ivory-2);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  tbody tr{transition:background .15s}
+  tbody tr:hover{background:var(--ivory)}
+  .pts-pos{color:var(--green);font-weight:600}
+  .pts-neg{color:var(--red);font-weight:600}
+  .type-tag{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 9px}
+  .type-earn{background:var(--green-bg);color:var(--green)}
+  .type-redeem{background:var(--red-bg);color:var(--red)}
+  .type-adjust{background:var(--grey-bg);color:var(--espresso)}
+
+  /* ---------- adjust form ---------- */
+  .adjust-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+  .adjust-grid .field{margin-bottom:14px}
+  .adjust-note{font-size:13px;color:var(--muted);margin-top:4px}
+
+  /* ---------- toast ---------- */
+  #toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;display:flex;
+    flex-direction:column;gap:8px;align-items:center;width:min(92vw,480px);pointer-events:none}
+  .toast{background:var(--espresso);color:var(--ivory);border-radius:999px;padding:12px 22px;font-size:14px;
+    font-weight:500;box-shadow:0 8px 24px rgba(36,24,18,.3);animation:toastIn .3s ease both;text-align:center}
+  .toast.err{background:var(--red)}
+  @keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .toast.out{opacity:0;transition:opacity .3s}
+
+  .hidden{display:none !important}
+  .inline-confirm{display:none;margin-top:12px;background:var(--red-bg);border-radius:10px;padding:12px 14px;font-size:14px}
+  .inline-confirm.open{display:block}
+  .inline-confirm .row-actions{margin-top:10px}
+
+  @media (max-width:640px){
+    .brand .word{font-size:24px}
+    main{padding:20px 14px 64px}
+    h1{font-size:25px}
+    section.panel{padding:18px 14px}
+    .approve-grid,.adjust-grid{grid-template-columns:1fr}
+    .btn{padding:11px 18px}
+    .login-wrap{margin-top:32px;padding:28px 20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-in">
+    <a class="brand" href="./" aria-label="ZUNIA — back to shop">
+      <span class="word">ZUNIA<em>.</em></span>
+      <span class="tag">Style Your Everyday</span>
+    </a>
+    <div class="hdr-right">
+      <span class="admin-chip">Loyalty · Admin</span>
+      <a class="back-link" href="./">← Back to shop</a>
+      <button class="btn btn-ghost btn-sm hidden" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ LOGIN ============ -->
+  <div id="loginView" class="login-wrap fade-in">
+    <h1>Admin sign in</h1>
+    <p class="sub">Loyalty points dashboard — ZUNIA team only.</p>
+    <form id="loginForm" autocomplete="off">
+      <div class="field">
+        <label for="adminId">Admin ID</label>
+        <input id="adminId" name="username" type="text" required autocomplete="username" placeholder="Admin ID">
+      </div>
+      <div class="field">
+        <label for="adminPass">Password</label>
+        <input id="adminPass" name="password" type="password" required autocomplete="current-password" placeholder="Password">
+      </div>
+      <div class="form-error" id="loginError" role="alert">Wrong ID or password</div>
+      <button class="btn btn-gold" id="loginBtn" type="submit">Sign in</button>
+    </form>
+  </div>
+
+  <!-- ============ DASHBOARD ============ -->
+  <div id="dashView" class="hidden">
+    <div class="dash-head">
+      <div>
+        <h1>Loyalty dashboard</h1>
+        <p class="sub">Signed in as <b id="adminName">admin</b> · Points: +300 per delivered &amp; paid order · Free bag at 1,000 points.</p>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="refreshBtn" type="button">Refresh ↻</button>
+    </div>
+
+    <nav class="tabs" aria-label="Dashboard sections">
+      <button class="tab" type="button" data-tab="orders" aria-pressed="true">Orders <span class="count" id="countOrders">0</span></button>
+      <button class="tab" type="button" data-tab="claims" aria-pressed="false">Claims <span class="count" id="countClaims">0</span></button>
+      <button class="tab" type="button" data-tab="ledger" aria-pressed="false">Ledger</button>
+      <button class="tab" type="button" data-tab="adjust" aria-pressed="false">Adjust</button>
+    </nav>
+
+    <!-- ORDERS -->
+    <section class="panel fade-in" id="panel-orders">
+      <h2>Orders</h2>
+      <p class="panel-sub">Newest first. Mark an order delivered + paid only after the bag is delivered and payment is received — this credits +300 points.</p>
+      <div class="field" style="max-width:260px">
+        <label for="orderFilter">Show</label>
+        <select id="orderFilter">
+          <option value="">All orders</option>
+          <option value="PLACED" selected>Placed</option>
+          <option value="DELIVERED_PAID">Delivered + paid</option>
+          <option value="CANCELLED">Cancelled</option>
+        </select>
+      </div>
+      <div id="ordersList" style="margin-top:18px"></div>
+    </section>
+
+    <!-- CLAIMS -->
+    <section class="panel fade-in hidden" id="panel-claims">
+      <h2>Free-bag claims</h2>
+      <p class="panel-sub">Pending claims first. You pick the bag — the customer chooses nothing. Approval deducts exactly 1,000 points.</p>
+      <div id="claimsList"></div>
+    </section>
+
+    <!-- LEDGER -->
+    <section class="panel fade-in hidden" id="panel-ledger">
+      <h2>Points ledger</h2>
+      <p class="panel-sub">Every earn, redeem and adjust entry, newest first. The ledger is the source of truth — balances are never edited directly.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Customer phone</th><th>Type</th><th>Points</th><th>Balance after</th><th>Note</th></tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+      <p class="empty hidden" id="ledgerEmpty">No ledger entries yet.</p>
+    </section>
+
+    <!-- ADJUST -->
+    <section class="panel fade-in hidden" id="panel-adjust">
+      <h2>Adjust points</h2>
+      <p class="panel-sub">For returns and corrections only. Every adjustment is recorded in the ledger with your note — never a silent edit.</p>
+      <form id="adjustForm">
+        <div class="adjust-grid">
+          <div class="field">
+            <label for="adjustCustomer">Customer</label>
+            <select id="adjustCustomer" required></select>
+          </div>
+          <div class="field">
+            <label for="adjustPoints">Points</label>
+            <input id="adjustPoints" type="number" step="1" required placeholder="e.g. -300 or 300">
+            <p class="adjust-note">Positive or negative whole number, never zero.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="adjustNote">Note (required)</label>
+          <textarea id="adjustNote" required placeholder="Why is this adjustment being made? e.g. Returned order ZN-123456 — points removed."></textarea>
+        </div>
+        <button class="btn btn-dark" id="adjustBtn" type="submit">Post adjustment</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- constants ---------- */
+  var TOKEN_KEY = 'zunia-drift:admin:token';
+  var EARN_POINTS = 300;
+  var REDEEM_POINTS = 1000;
+
+  /* The 11-bag ZUNIA catalog — bag picker for claim approval (admin picks). */
+  var BAGS = [
+    {code:'ZUNIA-01', name:'Mirror Work Tote Cream'},
+    {code:'ZUNIA-02', name:'Blush Pink Handbag'},
+    {code:'ZUNIA-03', name:'Grey Mirror Tote'},
+    {code:'ZUNIA-04', name:'White Leather Handbag'},
+    {code:'ZUNIA-05', name:'Daisy Jute Tote Brown'},
+    {code:'ZUNIA-06', name:'Taupe Bow Handbag'},
+    {code:'ZUNIA-07', name:'Maroon Daisy Tote'},
+    {code:'ZUNIA-08', name:'Beige Charm Handbag'},
+    {code:'ZUNIA-09', name:'Tan Floral Tote'},
+    {code:'ZUNIA-10', name:'Black Floral Tote'},
+    {code:'ZUNIA-11', name:'Woven Stripe Tote Multicolour'}
+  ];
+
+  /* ---------- state ---------- */
+  var token = sessionStorage.getItem(TOKEN_KEY);
+  var ordersCache = [];
+  var claimsCache = [];
+  var customersCache = [];
+
+  /* ---------- helpers ---------- */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function fmtDate(iso){
+    if(!iso) return '—';
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return esc(iso);
+    return d.toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  }
+  function fmtPts(n){
+    n = Number(n) || 0;
+    return (n > 0 ? '+' : '') + n.toLocaleString('en-US');
+  }
+  function toast(msg, isErr){
+    var box = $('toasts');
+    var t = document.createElement('div');
+    t.className = 'toast' + (isErr ? ' err' : '');
+    t.textContent = msg;
+    box.appendChild(t);
+    setTimeout(function(){
+      t.classList.add('out');
+      setTimeout(function(){ t.remove(); }, 350);
+    }, 3400);
+  }
+
+  /* ---------- API ---------- */
+  function api(path, opts){
+    opts = opts || {};
+    var headers = {'Content-Type':'application/json'};
+    if(token) headers['Authorization'] = 'Bearer ' + token;
+    return fetch(path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function(res){
+      if(res.status === 401 && !opts.noLogout401){ logout(true); throw new Error('unauthorized'); }
+      return res.json().catch(function(){ return {ok:false, error:'bad_response'}; })
+        .then(function(data){
+          if(!res.ok && data.ok !== false) data = {ok:false, error:'request_failed'};
+          return data;
+        });
+    });
+  }
+
+  /* ---------- auth / views ---------- */
+  function showLogin(){
+    $('loginView').classList.remove('hidden');
+    $('dashView').classList.add('hidden');
+    $('logoutBtn').classList.add('hidden');
+  }
+  function showDash(){
+    $('loginView').classList.add('hidden');
+    $('dashView').classList.remove('hidden');
+    $('logoutBtn').classList.remove('hidden');
+  }
+  function logout(from401){
+    token = null;
+    sessionStorage.removeItem(TOKEN_KEY);
+    ordersCache = []; claimsCache = []; customersCache = [];
+    $('loginForm').reset();
+    showLogin();
+    if(from401) toast('Session expired — please sign in again.', true);
+  }
+
+  $('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = $('loginBtn');
+    $('loginError').classList.remove('show');
+    btn.disabled = true;
+    btn.textContent = 'Signing in…';
+    api('/api/admin/login', {method:'POST', noLogout401:true, body:{
+      username: $('adminId').value.trim(),
+      password: $('adminPass').value
+    }}).then(function(data){
+      if(data && data.ok && data.token){
+        token = data.token;
+        sessionStorage.setItem(TOKEN_KEY, token);
+        $('adminName').textContent = (data.admin && data.admin.username) || $('adminId').value.trim();
+        $('adminPass').value = '';
+        showDash();
+        toast('Welcome back ✓');
+        loadAll();
+      } else {
+        $('loginError').classList.add('show');
+        $('adminPass').value = '';
+        $('adminPass').focus();
+      }
+    }).catch(function(err){
+      if(err && err.message === 'unauthorized') return;
+      toast('Could not reach the server — try again.', true);
+    }).finally(function(){
+      btn.disabled = false;
+      btn.textContent = 'Sign in';
+    });
+  });
+
+  $('logoutBtn').addEventListener('click', function(){
+    logout(false);
+    toast('Signed out.');
+  });
+
+  /* ---------- tabs ---------- */
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-pressed','false'); });
+      tab.setAttribute('aria-pressed','true');
+      ['orders','claims','ledger','adjust'].forEach(function(name){
+        $('panel-' + name).classList.toggle('hidden', name !== tab.dataset.tab);
+      });
+    });
+  });
+
+  /* ---------- orders ---------- */
+  function statusPill(status){
+    var map = {
+      PLACED:'pill-placed', DELIVERED_PAID:'pill-delivered', CANCELLED:'pill-cancelled',
+      PENDING:'pill-pending', APPROVED:'pill-approved', REJECTED:'pill-rejected', FULFILLED:'pill-fulfilled'
+    };
+    var label = {
+      PLACED:'Placed', DELIVERED_PAID:'Delivered + paid', CANCELLED:'Cancelled',
+      PENDING:'Pending', APPROVED:'Approved', REJECTED:'Rejected', FULFILLED:'Fulfilled'
+    }[status] || status;
+    return '<span class="pill ' + (map[status] || '') + '">' + esc(label) + '</span>';
+  }
+
+  function renderOrders(){
+    var filter = $('orderFilter').value;
+    var list = ordersCache.filter(function(o){ return !filter || o.status === filter; });
+    var box = $('ordersList');
+    $('countOrders').textContent = ordersCache.filter(function(o){ return o.status === 'PLACED'; }).length;
+    if(!list.length){
+      box.innerHTML = '<p class="empty">No orders here yet.</p>';
+      return;
+    }
+    box.innerHTML = list.map(function(o){
+      var html = '<div class="row" data-id="' + esc(o.id) + '">'
+        + '<div class="row-top"><div>'
+        + '<div class="row-title">' + esc(o.order_number || '—') + ' · ' + esc(o.bag_name || '') + '</div>'
+        + '<div class="row-meta"><b>' + esc(o.customer_name || '—') + '</b> · ' + esc(o.phone || '') + '</div>'
+        + '<div class="row-meta">' + esc(o.bag_code || '') + (o.city ? ' · ' + esc(o.city) : '')
+        + (o.address ? ' · ' + esc(o.address) : '') + '</div>'
+        + '<div class="row-meta">' + fmtDate(o.created_at) + '</div>'
+        + '</div><div>' + statusPill(o.status) + '</div></div>';
+      if(o.status === 'DELIVERED_PAID'){
+        html += '<p class="credit-note">✓ +' + EARN_POINTS + ' credited</p>';
+      } else if(o.status === 'PLACED'){
+        html += '<div class="row-actions">'
+          + '<button class="btn btn-gold btn-sm" data-act="deliver" type="button">Mark delivered + paid</button>'
+          + '<button class="btn btn-danger btn-sm" data-act="cancel-ask" type="button">Cancel</button>'
+          + '</div>'
+          + '<div class="inline-confirm" data-confirm>'
+          + 'Cancel this order? No points are credited for a cancelled order.'
+          + '<div class="row-actions">'
+          + '<button class="btn btn-danger btn-sm" data-act="cancel" type="button">Yes, cancel order</button>'
+          + '<button class="btn btn-ghost btn-sm" data-act="cancel-no" type="button">Keep order</button>'
+          + '</div></div>';
+      }
+      return html + '</div>';
+    }).join('');
+  }
+
+  $('orderFilter').addEventListener('change', renderOrders);
+
+  $('ordersList').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-act]');
+    if(!btn) return;
+    var row = e.target.closest('.row');
+    var id = row && row.dataset.id;
+    if(!id) return;
+    var act = btn.dataset.act;
+    if(act === 'cancel-ask'){
+      row.querySelector('[data-confirm]').classList.add('open');
+      return;
+    }
+    if(act === 'cancel-no'){
+      row.querySelector('[data-confirm]').classList.remove('open');
+      return;
+    }
+    btn.disabled = true;
+    if(act === 'deliver'){
+      api('/api/admin/orders/' + encodeURIComponent(id) + '/deliver', {method:'POST'})
+        .then(function(data){
+          if(data && data.ok){
+            toast('+' + EARN_POINTS + ' credited ✓');
+            loadOrders();
+          } else {
+            toast((data && data.error) || 'Could not mark delivered.', true);
+            btn.disabled = false;
+          }
+        }).catch(function(err){ if(err.message !== 'unauthorized'){ toast('Could not reach the server.', true); btn.disabled = false; } });
+    }
+    if(act === 'cancel'){
+      api('/api/admin/orders/' + encodeURIComponent(id) + '/cancel', {method:'POST'})
+        .then(function(data){
+          if(data && data.ok){
+            toast('Order cancelled.');
+            loadOrders();
+          } else if(data && data.error === 'already_delivered'){
+            toast('This order is already delivered — it cannot be cancelled.', true);
+            loadOrders();
+          } else {
+            toast((data && data.error) || 'Could not cancel the order.', true);
+            btn.disabled = false;
+          }
+        }).catch(function(err){ if(err.message !== 'unauthorized'){ toast('Could not reach the server.', true); btn.disabled = false; } });
+    }
+  });
+
+  function loadOrders(){
+    var status = $('orderFilter').value;
+    var q = status ? '?status=' + encodeURIComponent(status) : '';
+    return api('/api/admin/orders' + q).then(function(data){
+      if(data && data.ok){
+        ordersCache = data.orders || [];
+        renderOrders();
+      }
+    }).catch(function(err){ if(err.message !== 'unauthorized') toast('Could not load orders.', true); });
+  }
+
+  /* ---------- claims ---------- */
+  function renderClaims(){
+    var box = $('claimsList');
+    var pending = claimsCache.filter(function(c){ return c.status === 'PENDING'; }).length;
+    $('countClaims').textContent = pending;
+    if(!claimsCache.length){
+      box.innerHTML = '<p class="empty">No claims yet.</p>';
+      return;
+    }
+    var sorted = claimsCache.slice().sort(function(a,b){
+      var pa = a.status === 'PENDING' ? 0 : 1, pb = b.status === 'PENDING' ? 0 : 1;
+      if(pa !== pb) return pa - pb;
+      return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+    });
+    box.innerHTML = sorted.map(function(c){
+      var cust = c.customer || {};
+      var html = '<div class="row" data-id="' + esc(c.id) + '">'
+        + '<div class="row-top"><div>'
+        + '<div class="row-title">' + esc(cust.name || '—') + ' · ' + esc(cust.phone || '') + '</div>'
+        + '<div class="row-meta">Balance: <b>' + (Number(cust.points_balance) || 0).toLocaleString('en-US') + ' points</b></div>'
+        + '<div class="row-meta">' + fmtDate(c.created_at) + '</div>'
+        + '</div><div>' + statusPill(c.status) + '</div></div>';
+      if(c.status === 'APPROVED'){
+        html += '<p class="detail-line">Bag: <b>' + esc(c.bag_name || c.bag_code || '') + '</b>'
+          + (c.bag_code ? ' (' + esc(c.bag_code) + ')' : '')
+          + ' · Delivery fee: <b>Rs ' + (Number(c.delivery_fee_pkr) || 0).toLocaleString('en-US') + '</b>'
+          + ' · −' + REDEEM_POINTS + ' points</p>';
+        if(c.decided_at) html += '<p class="detail-line">Decided ' + fmtDate(c.decided_at) + '</p>';
+      } else if(c.status === 'REJECTED'){
+        html += '<p class="reject-note">Reason: ' + esc(c.reject_reason || '—') + '</p>';
+        if(c.decided_at) html += '<p class="detail-line">Decided ' + fmtDate(c.decided_at) + '</p>';
+      } else if(c.status === 'FULFILLED'){
+        html += '<p class="detail-line">Bag: <b>' + esc(c.bag_name || c.bag_code || '') + '</b>'
+          + ' · Delivery fee: <b>Rs ' + (Number(c.delivery_fee_pkr) || 0).toLocaleString('en-US') + '</b></p>';
+      } else if(c.status === 'PENDING'){
+        html += '<div class="row-actions">'
+          + '<button class="btn btn-gold btn-sm" data-act="approve-open" type="button">Approve…</button>'
+          + '<button class="btn btn-danger btn-sm" data-act="reject-open" type="button">Reject…</button>'
+          + '</div>'
+          + '<div class="approve-panel" data-panel="approve">'
+          + '<div class="approve-grid">'
+          + '<div class="field"><label>Choose the bag (admin picks)</label>'
+          + '<select data-field="bag">' + BAGS.map(function(b){
+              return '<option value="' + b.code + '">' + esc(b.code) + ' — ' + esc(b.name) + '</option>';
+            }).join('') + '</select></div>'
+          + '<div class="field"><label>Delivery fee (Rs) — customer pays</label>'
+          + '<input type="number" min="0" step="1" inputmode="numeric" data-field="fee" placeholder="Enter delivery fee">'
+          + '<p class="fee-hint">Enter the fee the customer will pay. The bag itself is free.</p>'
+          + '<p class="form-error" data-field="fee-err" role="alert"></p></div>'
+          + '</div>'
+          + '<div class="approve-actions">'
+          + '<button class="btn btn-gold btn-sm" data-act="approve" type="button">Approve reward</button>'
+          + '<button class="btn btn-ghost btn-sm" data-act="approve-close" type="button">Back</button>'
+          + '</div></div>'
+          + '<div class="approve-panel" data-panel="reject">'
+          + '<div class="field"><label>Reason for rejection</label>'
+          + '<textarea data-field="reason" placeholder="Tell the customer why — e.g. order not yet delivered."></textarea></div>'
+          + '<div class="approve-actions">'
+          + '<button class="btn btn-danger btn-sm" data-act="reject" type="button">Reject claim</button>'
+          + '<button class="btn btn-ghost btn-sm" data-act="reject-close" type="button">Back</button>'
+          + '</div></div>';
+      }
+      return html + '</div>';
+    }).join('');
+  }
+
+  $('claimsList').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-act]');
+    if(!btn) return;
+    var row = e.target.closest('.row');
+    var id = row && row.dataset.id;
+    if(!id) return;
+    var act = btn.dataset.act;
+    var ap = row.querySelector('[data-panel="approve"]');
+    var rp = row.querySelector('[data-panel="reject"]');
+    if(act === 'approve-open'){ ap.classList.add('open'); rp.classList.remove('open'); var fe = ap.querySelector('[data-field="fee-err"]'); if(fe) fe.classList.remove('show'); return; }
+    if(act === 'reject-open'){ rp.classList.add('open'); ap.classList.remove('open'); return; }
+    if(act === 'approve-close'){ ap.classList.remove('open'); return; }
+    if(act === 'reject-close'){ rp.classList.remove('open'); return; }
+    if(act === 'approve'){
+      var bagCode = ap.querySelector('[data-field="bag"]').value;
+      var feeRaw = ap.querySelector('[data-field="fee"]').value.trim();
+      var feeErr = ap.querySelector('[data-field="fee-err"]');
+      if(feeRaw === ''){
+        if(feeErr){ feeErr.textContent = 'Please enter the delivery fee the customer will pay.'; feeErr.classList.add('show'); }
+        return;
+      }
+      var fee = Number(feeRaw);
+      if(!Number.isInteger(fee) || fee < 0){
+        if(feeErr){ feeErr.textContent = 'Delivery fee must be a whole number of rupees.'; feeErr.classList.add('show'); }
+        return;
+      }
+      if(feeErr) feeErr.classList.remove('show');
+      var bagName = bagCode;
+      for(var bi = 0; bi < BAGS.length; bi++){ if(BAGS[bi].code === bagCode){ bagName = BAGS[bi].name; break; } }
+      btn.disabled = true;
+      api('/api/admin/claims/' + encodeURIComponent(id) + '/approve', {method:'POST', body:{bag_code: bagCode, bag_name: bagName, delivery_fee_pkr: fee}})
+        .then(function(data){
+          if(data && data.ok){
+            toast('Reward approved ✓');
+            loadClaims();
+          } else if(data && data.error === 'insufficient_points'){
+            toast('Not enough points — the balance dropped below 1,000.', true);
+            btn.disabled = false; loadClaims();
+          } else {
+            toast((data && data.error) || 'Could not approve the claim.', true);
+            btn.disabled = false;
+          }
+        }).catch(function(err){ if(err.message !== 'unauthorized'){ toast('Could not reach the server.', true); btn.disabled = false; } });
+      return;
+    }
+    if(act === 'reject'){
+      var reason = rp.querySelector('[data-field="reason"]').value.trim();
+      if(!reason){ toast('Please write a reason for the rejection.', true); return; }
+      btn.disabled = true;
+      api('/api/admin/claims/' + encodeURIComponent(id) + '/reject', {method:'POST', body:{reason: reason}})
+        .then(function(data){
+          if(data && data.ok){
+            toast('Claim rejected.');
+            loadClaims();
+          } else {
+            toast((data && data.error) || 'Could not reject the claim.', true);
+            btn.disabled = false;
+          }
+        }).catch(function(err){ if(err.message !== 'unauthorized'){ toast('Could not reach the server.', true); btn.disabled = false; } });
+      return;
+    }
+  });
+
+  function loadClaims(){
+    return api('/api/admin/claims').then(function(data){
+      if(data && data.ok){
+        claimsCache = data.claims || [];
+        renderClaims();
+      }
+    }).catch(function(err){ if(err.message !== 'unauthorized') toast('Could not load claims.', true); });
+  }
+
+  /* ---------- ledger ---------- */
+  function renderLedger(entries){
+    var body = $('ledgerBody');
+    if(!entries.length){
+      body.innerHTML = '';
+      $('ledgerEmpty').classList.remove('hidden');
+      return;
+    }
+    $('ledgerEmpty').classList.add('hidden');
+    body.innerHTML = entries.map(function(en){
+      var cls = en.points > 0 ? 'pts-pos' : (en.points < 0 ? 'pts-neg' : '');
+      return '<tr><td>' + fmtDate(en.created_at) + '</td>'
+        + '<td>' + esc((en.customer && en.customer.phone) || '') + '</td>'
+        + '<td><span class="type-tag type-' + esc(String(en.type || '').toLowerCase()) + '">' + esc(en.type || '') + '</span></td>'
+        + '<td class="' + cls + '">' + fmtPts(en.points) + '</td>'
+        + '<td>' + (Number(en.balance_after) || 0).toLocaleString('en-US') + '</td>'
+        + '<td>' + esc(en.note || '—') + '</td></tr>';
+    }).join('');
+  }
+
+  function loadLedger(){
+    return api('/api/admin/ledger?limit=100').then(function(data){
+      if(data && data.ok) renderLedger(data.ledger || []);
+    }).catch(function(err){ if(err.message !== 'unauthorized') toast('Could not load the ledger.', true); });
+  }
+
+  /* ---------- customers + adjust ---------- */
+  function loadCustomers(){
+    return api('/api/admin/customers').then(function(data){
+      if(data && data.ok){
+        customersCache = data.customers || [];
+        var sel = $('adjustCustomer');
+        sel.innerHTML = customersCache.length
+          ? customersCache.map(function(c){
+              return '<option value="' + esc(c.id) + '">' + esc(c.name || c.phone) + ' · ' + esc(c.phone)
+                + ' (' + (Number(c.points_balance) || 0).toLocaleString('en-US') + ' pts)</option>';
+            }).join('')
+          : '<option value="">No customers yet</option>';
+      }
+    }).catch(function(){ /* adjust form stays usable once customers exist */ });
+  }
+
+  $('adjustForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var pts = Number($('adjustPoints').value);
+    var note = $('adjustNote').value.trim();
+    var cid = $('adjustCustomer').value;
+    if(!cid){ toast('Pick a customer first.', true); return; }
+    if(!Number.isInteger(pts) || pts === 0){ toast('Points must be a whole number, not zero.', true); return; }
+    if(!note){ toast('A note is required for every adjustment.', true); return; }
+    var btn = $('adjustBtn');
+    btn.disabled = true;
+    btn.textContent = 'Posting…';
+    api('/api/admin/adjust', {method:'POST', body:{customer_id: cid, points: pts, note: note}})
+      .then(function(data){
+        if(data && data.ok){
+          toast('Adjustment posted ' + fmtPts(pts) + ' ✓');
+          $('adjustForm').reset();
+          loadLedger(); loadCustomers();
+        } else {
+          toast((data && data.error) || 'Could not post the adjustment.', true);
+        }
+      }).catch(function(err){ if(err.message !== 'unauthorized') toast('Could not reach the server.', true); })
+      .finally(function(){ btn.disabled = false; btn.textContent = 'Post adjustment'; });
+  });
+
+  /* ---------- load all / refresh ---------- */
+  function loadAll(){
+    loadOrders(); loadClaims(); loadLedger(); loadCustomers();
+  }
+  $('refreshBtn').addEventListener('click', function(){
+    loadAll();
+    toast('Refreshed.');
+  });
+
+  /* ---------- init ---------- */
+  if(token){
+    showDash();
+    loadAll();
+  } else {
+    showLogin();
+  }
+})();
+</script>
+</body>
+</html>

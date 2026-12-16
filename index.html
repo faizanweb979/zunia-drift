@@ -1025,6 +1025,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
         <div class="co-done-title">Order placed!</div>
         <div class="co-orderno" id="coOrderNo">ZN-000000</div>
         <p class="co-note">Price on request — pay cash on delivery.<br>Send the order on WhatsApp so we can confirm it.</p>
+        <p class="co-note">You'll earn 300 loyalty points once your order is delivered.</p>
       </div>
       <div class="co-card" id="coSummary"></div>
       <a class="co-wa" id="coWaBtn" href="#" target="_blank" rel="noopener"><svg><use href="#ic-wa"/></svg>Send order on WhatsApp</a>
@@ -2129,6 +2130,24 @@ function orderMessage(o){
   const lines=o.lines.map(l=>'- '+l.name+' \u00d7 '+l.qty).join('\n');
   return 'Hello ZUNIA! New order '+o.no+'\n'+lines+'\nPrice on request\nPayment: Cash on Delivery\nName: '+o.name+'\nPhone: '+o.phone+'\nCity: '+o.city+'\nAddress: '+o.address;
 }
+/* LOYALTY (best-effort order record): ONE fire-and-forget POST per order
+   carrying all bag lines, so the admin sees every bag of a multi-bag order.
+   Never awaited, never blocks the WhatsApp flow: 3s timeout, every failure
+   swallowed. If the backend does not exist yet, the order still goes through
+   on WhatsApp exactly as before. */
+function recordOrder(o){
+  try{
+    const ctl=new AbortController();
+    const t=setTimeout(function(){ ctl.abort(); },3000);
+    const done=function(){ clearTimeout(t); };
+    fetch('/api/orders/record',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({order_number:o.no, customer_name:o.name, phone:o.phone, city:o.city, address:o.address, lines:o.lines.map(function(l){ return {bag_code:l.code, bag_name:l.name}; })}),
+      signal:ctl.signal
+    }).then(done,done);
+  }catch(_){}
+}
 coForm.addEventListener('submit',e=>{
   e.preventDefault();
   if (cart.size===0) return;
@@ -2139,10 +2158,11 @@ coForm.addEventListener('submit',e=>{
     return;
   }
   const no='ZN-'+String(Math.floor(100000+Math.random()*900000));
-  const lines=[]; cart.forEach((line,idx)=>{ const b=BAGS[idx]; lines.push({name:b.name,qty:line.qty}); });
+  const lines=[]; cart.forEach((line,idx)=>{ const b=BAGS[idx]; lines.push({name:b.name,qty:line.qty,code:b.code}); });
   lastOrder={no, lines,
     name:FIELDS.name.el.value.trim(), phone:FIELDS.phone.el.value.trim(),
     city:FIELDS.city.el.value.trim(), address:FIELDS.address.el.value.trim()};
+  recordOrder(lastOrder); /* LOYALTY: fire-and-forget — never awaited, never blocks WhatsApp */
   orderPlacedAt=Date.now(); /* P2-5 (A2): arms the double-click guard on "Continue shopping" */
   showConfirmation();
   resetBag();

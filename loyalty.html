@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F9F2E9">
+<meta name="description" content="ZUNIA Loyalty — earn 300 points on every delivered order and claim a free bag at 1,000 points.">
+<title>Loyalty — ZUNIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ ZUNIA LOYALTY — design language taken from the Drift shop ============
+   Warm ivory / champagne gold #B08D57 / espresso / black. Playfair Display for
+   display type, Jost for body. White header bar with the real ZUNIA lockup,
+   warm cream page, white cards, gold pill buttons. No prices anywhere. */
+:root{
+  --gold:#B08D57;
+  --gold-deep:#8A6D3B;
+  --gold-soft:#E9D9BE;
+  --cream:#F9F2E9;
+  --cream-2:#F3E9DA;
+  --ink:#2A1B16;
+  --ink-2:#3E2F2F;
+  --muted:#8A7B6E;
+  --line:rgba(62,47,47,.14);
+  --white:#FFFFFF;
+  --green:#2E7D4F;
+  --green-bg:#E6F2E9;
+  --amber:#8A6D3B;
+  --amber-bg:#F7EDD8;
+  --red:#A83A2E;
+  --red-bg:#F9E6E2;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(42,27,22,.08);
+  --shadow-lg:0 18px 44px rgba(42,27,22,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.55;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+::selection{background:var(--gold-soft)}
+
+/* ---------- header (white bar, like the shop) ---------- */
+.hdr{
+  background:var(--white);
+  box-shadow:0 1px 0 rgba(62,47,47,.08);
+  position:sticky;top:0;z-index:20;
+}
+.hdr-inner{
+  max-width:1120px;margin:0 auto;padding:10px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:72px;
+}
+.brand{display:flex;align-items:center;min-height:44px;flex:none;text-decoration:none}
+.brand img{width:160px;height:auto}
+.back-link{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;
+  border:1.5px solid var(--gold);border-radius:999px;text-decoration:none;
+  font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-2);transition:background .2s,color .2s,transform .15s;
+  white-space:nowrap;
+}
+.back-link:hover,.back-link:focus-visible{background:var(--gold);color:#fff}
+.back-link:active{transform:scale(.97)}
+.back-link .arr{font-size:16px;line-height:1}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1120px;width:100%;margin:0 auto;padding:40px 24px 64px;flex:1}
+section{animation:fadeUp .55s ease both}
+section:nth-of-type(2){animation-delay:.08s}
+section:nth-of-type(3){animation-delay:.16s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;margin-bottom:36px}
+.hero .eyebrow{
+  font-size:13px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);
+}
+.hero h1{
+  font-family:'Playfair Display',Georgia,serif;font-weight:700;
+  font-size:clamp(38px,6vw,58px);line-height:1.05;letter-spacing:-.01em;color:var(--ink);
+  margin-top:10px;
+}
+.hero p{max-width:560px;margin:14px auto 0;color:var(--muted);font-size:17px}
+.hero p b{color:var(--ink-2);font-weight:600}
+
+/* ---------- how it works ---------- */
+.how{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:36px;
+}
+.how-card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 22px 20px;box-shadow:var(--shadow);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.how-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.how-num{
+  font-family:'Playfair Display',Georgia,serif;font-size:30px;font-weight:700;color:var(--gold);
+  line-height:1;
+}
+.how-card h3{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700;margin:10px 0 6px}
+.how-card p{color:var(--muted);font-size:15px}
+.how-card p b{color:var(--ink-2);font-weight:600}
+
+/* ---------- panels / cards ---------- */
+.panel{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:28px;margin-bottom:28px;
+}
+.panel h2{
+  font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:700;line-height:1.15;
+}
+.panel .sub{color:var(--muted);font-size:15px;margin-top:6px}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:13px 28px;border-radius:999px;border:0;
+  background:var(--ink);color:#E9C98A;
+  font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  transition:transform .15s ease,box-shadow .2s ease,background .2s ease,opacity .2s;
+  box-shadow:0 6px 18px rgba(42,27,22,.18);
+}
+.btn:hover:not(:disabled){background:#3A241C;box-shadow:0 10px 24px rgba(42,27,22,.24)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover:not(:disabled){background:#9C7A49}
+.btn-ghost{
+  background:transparent;color:var(--ink-2);border:1.5px solid var(--line);box-shadow:none;
+}
+.btn-ghost:hover:not(:disabled){border-color:var(--gold);background:var(--cream);box-shadow:none}
+.btn-block{width:100%}
+.btn-sm{min-height:44px;padding:10px 20px;font-size:13px}
+
+/* ---------- forms ---------- */
+.field{margin-top:18px}
+.field label{display:block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}
+.field input{
+  width:100%;min-height:52px;padding:13px 16px;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--cream);
+  font-family:inherit;font-size:17px;color:var(--ink);
+  transition:border-color .2s,box-shadow .2s;
+}
+.field input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,87,.22);background:#fff}
+.field input::placeholder{color:#B4A393}
+.field .hint{font-size:13px;color:var(--muted);margin-top:8px}
+.code-input{letter-spacing:.5em;text-align:center;font-size:22px!important;font-weight:600}
+.err{
+  display:none;margin-top:14px;padding:12px 16px;border-radius:12px;
+  background:var(--red-bg);color:var(--red);font-size:15px;font-weight:500;
+}
+.err.show{display:block;animation:fadeUp .3s ease both}
+.note{
+  margin-top:14px;padding:12px 16px;border-radius:12px;
+  background:var(--amber-bg);color:var(--amber);font-size:15px;
+}
+.form-actions{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.link-btn{
+  background:none;border:0;padding:10px;min-height:44px;color:var(--gold-deep);
+  font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;
+}
+.link-btn:hover{color:var(--gold)}
+.steps{display:flex;gap:8px;margin-top:20px}
+.step{flex:1;height:4px;border-radius:99px;background:var(--cream-2);overflow:hidden}
+.step i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .5s ease}
+.step.done i{width:100%}
+
+/* ---------- setup / empty / loading states ---------- */
+.setup-box{text-align:center;padding:20px 8px 8px}
+.setup-box .glyph{
+  width:72px;height:72px;margin:0 auto 18px;border-radius:50%;
+  background:var(--cream-2);display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',Georgia,serif;font-size:34px;color:var(--gold);
+}
+.setup-box h2{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:700}
+.setup-box p{color:var(--muted);margin-top:10px;max-width:440px;margin-left:auto;margin-right:auto}
+.empty{
+  text-align:center;padding:28px 16px;color:var(--muted);font-size:15px;
+  border:1.5px dashed var(--line);border-radius:14px;margin-top:16px;
+}
+.loading{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:44px 16px;color:var(--muted);font-size:16px;
+}
+.spinner{
+  width:22px;height:22px;border-radius:50%;flex:none;
+  border:3px solid var(--gold-soft);border-top-color:var(--gold);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- balance ---------- */
+.balance-wrap{text-align:center;padding:8px 0 4px}
+.balance-label{font-size:13px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.balance{
+  font-family:'Playfair Display',Georgia,serif;font-weight:800;
+  font-size:clamp(64px,12vw,96px);line-height:1.05;color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.balance small{font-size:.42em;color:var(--gold);font-weight:700;vertical-align:baseline;margin-left:4px}
+.balance-note{color:var(--muted);font-size:16px;margin-top:6px}
+.balance-note b{color:var(--ink-2)}
+.progress{margin-top:26px}
+.progress-track{
+  height:14px;border-radius:99px;background:var(--cream-2);overflow:hidden;
+  border:1px solid var(--line);
+}
+.progress-fill{
+  height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#C9A86F,var(--gold) 60%,#8A6D3B);
+  transition:width 1.1s cubic-bezier(.22,.8,.3,1);
+}
+.progress-meta{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:10px;font-size:14px;color:var(--muted);
+}
+.progress-meta b{color:var(--ink-2)}
+.claim-zone{margin-top:26px;text-align:center}
+.claim-why{margin-top:12px;font-size:15px;color:var(--muted)}
+.claim-why b{color:var(--ink-2)}
+.milestones{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.milestones span.done{color:var(--gold-deep);font-weight:700}
+
+/* ---------- lists ---------- */
+.list{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.row{
+  display:flex;align-items:center;gap:16px;
+  border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.row:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.row-main{flex:1;min-width:0}
+.row-title{font-weight:600;font-size:16px;color:var(--ink);overflow-wrap:break-word}
+.row-sub{font-size:14px;color:var(--muted);margin-top:2px}
+.row-right{text-align:right;flex:none}
+.row-points{font-family:'Playfair Display',Georgia,serif;font-size:19px;font-weight:700;color:var(--gold-deep);white-space:nowrap}
+.pill{
+  display:inline-flex;align-items:center;min-height:28px;padding:4px 12px;border-radius:999px;
+  font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+}
+.pill-placed{background:var(--amber-bg);color:var(--amber)}
+.pill-delivered{background:var(--green-bg);color:var(--green)}
+.pill-cancelled{background:var(--red-bg);color:var(--red)}
+.pill-pending{background:var(--amber-bg);color:var(--amber)}
+.pill-approved{background:var(--green-bg);color:var(--green)}
+.pill-rejected{background:var(--red-bg);color:var(--red)}
+.pill-fulfilled{background:var(--green-bg);color:var(--green)}
+.reward-detail{font-size:14px;color:var(--ink-2);margin-top:6px}
+.reward-detail b{color:var(--ink)}
+.reject-reason{font-size:14px;color:var(--red);margin-top:6px}
+
+/* ---------- toast ---------- */
+.toast-wrap{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+  z-index:50;display:flex;flex-direction:column;gap:10px;align-items:center;
+  width:min(92vw,480px);pointer-events:none;
+}
+.toast{
+  background:var(--ink);color:#F9F2E9;border-radius:999px;
+  padding:14px 22px;font-size:15px;font-weight:500;box-shadow:var(--shadow-lg);
+  display:flex;align-items:center;gap:10px;max-width:100%;
+  animation:toastIn .35s cubic-bezier(.2,.9,.3,1.2) both;
+}
+.toast .tick{color:#C9A86F;font-weight:700}
+.toast.out{animation:toastOut .3s ease both}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.97)}}
+
+/* ---------- footer ---------- */
+.ftr{background:var(--ink);color:#C9B8A4;margin-top:auto}
+.ftr-inner{
+  max-width:1120px;margin:0 auto;padding:36px 24px 40px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
+}
+.ftr .ftr-brand{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:700;letter-spacing:.22em;color:#F9F2E9}
+.ftr .ftr-tag{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#B08D57}
+.ftr p{font-size:14px;max-width:520px}
+.ftr a{color:#E9C98A;text-decoration:none}
+.ftr a:hover{text-decoration:underline}
+
+/* ---------- views ---------- */
+[hidden]{display:none!important}
+
+/* ---------- responsive ---------- */
+@media (max-width:760px){
+  .how{grid-template-columns:1fr}
+  .wrap{padding:28px 16px 48px}
+  .panel{padding:22px 18px}
+  .hdr-inner{padding:8px 16px;min-height:64px}
+  .brand img{width:128px}
+  .back-link{padding:9px 14px;font-size:12px}
+  .row{flex-wrap:wrap}
+  .row-right{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px}
+}
+@media (max-width:380px){
+  .brand img{width:112px}
+  .back-link{font-size:11px;padding:8px 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="index.html" aria-label="ZUNIA — back to the shop">
+      <img src="images/zunia-lockup.jpg" alt="ZUNIA — Style Your Everyday" width="480" height="168">
+    </a>
+    <a class="back-link" href="index.html"><span class="arr" aria-hidden="true">←</span> Back to shop</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <p class="eyebrow">ZUNIA Loyalty</p>
+    <h1>Every bag brings<br>you closer to a free one.</h1>
+    <p>Earn <b>300 points</b> on every order that is delivered and paid. Reach <b>1,000 points</b> and claim a free bag — points never expire.</p>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="how" aria-label="How loyalty works">
+    <article class="how-card">
+      <div class="how-num">01</div>
+      <h3>Shop as usual</h3>
+      <p>Order any bag on WhatsApp, cash on delivery — just like today. Your order is linked to your phone number.</p>
+    </article>
+    <article class="how-card">
+      <div class="how-num">02</div>
+      <h3>Earn 300 points</h3>
+      <p>Once your order is <b>delivered and paid</b>, 300 points are added to your balance. Every order earns the same 300.</p>
+    </article>
+    <article class="how-card">
+      <div class="how-num">03</div>
+      <h3>Claim a free bag</h3>
+      <p>At <b>1,000 points</b> tap “Claim my free bag”. We pick a bag for you from the collection — you only pay the delivery.</p>
+    </article>
+  </section>
+
+  <!-- ================= AUTH VIEW ================= -->
+  <section class="panel" id="authView" aria-label="Loyalty login">
+    <div id="authLoading" class="loading"><span class="spinner" aria-hidden="true"></span> Checking your session…</div>
+
+    <div id="authSetup" hidden>
+      <div class="setup-box">
+        <div class="glyph" aria-hidden="true">✦</div>
+        <h2>Loyalty login is being set up</h2>
+        <p>Loyalty login is being set up — please check back soon. Your points are safe; nothing is lost while we finish the setup.</p>
+        <div class="form-actions" style="max-width:320px;margin-left:auto;margin-right:auto">
+          <a class="btn btn-gold" href="index.html">Back to the shop</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="authForm" hidden>
+      <h2>Log in to your loyalty</h2>
+      <p class="sub">We’ll send a 6-digit code to your phone — no password needed. One account per phone number.</p>
+      <div class="steps" aria-hidden="true"><div class="step" id="step1"><i></i></div><div class="step" id="step2"><i></i></div></div>
+
+      <form id="phoneForm" novalidate>
+        <div class="field">
+          <label for="phoneInput">Phone number</label>
+          <input id="phoneInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX" maxlength="20" required>
+          <p class="hint">Enter your WhatsApp number, e.g. 0320 9020941 or +92 320 9020941.</p>
+        </div>
+        <div class="err" id="phoneErr" role="alert"></div>
+        <div class="form-actions">
+          <button class="btn btn-gold btn-block" type="submit" id="sendCodeBtn">Send code</button>
+        </div>
+      </form>
+
+      <form id="codeForm" novalidate hidden>
+        <div class="field">
+          <label for="codeInput">6-digit code</label>
+          <input id="codeInput" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="••••••" maxlength="6" required>
+          <p class="hint" id="codeHint">Code sent. It expires in 10 minutes.</p>
+        </div>
+        <div class="err" id="codeErr" role="alert"></div>
+        <div class="form-actions">
+          <button class="btn btn-gold btn-block" type="submit" id="verifyBtn">Verify &amp; log in</button>
+          <button class="btn btn-ghost btn-block" type="button" id="resendBtn">Send code again</button>
+          <button class="link-btn" type="button" id="changePhoneBtn">Use a different number</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= LOYALTY VIEW ================= -->
+  <section id="loyaltyView" hidden aria-label="Your loyalty">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Your points</h2>
+          <p class="sub" id="memberLine">Welcome back.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" id="logoutBtn">Log out</button>
+      </div>
+
+      <div class="balance-wrap">
+        <p class="balance-label">Points balance</p>
+        <p class="balance"><span id="balanceNum">0</span><small>pts</small></p>
+        <p class="balance-note" id="balanceNote"></p>
+      </div>
+
+      <div class="progress" aria-label="Progress to your free bag">
+        <div class="progress-track"><div class="progress-fill" id="progressFill" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" aria-label="Points towards 1,000"></div></div>
+        <div class="progress-meta">
+          <span><b id="progressNow">0</b> / 1,000 points</span>
+          <span id="progressLeft"></span>
+        </div>
+        <div class="milestones" aria-hidden="true">
+          <span class="done">0</span><span>300</span><span>600</span><span>900</span><span>1,000 · free bag</span>
+        </div>
+      </div>
+
+      <div class="claim-zone">
+        <button class="btn btn-gold" type="button" id="claimBtn" disabled>Claim my free bag</button>
+        <p class="claim-why" id="claimWhy"></p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Your orders</h2>
+      <p class="sub">Points are added only after an order is delivered and paid — 300 per order.</p>
+      <div id="ordersList" class="list"></div>
+      <div class="empty" id="ordersEmpty" hidden>No orders yet. Your first order will appear here once it’s placed.</div>
+      <div class="loading" id="ordersLoading" hidden><span class="spinner" aria-hidden="true"></span> Loading your orders…</div>
+    </div>
+
+    <div class="panel">
+      <h2>Your rewards</h2>
+      <p class="sub">Free-bag claims. Each claim is reviewed before it ships — you only pay the delivery.</p>
+      <div id="rewardsList" class="list"></div>
+      <div class="empty" id="rewardsEmpty" hidden>No rewards yet. Reach 1,000 points and claim your first free bag.</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="ftr">
+  <div class="ftr-inner">
+    <p class="ftr-brand">ZUNIA</p>
+    <p class="ftr-tag">Style Your Everyday</p>
+    <p>Handcrafted handbags &amp; embroidered totes. Price on request — cash on delivery across Pakistan.</p>
+    <p><a href="index.html">← Back to the shop</a></p>
+  </div>
+</footer>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var TOKEN_KEY = 'zunia-drift:loyalty:token';
+var THRESHOLD = 1000;
+var EARN = 300;
+
+/* ---------- tiny helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function el(tag, cls, text){ var n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
+function esc(s){ return String(s==null?'':s); }
+function fmtDate(iso){
+  if(!iso) return '';
+  var d = new Date(iso);
+  if(isNaN(d.getTime())) return esc(iso);
+  return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+}
+function fmtNum(n){ return Number(n||0).toLocaleString('en-GB'); }
+
+/* ---------- toast ---------- */
+function toast(msg){
+  var wrap = $('toastWrap');
+  var t = el('div','toast');
+  var tick = el('span','tick','✓');
+  t.appendChild(tick);
+  t.appendChild(document.createTextNode(msg));
+  wrap.appendChild(t);
+  setTimeout(function(){
+    t.classList.add('out');
+    setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 320);
+  }, 3600);
+}
+
+/* ---------- errors ---------- */
+function showErr(box, msg){ box.textContent = msg; box.classList.add('show'); }
+function hideErr(box){ box.textContent = ''; box.classList.remove('show'); }
+
+/* ---------- phone ---------- */
+function normalizePhone(raw){
+  var p = String(raw||'').replace(/[\s\-()]/g,'');
+  if(p.indexOf('+') === 0) p = '+' + p.slice(1).replace(/\D/g,'');
+  else p = p.replace(/\D/g,'');
+  if(/^0?3\d{9}$/.test(p)) return '+92' + p.replace(/^0/,''); // 03XXXXXXXXX -> +923XXXXXXXXX
+  if(/^92(3\d{9})$/.test(p)) return '+' + p;                          // 923XXXXXXXXX -> +923XXXXXXXXX
+  if(/^\+92(3\d{9})$/.test(p)) return p;                              // already E.164
+  return null;
+}
+function prettyPhone(p){
+  if(!p) return '';
+  var d = String(p).replace(/\D/g,'');
+  if(d.indexOf('92')===0 && d.length===12) return '+92 ' + d.slice(2,5) + ' ' + d.slice(5);
+  return p;
+}
+
+/* ---------- API ---------- */
+function api(path, opts){
+  opts = opts || {};
+  var headers = {'Content-Type':'application/json'};
+  var token = localStorage.getItem(TOKEN_KEY);
+  if(opts.auth !== false && token) headers['Authorization'] = 'Bearer ' + token;
+  return fetch(path, {
+    method: opts.method || 'GET',
+    headers: headers,
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  }).then(function(res){
+    return res.json().catch(function(){ return {ok:false, error:'bad_response'}; })
+      .then(function(data){ return {status:res.status, data:data}; });
+  });
+}
+function isNetworkFailure(e){ return e && (e instanceof TypeError); }
+
+/* ---------- view switching ---------- */
+function showAuth(){ $('authView').hidden = false; $('loyaltyView').hidden = true; }
+function showLoyalty(){ $('authView').hidden = true; $('loyaltyView').hidden = false; }
+function showSetup(){
+  $('authLoading').hidden = true;
+  $('authForm').hidden = true;
+  $('authSetup').hidden = false;
+  showAuth();
+}
+function showAuthForm(){
+  $('authLoading').hidden = true;
+  $('authSetup').hidden = true;
+  $('authForm').hidden = false;
+  showAuth();
+}
+
+/* ---------- auth flow ---------- */
+var currentPhone = null;
+
+function setBusy(btn, busy, label){
+  btn.disabled = !!busy;
+  if(label!=null) btn.textContent = label;
+}
+
+$('phoneForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var phone = normalizePhone($('phoneInput').value);
+  if(!phone){
+    showErr($('phoneErr'), 'Please enter a valid Pakistani mobile number, e.g. 0320 9020941 or +92 320 9020941.');
+    return;
+  }
+  hideErr($('phoneErr'));
+  requestCode(phone, $('sendCodeBtn'), 'Send code');
+});
+
+function requestCode(phone, btn, label){
+  setBusy(btn, true, 'Sending…');
+  api('/api/auth/request-code', {method:'POST', auth:false, body:{phone:phone}})
+    .then(function(r){
+      setBusy(btn, false, label);
+      var d = r.data || {};
+      if(d.ok){
+        currentPhone = phone;
+        $('codeHint').textContent = 'Code sent to ' + prettyPhone(phone) + '. It expires in 10 minutes.';
+        $('phoneForm').hidden = true;
+        $('codeForm').hidden = false;
+        $('step1').classList.add('done');
+        $('codeInput').value = '';
+        hideErr($('codeErr'));
+        $('codeInput').focus();
+        toast('Code sent ✓');
+      } else if(d.error === 'otp_not_configured'){
+        showSetup();
+      } else if(d.error === 'invalid_phone'){
+        showErr($('phoneErr'), 'Please enter a valid Pakistani mobile number, e.g. 0320 9020941 or +92 320 9020941.');
+      } else if(d.error === 'rate_limited'){
+        showErr($('phoneErr'), 'Too many codes requested. Please wait a little while and try again.');
+      } else {
+        showErr($('phoneErr'), 'We couldn’t send the code right now. Please try again.');
+      }
+    })
+    .catch(function(e){
+      setBusy(btn, false, label);
+      if(isNetworkFailure(e)) showErr($('phoneErr'), 'Couldn’t reach the server — check your connection and try again.');
+      else showErr($('phoneErr'), 'We couldn’t send the code right now. Please try again.');
+    });
+}
+
+$('codeForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var code = $('codeInput').value.replace(/\D/g,'');
+  if(code.length !== 6){
+    showErr($('codeErr'), 'Please enter the 6-digit code we sent you.');
+    return;
+  }
+  hideErr($('codeErr'));
+  var btn = $('verifyBtn');
+  setBusy(btn, true, 'Verifying…');
+  api('/api/auth/verify-code', {method:'POST', auth:false, body:{phone:currentPhone, code:code}})
+    .then(function(r){
+      setBusy(btn, false, 'Verify & log in');
+      var d = r.data || {};
+      if(d.ok && d.token){
+        localStorage.setItem(TOKEN_KEY, d.token);
+        $('step2').classList.add('done');
+        toast('Welcome back ✓');
+        loadMe();
+      } else if(d.error === 'otp_not_configured'){
+        showSetup();
+      } else if(d.error === 'invalid_code'){
+        showErr($('codeErr'), 'That code doesn’t match or has expired. Please check it, or send a new code.');
+      } else if(d.error === 'expired' || d.error === 'code_expired'){
+        showErr($('codeErr'), 'That code has expired. Please send a new code.');
+      } else if(d.error === 'too_many_attempts'){
+        showErr($('codeErr'), 'Too many wrong tries — that code is now locked. Please request a new code.');
+      } else if(d.error === 'rate_limited'){
+        showErr($('codeErr'), 'Too many attempts. Please wait a little while and request a new code.');
+      } else {
+        showErr($('codeErr'), 'We couldn’t verify the code right now. Please try again.');
+      }
+    })
+    .catch(function(){
+      setBusy(btn, false, 'Verify & log in');
+      showErr($('codeErr'), 'Couldn’t reach the server — check your connection and try again.');
+    });
+});
+
+$('resendBtn').addEventListener('click', function(){
+  if(currentPhone) requestCode(currentPhone, $('resendBtn'), 'Send code again');
+});
+$('changePhoneBtn').addEventListener('click', function(){
+  $('codeForm').hidden = true;
+  $('phoneForm').hidden = false;
+  $('step1').classList.remove('done');
+  hideErr($('phoneErr'));
+  $('phoneInput').focus();
+});
+$('codeInput').addEventListener('input', function(){
+  this.value = this.value.replace(/\D/g,'').slice(0,6);
+});
+$('phoneInput').addEventListener('input', function(){ hideErr($('phoneErr')); });
+
+$('logoutBtn').addEventListener('click', function(){
+  localStorage.removeItem(TOKEN_KEY);
+  $('phoneForm').hidden = false;
+  $('codeForm').hidden = true;
+  $('step1').classList.remove('done');
+  $('step2').classList.remove('done');
+  $('phoneInput').value = '';
+  $('codeInput').value = '';
+  showAuthForm();
+  toast('Logged out');
+});
+
+/* ---------- balance count-up + progress ---------- */
+function animateBalance(target){
+  var node = $('balanceNum');
+  var from = 0, dur = 900, start = null;
+  function tick(ts){
+    if(start === null) start = ts;
+    var p = Math.min((ts - start) / dur, 1);
+    var eased = 1 - Math.pow(1 - p, 3);
+    node.textContent = fmtNum(Math.round(from + (target - from) * eased));
+    if(p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ---------- render /api/me ---------- */
+function orderStatusPill(status){
+  if(status === 'DELIVERED_PAID') return {cls:'pill-delivered', label:'Delivered · +300'};
+  if(status === 'CANCELLED') return {cls:'pill-cancelled', label:'Cancelled'};
+  return {cls:'pill-placed', label:'Placed'};
+}
+function rewardStatusPill(status){
+  if(status === 'APPROVED') return {cls:'pill-approved', label:'Approved'};
+  if(status === 'REJECTED') return {cls:'pill-rejected', label:'Rejected'};
+  if(status === 'FULFILLED') return {cls:'pill-fulfilled', label:'Fulfilled'};
+  return {cls:'pill-pending', label:'Pending'};
+}
+
+function renderOrders(orders){
+  var list = $('ordersList');
+  list.innerHTML = '';
+  $('ordersEmpty').hidden = orders.length > 0;
+  orders.forEach(function(o){
+    var row = el('div','row');
+    var main = el('div','row-main');
+    var title = el('div','row-title', esc(o.bag_name || 'Handbag') + (o.bag_code ? ' · ' + esc(o.bag_code) : ''));
+    var sub = el('div','row-sub', 'Order ' + esc(o.order_number || '—') + ' · ' + fmtDate(o.created_at));
+    main.appendChild(title); main.appendChild(sub);
+    var right = el('div','row-right');
+    var pillInfo = orderStatusPill(o.status);
+    var pill = el('span','pill ' + pillInfo.cls, pillInfo.label);
+    right.appendChild(pill);
+    if(o.status === 'DELIVERED_PAID'){
+      var pts = el('div','row-points','+300 pts');
+      right.appendChild(pts);
+    }
+    row.appendChild(main); row.appendChild(right);
+    list.appendChild(row);
+  });
+}
+
+function renderRewards(rewards){
+  var list = $('rewardsList');
+  list.innerHTML = '';
+  $('rewardsEmpty').hidden = rewards.length > 0;
+  rewards.forEach(function(r){
+    var row = el('div','row');
+    var main = el('div','row-main');
+    var title = el('div','row-title', 'Free bag claim');
+    main.appendChild(title);
+    if(r.status === 'APPROVED' || r.status === 'FULFILLED'){
+      if(r.bag_name || r.bag_code){
+        var bag = el('div','reward-detail');
+        bag.innerHTML = 'Your bag: <b>' + esc(r.bag_name || 'Handbag') + (r.bag_code ? ' (' + esc(r.bag_code) + ')' : '') + '</b>';
+        main.appendChild(bag);
+      }
+      if(r.delivery_fee_pkr != null){
+        var fee = el('div','reward-detail');
+        fee.innerHTML = 'Delivery to pay on arrival: <b>Rs ' + fmtNum(r.delivery_fee_pkr) + '</b>';
+        main.appendChild(fee);
+      }
+    }
+    if(r.status === 'REJECTED' && r.reject_reason){
+      main.appendChild(el('div','reject-reason','Reason: ' + esc(r.reject_reason)));
+    }
+    if(r.status === 'PENDING'){
+      main.appendChild(el('div','reward-detail','Your claim is being reviewed. We’ll pick a bag from the collection for you.'));
+    }
+    var sub = el('div','row-sub', 'Claimed ' + fmtDate(r.created_at) + (r.decided_at ? ' · Decided ' + fmtDate(r.decided_at) : ''));
+    main.appendChild(sub);
+    var right = el('div','row-right');
+    var pillInfo = rewardStatusPill(r.status);
+    right.appendChild(el('span','pill ' + pillInfo.cls, pillInfo.label));
+    row.appendChild(main); row.appendChild(right);
+    list.appendChild(row);
+  });
+}
+
+function renderClaim(balance, rewards){
+  var btn = $('claimBtn');
+  var why = $('claimWhy');
+  var pending = (rewards || []).some(function(r){ return r.status === 'PENDING'; });
+  if(pending){
+    btn.disabled = true;
+    why.innerHTML = 'Your claim is being reviewed — you can claim again once it’s decided.';
+    return;
+  }
+  if(balance >= THRESHOLD){
+    btn.disabled = false;
+    why.innerHTML = 'You’ve reached <b>1,000 points</b> — claim your free bag. We’ll pick the bag for you.';
+  } else {
+    btn.disabled = true;
+    var left = THRESHOLD - balance;
+    why.innerHTML = '<b>' + fmtNum(left) + ' points to go</b> — that’s ' +
+      Math.ceil(left / EARN) + ' more delivered order' + (Math.ceil(left / EARN) === 1 ? '' : 's') +
+      ' until your free bag.';
+  }
+}
+
+function renderMe(d){
+  var balance = Number(d.points_balance || 0);
+  var needed = (d.points_needed != null) ? Number(d.points_needed) : Math.max(0, THRESHOLD - balance);
+  var customer = d.customer || {};
+  if(customer.phone){
+    $('memberLine').textContent = 'Logged in as ' + prettyPhone(customer.phone) +
+      (customer.name ? ' · ' + customer.name : '') + '.';
+  } else {
+    $('memberLine').textContent = 'Welcome back.';
+  }
+  animateBalance(balance);
+  $('balanceNote').innerHTML = needed > 0
+    ? '<b>' + fmtNum(needed) + ' more points</b> to your free bag'
+    : 'You’ve reached <b>1,000 points</b> — your free bag is ready to claim.';
+  var pct = Math.min(100, Math.round(balance / THRESHOLD * 100));
+  requestAnimationFrame(function(){
+    $('progressFill').style.width = pct + '%';
+    $('progressFill').setAttribute('aria-valuenow', String(Math.min(balance, THRESHOLD)));
+  });
+  $('progressNow').textContent = fmtNum(balance);
+  $('progressLeft').textContent = needed > 0
+    ? fmtNum(needed) + ' to go'
+    : 'Free bag unlocked ✓';
+  renderOrders(d.orders || []);
+  renderRewards(d.rewards || []);
+  renderClaim(balance, d.rewards || []);
+  showLoyalty();
+}
+
+function loadMe(){
+  var token = localStorage.getItem(TOKEN_KEY);
+  if(!token){ showAuthForm(); return; }
+  $('authLoading').hidden = false;
+  $('authForm').hidden = true;
+  $('authSetup').hidden = true;
+  showAuth();
+  api('/api/me', {method:'GET'})
+    .then(function(r){
+      if(r.status === 401 || (r.data && r.data.error === 'unauthorized')){
+        localStorage.removeItem(TOKEN_KEY);
+        showAuthForm();
+        return;
+      }
+      if(r.data && r.data.ok){
+        renderMe(r.data);
+      } else {
+        showAuthForm();
+        showErr($('phoneErr'), 'We couldn’t load your loyalty right now. Please try logging in again.');
+      }
+    })
+    .catch(function(){
+      showAuthForm();
+      showErr($('phoneErr'), 'Couldn’t load your loyalty — please check your connection and try again.');
+    });
+}
+
+/* ---------- claim ---------- */
+$('claimBtn').addEventListener('click', function(){
+  var btn = $('claimBtn');
+  if(btn.disabled) return;
+  setBusy(btn, true, 'Sending claim…');
+  api('/api/claims', {method:'POST', body:{}})
+    .then(function(r){
+      setBusy(btn, false, 'Claim my free bag');
+      var d = r.data || {};
+      if(r.status === 401){
+        localStorage.removeItem(TOKEN_KEY);
+        showAuthForm();
+        return;
+      }
+      if(d.ok){
+        toast('Claim sent for review ✓');
+        loadMe();
+      } else if(d.error === 'insufficient_points'){
+        toast('Not enough points yet');
+        loadMe();
+      } else if(d.error === 'claim_pending'){
+        toast('Your claim is already being reviewed');
+        loadMe();
+      } else {
+        toast('Couldn’t send your claim — try again');
+      }
+    })
+    .catch(function(){
+      setBusy(btn, false, 'Claim my free bag');
+      toast('Couldn’t reach the server — try again');
+    });
+});
+
+/* ---------- boot ---------- */
+loadMe();
+})();
+</script>
+</body>
+</html>
