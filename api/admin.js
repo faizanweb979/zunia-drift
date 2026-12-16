@@ -508,10 +508,24 @@ async function listCustomers(req, res) {
     .not('pin_hash', 'is', null);
   if (pinError) return fail(res, 500, 'server_error', 'Could not load customers.');
   const pinSetIds = new Set((withPin || []).map((r) => r.id));
+  // Name fallback: rows created before names were stored (e.g. by PIN reset)
+  // have name NULL — show the name from the customer's latest order instead.
+  // Fail-open: if this read fails, names just stay as stored.
+  const { data: orderNames } = await db
+    .from('orders')
+    .select('customer_id, customer_name, created_at')
+    .not('customer_id', 'is', null)
+    .not('customer_name', 'is', null)
+    .order('created_at', { ascending: false })
+    .limit(500);
+  const latestNameById = new Map();
+  (orderNames || []).forEach((o) => {
+    if (!latestNameById.has(o.customer_id)) latestNameById.set(o.customer_id, o.customer_name);
+  });
   const customers = (data || []).map((c) => ({
     id: c.id,
     phone: c.phone,
-    name: c.name,
+    name: c.name || latestNameById.get(c.id) || null,
     points_balance: c.points_balance,
     created_at: c.created_at,
     pin_set: pinSetIds.has(c.id),

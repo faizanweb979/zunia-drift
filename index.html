@@ -1660,6 +1660,7 @@ function navToCollection(cat){
   scrollToCollection();
 }
 document.querySelectorAll('.hdrNav a').forEach(a=>a.addEventListener('click', e=>{
+  if(!a.dataset.nav) return; /* plain links (e.g. My Points → loyalty.html) navigate on their own */
   e.preventDefault(); userInteract(); navToCollection(a.dataset.nav);
 }));
 /* header "Saved bags" heart: opens the Saved Bags panel (same wishlist

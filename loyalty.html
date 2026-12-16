@@ -576,7 +576,9 @@ $('loginForm').addEventListener('submit', function(ev){
         $('pinInput').value = '';
         toast('Welcome back ✓');
         loadMe();
-      } else if(d.error === 'invalid_phone'){
+      } else {
+        $('pinInput').value = ''; /* a wrong PIN never stays in the field */
+        if(d.error === 'invalid_phone'){
         showErr($('loginErr'), 'Please enter a valid Pakistani mobile number, e.g. 0320 9020941 or +92 320 9020941.');
       } else if(d.error === 'invalid_pin'){
         showErr($('loginErr'), 'Wrong phone number or PIN. Please try again.');
@@ -587,9 +589,11 @@ $('loginForm').addEventListener('submit', function(ev){
       } else {
         showErr($('loginErr'), 'We couldn’t log you in right now. Please try again.');
       }
+      }
     })
     .catch(function(e){
       setBusy(btn, false, 'Log in');
+      $('pinInput').value = '';
       if(isNetworkFailure(e)) showErr($('loginErr'), 'Couldn’t reach the server — check your connection and try again.');
       else showErr($('loginErr'), 'We couldn’t log you in right now. Please try again.');
     });

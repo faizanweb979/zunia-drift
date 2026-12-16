@@ -90,11 +90,12 @@ module.exports = safe(async (req, res) => {
     // Create the customer row by phone if it does not exist yet (idempotent
     // upsert on the phone unique key), so the admin sees every ordering
     // customer and can set their login PIN at delivery time. Every order
-    // row is then linked to that customer.
+    // row is then linked to that customer. The checkout name is stored too
+    // (only when given — never overwrite a stored name with null).
     let customerId = null;
     const { data: upserted, error: upsertErr } = await db
       .from('customers')
-      .upsert({ phone }, { onConflict: 'phone' })
+      .upsert({ phone, ...(customerName ? { name: customerName } : {}) }, { onConflict: 'phone' })
       .select('id')
       .single();
     if (!upsertErr && upserted) {
