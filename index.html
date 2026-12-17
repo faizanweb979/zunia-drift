@@ -778,7 +778,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   <symbol id="ic-wa" viewBox="0 0 24 24"><path d="M12 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4Zm-3.6 4.6c-.2 0-.5.1-.7.4-.3.4-.2 1.3.5 2.4.7 1 1.6 1.8 2.3 2.3.6.4 1.2.6 1.7.6.6 0 1-.3 1.2-.7.2-.3.5-.8.7-1.1.1-.3 0-.5-.2-.7l-1.1-.7c-.2-.1-.4 0-.6.2l-.4.5c-.1.2-.3.2-.5.1-.5-.3-1.1-.9-1.5-1.5-.2-.3-.1-.4.1-.6l.5-.4c.2-.2.3-.4.2-.6-.1-.3-.3-.9-.4-1.2-.2-.4-.3-.6-.8-.6Z" fill="currentColor"/></symbol>
 </defs></svg>
 
-<div class="sr-only" id="liveRegion" aria-live="polite" aria-atomic="true">Blush Pink Handbag, 01 of 11</div>
+<div class="sr-only" id="liveRegion" aria-live="polite" aria-atomic="true">Blush Pink Handbag, 01 of 24</div>
 <div class="stage pre" id="stage">
   <!-- 1. HEADER BAR (white, like the main site): lockup + nav + saved heart + Bag + burger -->
   <header class="hdrBar" id="hdrBar">
@@ -797,9 +797,9 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 
   <!-- HEADER MENU -->
   <nav class="menu" id="menu" aria-label="Site menu" hidden>
-    <button type="button" id="menuCollection"><span class="mName">Our Collection</span><span class="mSub">11 styles — totes &amp; handbags</span></button>
-    <button type="button" id="menuTotes"><span class="mName">Totes</span><span class="mSub">7 styles — embroidered totes</span></button>
-    <button type="button" id="menuHandbags"><span class="mName">Handbags</span><span class="mSub">4 styles — structured handbags</span></button>
+    <button type="button" id="menuCollection"><span class="mName">Our Collection</span><span class="mSub">27 styles — totes &amp; handbags</span></button>
+    <button type="button" id="menuTotes"><span class="mName">Totes</span><span class="mSub">14 styles — embroidered totes</span></button>
+    <button type="button" id="menuHandbags"><span class="mName">Handbags</span><span class="mSub">13 styles — structured handbags</span></button>
     <button type="button" id="menuHome"><span class="mName">Home</span><span class="mSub">Back to the wheel</span></button>
   </nav>
 
@@ -878,8 +878,8 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   <div class="col-inner">
     <h2 class="col-headline">Our Collection</h2>
     <div class="col-catbtns" role="group" aria-label="Filter by category">
-      <button type="button" class="col-catbtn" data-cat="totes" aria-pressed="false"><span class="col-catbtn-full">Shop Totes &mdash; 7 styles</span><span class="col-catbtn-short">Totes &mdash; 7</span></button>
-      <button type="button" class="col-catbtn" data-cat="handbags" aria-pressed="false"><span class="col-catbtn-full">Shop Handbags &mdash; 4 styles</span><span class="col-catbtn-short">Handbags &mdash; 4</span></button>
+      <button type="button" class="col-catbtn" data-cat="totes" aria-pressed="false"><span class="col-catbtn-full">Shop Totes &mdash; 14 styles</span><span class="col-catbtn-short">Totes &mdash; 14</span></button>
+      <button type="button" class="col-catbtn" data-cat="handbags" aria-pressed="false"><span class="col-catbtn-full">Shop Handbags &mdash; 13 styles</span><span class="col-catbtn-short">Handbags &mdash; 13</span></button>
     </div>
     <div class="col-railzone" id="colRail" tabindex="0" role="region" aria-label="Collection rail — scroll sideways to browse the bags">
       <div class="col-railtrack" id="colRailTrack">
@@ -895,8 +895,8 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
           <path class="col-rail-main" fill="none" stroke="url(#col-rail-grad)"></path>
           <path class="col-rail-hi" fill="none" stroke="rgba(255,247,226,.85)"></path>
         </svg>
-        <div class="col-grouplabel" id="colLabelTotes" data-group="totes">Totes &mdash; 7 styles</div>
-        <div class="col-grouplabel" id="colLabelHandbags" data-group="handbags">Handbags &mdash; 4 styles</div>
+        <div class="col-grouplabel" id="colLabelTotes" data-group="totes">Totes &mdash; 14 styles</div>
+        <div class="col-grouplabel" id="colLabelHandbags" data-group="handbags">Handbags &mdash; 13 styles</div>
         <!-- bags injected by JS -->
       </div>
     </div>
@@ -1040,23 +1040,85 @@ function themeFor(bag){
 }
 const THEME_KEYS=['bgA','bgB','bgDeep','glow','ink','sub','esp','gold','burnt','tip','pale','sh','disc','keyInk','hexS','giant','label'];
 
-/* ================= §4 BAG DATA — the 11 real ZUNIA bags (landing.html BAGS array) =================
+/* ================= §4 BAG DATA — the 24 wheel bags (11 originals + 13 new singles, 17 Dec) =================
    Order: flagship first, then code order. Images are transparent RGBA cutouts in images/.
-   avg = sampled average colour of the cutout; dark = light-cream ink theme. */
+   avg = sampled average colour of the cutout; dark = light-cream ink theme.
+   colour = the bag's colour (shown in the WhatsApp order message); png = PNG
+   cutout with no AVIF/WebP variants; single = one-colour bag (rail click
+   shows the no-more-colours toast instead of opening a category page). */
 const BAGS=[
-  {num:'02',code:'ZUNIA-02',name:'Blush Pink Handbag',giant:['Blush Pink','Handbag'],cat:'Structured handbag · Everyday collection',catShort:'STRUCTURED · EVERYDAY',file:'pr8', ar:809/1052, avg:'#d4ad9e',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Soft blush leather, structured silhouette.<br>Our flagship — made to be noticed.'},
-  {num:'01',code:'ZUNIA-01',name:'Mirror Work Tote',giant:['Mirror Work','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr1', ar:943/1350, avg:'#b18c75',dark:false, feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Hand-embroidered mirror work, roomy tote.<br>Our signature craft, carried everywhere.'},
-  {num:'03',code:'ZUNIA-03',name:'Grey Mirror Tote',giant:['Grey Mirror','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr2', ar:923/1331, avg:'#7d6757',dark:false, feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Cool grey with shimmering mirror embroidery.<br>Quiet luxury for everyday carry.'},
-  {num:'04',code:'ZUNIA-04',name:'White Leather Handbag',giant:['White Leather','Handbag'],cat:'Structured handbag · Signature collection',catShort:'STRUCTURED · SIGNATURE',file:'pr9', ar:758/921, avg:'#d7d2c8',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Crisp white leather, clean lines.<br>A signature piece that lifts any outfit.'},
-  {num:'05',code:'ZUNIA-05',name:'Daisy Jute Tote',giant:['Daisy Jute','Tote'],cat:'Embroidered tote · Everyday collection',catShort:'EMBROIDERED · EVERYDAY',file:'pr3', ar:982/1229, avg:'#87735c',dark:false, feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Natural jute, cheerful daisy embroidery.<br>Light, roomy, made for sunny days.'},
-  {num:'06',code:'ZUNIA-06',name:'Taupe Bow Handbag',giant:['Taupe Bow','Handbag'],cat:'Structured handbag · Everyday collection',catShort:'STRUCTURED · EVERYDAY',file:'pr10',ar:788/978, avg:'#977b62',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Soft taupe leather with a sweet bow.<br>Structured, graceful, endlessly wearable.'},
-  {num:'07',code:'ZUNIA-07',name:'Maroon Daisy Tote',giant:['Maroon Daisy','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr4', ar:946/1225, avg:'#692627',dark:true,  feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Deep maroon, hand-stitched daisy blooms.<br>Rich colour, signature embroidery.'},
-  {num:'08',code:'ZUNIA-08',name:'Beige Charm Handbag',giant:['Beige Charm','Handbag'],cat:'Structured handbag · Signature collection',catShort:'STRUCTURED · SIGNATURE',file:'pr11',ar:751/988, avg:'#b69776',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Warm beige leather, delicate charms.<br>A signature classic for every occasion.'},
-  {num:'09',code:'ZUNIA-09',name:'Tan Floral Tote',giant:['Tan Floral','Tote'],cat:'Embroidered tote · Everyday collection',catShort:'EMBROIDERED · EVERYDAY',file:'pr5', ar:972/1246, avg:'#98744c',dark:false, feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Warm tan canvas, floral embroidery.<br>Everyday ease with a handcrafted soul.'},
-  {num:'10',code:'ZUNIA-10',name:'Black Floral Tote',giant:['Black Floral','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr7', ar:957/1304, avg:'#684b46',dark:true,  feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Near-black canvas, vivid floral stitch.<br>Bold, timeless, unmistakably ZUNIA.'},
-  {num:'11',code:'ZUNIA-11',name:'Woven Stripe Tote',giant:['Woven Stripe','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr66',ar:999/1316, avg:'#673848',dark:true,  feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Hand-woven stripes in deep plum.<br>Texture, craft, quiet confidence.'}
+  {num:'02',code:'ZUNIA-02',colour:'Blush Pink',name:'Blush Pink Handbag',giant:['Blush Pink','Handbag'],cat:'Structured handbag · Everyday collection',catShort:'STRUCTURED · EVERYDAY',file:'pr8', ar:809/1052, avg:'#d4ad9e',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Soft blush leather, structured silhouette.<br>Our flagship — made to be noticed.'},
+  {num:'01',code:'ZUNIA-01',colour:'Cream',name:'Mirror Work Tote',giant:['Mirror Work','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr1', ar:943/1350, avg:'#b18c75',dark:false, feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Hand-embroidered mirror work, roomy tote.<br>Our signature craft, carried everywhere.'},
+  {num:'03',code:'ZUNIA-03',colour:'Grey',name:'Grey Mirror Tote',giant:['Grey Mirror','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr2', ar:923/1331, avg:'#7d6757',dark:false, feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Cool grey with shimmering mirror embroidery.<br>Quiet luxury for everyday carry.'},
+  {num:'04',code:'ZUNIA-04',colour:'White',name:'White Leather Handbag',giant:['White Leather','Handbag'],cat:'Structured handbag · Signature collection',catShort:'STRUCTURED · SIGNATURE',file:'pr9', ar:758/921, avg:'#d7d2c8',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Crisp white leather, clean lines.<br>A signature piece that lifts any outfit.'},
+  {num:'05',code:'ZUNIA-05',colour:'Natural',name:'Daisy Jute Tote',giant:['Daisy Jute','Tote'],cat:'Embroidered tote · Everyday collection',catShort:'EMBROIDERED · EVERYDAY',file:'pr3', ar:982/1229, avg:'#87735c',dark:false, feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Natural jute, cheerful daisy embroidery.<br>Light, roomy, made for sunny days.'},
+  {num:'06',code:'ZUNIA-06',colour:'Taupe',name:'Taupe Bow Handbag',giant:['Taupe Bow','Handbag'],cat:'Structured handbag · Everyday collection',catShort:'STRUCTURED · EVERYDAY',file:'pr10',ar:788/978, avg:'#977b62',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Soft taupe leather with a sweet bow.<br>Structured, graceful, endlessly wearable.'},
+  {num:'07',code:'ZUNIA-07',colour:'Maroon',name:'Maroon Daisy Tote',giant:['Maroon Daisy','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr4', ar:946/1225, avg:'#692627',dark:true,  feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Deep maroon, hand-stitched daisy blooms.<br>Rich colour, signature embroidery.'},
+  {num:'08',code:'ZUNIA-08',colour:'Beige',name:'Beige Charm Handbag',giant:['Beige Charm','Handbag'],cat:'Structured handbag · Signature collection',catShort:'STRUCTURED · SIGNATURE',file:'pr11',ar:751/988, avg:'#b69776',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Warm beige leather, delicate charms.<br>A signature classic for every occasion.'},
+  {num:'09',code:'ZUNIA-09',colour:'Tan',name:'Tan Floral Tote',giant:['Tan Floral','Tote'],cat:'Embroidered tote · Everyday collection',catShort:'EMBROIDERED · EVERYDAY',file:'pr5', ar:972/1246, avg:'#98744c',dark:false, feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Warm tan canvas, floral embroidery.<br>Everyday ease with a handcrafted soul.'},
+  {num:'10',code:'ZUNIA-10',colour:'Black',name:'Black Floral Tote',giant:['Black Floral','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr7', ar:957/1304, avg:'#684b46',dark:true,  feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Near-black canvas, vivid floral stitch.<br>Bold, timeless, unmistakably ZUNIA.'},
+  {num:'11',code:'ZUNIA-11',colour:'Plum',name:'Woven Stripe Tote',giant:['Woven Stripe','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr66',ar:999/1316, avg:'#673848',dark:true,  feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Hand-woven stripes in deep plum.<br>Texture, craft, quiet confidence.'},
+  {num:'13',code:'ZUNIA-13',name:'AR Charm Tote',giant:['AR Charm','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Cream',file:'cat-s2-ar-tote',png:true,single:true,ar:584/769, avg:'#e7dacf',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Cream tote with a gold AR ring charm.<br>Small, polished, quietly luxe.'},
+  {num:'14',code:'ZUNIA-14',name:'Beige Chain Tote',giant:['Beige Chain','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Beige',file:'cat-s4-chain-tote',png:true,single:true,ar:531/937, avg:'#bc9f7f',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Beige tote with a gold chain strap and crown clasp.<br>Soft shine for everyday carry.'},
+  {num:'15',code:'ZUNIA-15',name:'Charles & Keith Tote',giant:['Charles & Keith','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Black',file:'cat-s7-ck-tote',png:true,single:true,ar:768/993, avg:'#2b2b2c',dark:true,  feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Black denim-and-leather tote.<br>Understated, structured, built to last.'},
+  {num:'16',code:'ZUNIA-16',name:'Blush Croc Tote',giant:['Blush Croc','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Blush',file:'cat-s8-blush-croc',png:true,single:true,ar:593/1004, avg:'#ceb0a6',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Blush pink with a croc-embossed finish.<br>Soft colour, bold texture.'},
+  {num:'17',code:'ZUNIA-17',name:'Chloé Pom Tote',giant:['Chloé Pom','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Beige',file:'cat-s11-chloe-pom',png:true,single:true,ar:626/969, avg:'#cfbda7',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Beige tote with a soft white pom-pom.<br>Playful, light, easy to carry.'},
+  {num:'18',code:'ZUNIA-18',name:'Marc Jacobs Tote',giant:['Marc Jacobs','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Beige',file:'cat-s13-marc-tote',png:true,single:true,ar:826/1089, avg:'#ccb192',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'The tote set — bag plus two matching pouches.<br>One carry, three pieces.'},
+  {num:'21',code:'ZUNIA-21',name:'Pink D-Clasp Bag',giant:['Pink D-Clasp','Bag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Pink',file:'cat-s1-pink-dclasp',png:true,single:true,ar:579/714, avg:'#e3c5c5',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Pink shoulder bag with a gold D-clasp.<br>Sweet, structured, made to be noticed.'},
+  {num:'22',code:'ZUNIA-22',name:'Green D-Clasp Bag',giant:['Green D-Clasp','Bag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Green',file:'cat-s3-green-dclasp',png:true,single:true,ar:744/1144, avg:'#1e3f31',dark:true,  feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Deep green with a gold D-clasp.<br>Rich colour, quiet confidence.'},
+  {num:'23',code:'ZUNIA-23',name:'Purple Velvet Bag',giant:['Purple Velvet','Bag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Purple',file:'cat-s5-purple-velvet',png:true,single:true,ar:510/642, avg:'#a6627d',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Purple velvet with gold hardware.<br>Soft, plush, made for evenings out.'},
+  {num:'24',code:'ZUNIA-24',name:'Forever Young Bag',giant:['Forever Young','Bag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Cream',file:'cat-s6-forever-young',png:true,single:true,ar:642/864, avg:'#e7d8c8',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Cream handbag with a gold chain and Forever Young plate.<br>Classic, bright, endlessly wearable.'},
+  {num:'25',code:'ZUNIA-25',name:'Pink Bow Handbag',giant:['Pink Bow','Handbag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Pink',file:'cat-s9-pink-bow',png:true,single:true,ar:640/918, avg:'#e5cbd6',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Pink handbag with an oversized bow.<br>Bold, joyful, unmistakably fun.'},
+  {num:'26',code:'ZUNIA-26',name:'Jimmy Choo Bag',giant:['Jimmy Choo','Bag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Grey',file:'cat-s10-jimmy-choo',png:true,single:true,ar:680/1193, avg:'#948e86',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Grey embossed chain bag with koi-fish detail.<br>Artful, sleek, quietly luxurious.'},
+  {num:'27',code:'ZUNIA-27',name:'Gold Chloé Shoulder',giant:['Gold Chloé','Shoulder'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Gold',file:'cat-s12-chloe-gold',png:true,single:true,ar:766/1348, avg:'#c1a375',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Gold shoulder bag with a chain strap.<br>Warm shine for day and night.'}
 ];
-const START=0; // #02 Blush Pink Handbag (flagship)
+/* ================= NEW CATEGORIES 2026-12-17 — 3 category pages + 13 singles =================
+   The 16 colour items below are the category pages' wheels (cat-gg/pe/dior.html).
+   They share their category's code; the cart/wishlist key is code|colour, so a
+   colour added on a category page still resolves on this page and vice versa.
+   CATALOG = every buyable item (24 wheel bags + 16 colours); BY_KEY resolves
+   any of them from a cart/wishlist key. */
+const itemKey=b=>b.code+'|'+(b.colour||'');
+const CAT_COLOURS=[
+  {num:'19',code:'ZUNIA-19',name:'Quilted Marble Bag',giant:['Quilted Marble','Lavender'],cat:'Quilted marble · Everyday collection',catShort:'QUILTED MARBLE · LAVENDER',colour:'Lavender',file:'cat-gg-lavender',png:true,isColour:true,ar:678/837, avg:'#B69DA1',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Quilted marble finish in soft lavender.<br>Plush texture, gentle colour.'},
+  {num:'19',code:'ZUNIA-19',name:'Quilted Marble Bag',giant:['Quilted Marble','Mint'],cat:'Quilted marble · Everyday collection',catShort:'QUILTED MARBLE · MINT',colour:'Mint',file:'cat-gg-mint',png:true,isColour:true,ar:718/858, avg:'#98A391',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Quilted marble finish in fresh mint.<br>Cool, calm, quietly fresh.'},
+  {num:'19',code:'ZUNIA-19',name:'Quilted Marble Bag',giant:['Quilted Marble','Cream'],cat:'Quilted marble · Everyday collection',catShort:'QUILTED MARBLE · CREAM',colour:'Cream',file:'cat-gg-cream',png:true,isColour:true,ar:651/786, avg:'#CDBDA5',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Quilted marble finish in warm cream.<br>Soft, classic, goes with everything.'},
+  {num:'19',code:'ZUNIA-19',name:'Quilted Marble Bag',giant:['Quilted Marble','Maroon'],cat:'Quilted marble · Everyday collection',catShort:'QUILTED MARBLE · MAROON',colour:'Maroon',file:'cat-gg-maroon',png:true,isColour:true,ar:723/874, avg:'#543031',dark:true,  feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Quilted marble finish in deep maroon.<br>Rich, warm, made to stand out.'},
+  {num:'19',code:'ZUNIA-19',name:'Quilted Marble Bag',giant:['Quilted Marble','Tan'],cat:'Quilted marble · Everyday collection',catShort:'QUILTED MARBLE · TAN',colour:'Tan',file:'cat-gg-tan',png:true,isColour:true,ar:682/858, avg:'#A56B41',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Quilted marble finish in warm tan.<br>Earthy, easy, everyday luxury.'},
+  {num:'19',code:'ZUNIA-19',name:'Quilted Marble Bag',giant:['Quilted Marble','Black'],cat:'Quilted marble · Everyday collection',catShort:'QUILTED MARBLE · BLACK',colour:'Black',file:'cat-gg-black',png:true,isColour:true,ar:680/855, avg:'#262726',dark:true,  feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Quilted marble finish in black.<br>Bold, timeless, unmistakably ZUNIA.'},
+  {num:'19',code:'ZUNIA-19',name:'Quilted Marble Bag',giant:['Quilted Marble','Magenta'],cat:'Quilted marble · Everyday collection',catShort:'QUILTED MARBLE · MAGENTA',colour:'Magenta',file:'cat-gg-magenta',png:true,isColour:true,ar:691/840, avg:'#652341',dark:true,  feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Quilted marble finish in vivid magenta.<br>Bright, joyful, impossible to miss.'},
+  {num:'20',code:'ZUNIA-20',name:'Perry Ellis Shoulder',giant:['Perry Ellis','All Colours'],cat:'Shoulder bag · Everyday collection',catShort:'PERRY ELLIS · ALL COLOURS',colour:'All colours',file:'cat-pe-group',png:true,isColour:true,wide:true,ar:1312/447, avg:'#BB8F67',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'The full colour range together — light blue, yellow, blush, dark brown and cream.'},
+  {num:'20',code:'ZUNIA-20',name:'Perry Ellis Shoulder',giant:['Perry Ellis','Yellow'],cat:'Shoulder bag · Everyday collection',catShort:'PERRY ELLIS · YELLOW',colour:'Yellow',file:'cat-pe-yellow',png:true,isColour:true,ar:567/729, avg:'#AD7A1A',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Glossy shoulder bag in sunny yellow.<br>Bright, bold, made to be noticed.'},
+  {num:'20',code:'ZUNIA-20',name:'Perry Ellis Shoulder',giant:['Perry Ellis','White'],cat:'Shoulder bag · Everyday collection',catShort:'PERRY ELLIS · WHITE',colour:'White',file:'cat-pe-white',png:true,isColour:true,ar:872/809, avg:'#DBD9D5',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Glossy shoulder bag in clean white.<br>Crisp, light, goes with everything.'},
+  {num:'20',code:'ZUNIA-20',name:'Perry Ellis Shoulder',giant:['Perry Ellis','Red'],cat:'Shoulder bag · Everyday collection',catShort:'PERRY ELLIS · RED',colour:'Red',file:'cat-pe-red',png:true,isColour:true,ar:549/701, avg:'#7A1921',dark:true,  feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Glossy shoulder bag in deep red.<br>Rich, warm, quietly striking.'},
+  {num:'12',code:'ZUNIA-12',name:'Dior Tote',giant:['Dior Tote','Cream Woven'],cat:'Structured tote · Everyday collection',catShort:'DIOR TOTE · CREAM WOVEN',colour:'Cream Woven',file:'cat-dior-cream',png:true,isColour:true,ar:659/940, avg:'#D1C3AB',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Woven cream tote with brown straps.<br>Textured, warm, quietly luxe.'},
+  {num:'12',code:'ZUNIA-12',name:'Dior Tote',giant:['Dior Tote','Cream Plain'],cat:'Structured tote · Everyday collection',catShort:'DIOR TOTE · CREAM PLAIN',colour:'Cream Plain',file:'cat-dior-cream-plain',png:true,isColour:true,ar:1013/1404, avg:'#D6CFBF',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Plain cream tote with long thin handles.<br>Clean, light, endlessly wearable.'},
+  {num:'12',code:'ZUNIA-12',name:'Dior Tote',giant:['Dior Tote','Brown'],cat:'Structured tote · Everyday collection',catShort:'DIOR TOTE · BROWN',colour:'Brown',file:'cat-dior-brown',png:true,isColour:true,ar:896/1219, avg:'#8A512E',dark:true,  feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Brown leather tote.<br>Warm, rich, made for every day.'},
+  {num:'12',code:'ZUNIA-12',name:'Dior Tote',giant:['Dior Tote','Black'],cat:'Structured tote · Everyday collection',catShort:'DIOR TOTE · BLACK',colour:'Black',file:'cat-dior-black',png:true,isColour:true,ar:923/1234, avg:'#202021',dark:true,  feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Black leather tote.<br>Bold, timeless, goes with everything.'},
+  {num:'12',code:'ZUNIA-12',name:'Dior Tote',giant:['Dior Tote','Red'],cat:'Structured tote · Everyday collection',catShort:'DIOR TOTE · RED',colour:'Red',file:'cat-dior-red',png:true,isColour:true,ar:1073/1439, avg:'#742428',dark:true,  feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Red leather tote.<br>Bright, confident, made to stand out.'}
+];
+const CATALOG=[...BAGS, ...CAT_COLOURS];
+const BY_KEY=new Map(CATALOG.map(b=>[itemKey(b),b]));
+/* Pre-code-key storage (indices into the old 11-bag wheel order) migrates once
+   on restore — old entries keep working instead of vanishing. */
+const OLD_ORDER=['ZUNIA-02','ZUNIA-01','ZUNIA-03','ZUNIA-04','ZUNIA-05','ZUNIA-06','ZUNIA-07','ZUNIA-08','ZUNIA-09','ZUNIA-10','ZUNIA-11'];
+const OLD_COLOUR={'ZUNIA-01':'Cream','ZUNIA-02':'Blush Pink','ZUNIA-03':'Grey','ZUNIA-04':'White','ZUNIA-05':'Natural','ZUNIA-06':'Taupe','ZUNIA-07':'Maroon','ZUNIA-08':'Beige','ZUNIA-09':'Tan','ZUNIA-10':'Black','ZUNIA-11':'Plum'};
+const oldKey=idx=>{ const c=OLD_ORDER[idx]; return c?c+'|'+OLD_COLOUR[c]:null; };
+/* Absolute photo URL for the WhatsApp order message — cat cutouts are PNGs,
+   the original 11 are AVIF/WebP (hires variant). */
+function photoURL(bag){
+  return 'https://zunia-drift.vercel.app/images/'+(bag.png?bag.file+'.png':bag.file+'-hires.webp');
+}
+const START=(()=>{
+  /* the flagship (#02) unless the page opened with ?bag=<code|colour> — e.g. a
+     Saved-bag row tapped on another page for a bag that is not on this
+     page's wheel — then the wheel boots on that bag. */
+  try{
+    const k=new URLSearchParams(location.search).get('bag');
+    if (k){ const i=BAGS.findIndex(b=>itemKey(b)===k); if (i>=0) return i; }
+  }catch(e){}
+  return 0;
+})();
 BAGS.forEach(b=>{ b.theme=themeFor(b); });
 
 /* ================= DOM ================= */
@@ -1075,8 +1137,8 @@ const isMobile=()=>mobileMQ.matches;
 /* must match the CSS --u: desktop min(100vw/1440,100vh/900), mobile min(100vw/430,100svh/860) */
 const uPx=()=>isMobile()?Math.min(innerWidth/430,innerHeight/860):Math.min(innerWidth/1440,innerHeight/900);
 const layout=()=>isMobile()
-  ? {thumb:46, gap:8,  pad:18, view:5*46+4*8,   trackW:11*46+10*8, lift:17}
-  : {thumb:64, gap:22, pad:18, view:5*64+4*22, trackW:11*64+10*22, lift:24};
+  ? {thumb:46, gap:8,  pad:18, view:5*46+4*8,   trackW:BAGS.length*46+(BAGS.length-1)*8, lift:17}
+  : {thumb:64, gap:22, pad:18, view:5*64+4*22, trackW:BAGS.length*64+(BAGS.length-1)*22, lift:24};
 
 /* ================= THEME ================= */
 function setTheme(i){
@@ -1093,6 +1155,15 @@ function setTheme(i){
 /* ================= PICTURES (AVIF primary + WebP fallback, lazy except the flagship hero) ================= */
 function makePicture(bag, kind, lazy){
   const pic=document.createElement('picture');
+  /* cat cutouts ship as PNG only (no AVIF/WebP variants) */
+  if (bag.png){
+    const img=document.createElement('img');
+    img.alt=bag.name; img.decoding='async'; img.draggable=false;
+    if (lazy) img.loading='lazy';
+    img.src='images/'+bag.file+'.png';
+    pic.appendChild(img);
+    return {pic, img};
+  }
   const suf=kind==='hero'?'-hires':'-320';
   const av=document.createElement('source'); av.type='image/avif'; av.srcset='images/'+bag.file+suf+'.avif';
   const wb=document.createElement('source'); wb.type='image/webp'; wb.srcset='images/'+bag.file+suf+'.webp';
@@ -1144,7 +1215,7 @@ function buildGiant(lines, startDown){
 }
 
 /* ================= BAG LAYERS + THUMBNAILS + AVATAR ================= */
-const boxAr=Math.max(...BAGS.map(b=>b.ar));
+const boxAr=Math.max(...BAGS.filter(b=>!b.wide).map(b=>b.ar)); /* wide group shots (PE All colours) stay out of the shared box — their strip would otherwise shrink every portrait bag */
 document.documentElement.style.setProperty('--boxAr', boxAr);
 function boxStyle(bag){ // .fit div inside a stage .bag layer (contained in shared boxAr box)
   if (bag.ar>=boxAr){ const h=boxAr/bag.ar*100; return {width:'100%',height:h+'%',left:'0%',top:(100-h)+'%'}; }
@@ -1260,7 +1331,10 @@ function saveWishlist(){
     if (!raw) return;
     const arr=JSON.parse(raw);
     if (!Array.isArray(arr)) return;
-    arr.forEach(i=>{ if (Number.isInteger(i)&&i>=0&&i<BAGS.length) wishlist.add(i); });
+    arr.forEach(v=>{
+      if (typeof v==='string'){ if (BY_KEY.has(v)) wishlist.add(v); }
+      else if (Number.isInteger(v)){ const k=oldKey(v); if (k && BY_KEY.has(k)) wishlist.add(k); }
+    });
   }catch(e){}
 })();
 function syncBuyBar(){
@@ -1276,8 +1350,9 @@ function syncBuyBar(){
 }
 function toggleWishlist(srcEl){
   userInteract();
-  const wasSaved=wishlist.has(current);
-  if (wasSaved) wishlist.delete(current); else wishlist.add(current);
+  const key=itemKey(BAGS[current]);
+  const wasSaved=wishlist.has(key);
+  if (wasSaved) wishlist.delete(key); else wishlist.add(key);
   saveWishlist(); /* P2-1 */
   syncBuyBar(); syncColFav();
   if (!wasSaved) heartBurst(srcEl); /* BUGHUNT3 #7: burst only on save, not on unsave */
@@ -1319,6 +1394,7 @@ let toastTimer=null;
 function showAddedToast(bag){
   const t=$('bagToast');
   $('bagToastMsg').textContent=bag.giant[0]+' added to your bag';
+  $('bagToastView').hidden=false;
   t.hidden=false;
   void t.offsetWidth; /* restart the .show transition when re-showing fast */
   t.classList.add('show');
@@ -1332,6 +1408,20 @@ function hideAddedToast(){
   setTimeout(()=>{ if (!$('bagToast').classList.contains('show')) $('bagToast').hidden=true; },280);
 }
 $('bagToastView').addEventListener('click',()=>{ hideAddedToast(); openCheckout(); });
+/* Colours toast (new categories 17 Dec): a plain message, no View button —
+   the tapped single is already in the wheel, ready to order. Shares the
+   #bagToast element + timer with showAddedToast. */
+const COLOURS_MSG='Is bag ke mazeed colours filhal available nahi hn';
+function showToast(msg){
+  const t=$('bagToast');
+  $('bagToastMsg').textContent=msg;
+  $('bagToastView').hidden=true;
+  t.hidden=false;
+  void t.offsetWidth; /* restart the .show transition when re-showing fast */
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(hideAddedToast,3000);
+}
 /* #10: double-click / double-tap on the hero bag toggles the wishlist for
    the current bag, with a big heart pop. Single taps do nothing extra;
    wheel, drag and buy-bar controls sit outside #bagWrap and are unaffected. */
@@ -1353,7 +1443,7 @@ function heartPop(saved){
 }
 bagWrap.addEventListener('dblclick',()=>{
   toggleWishlist();
-  heartPop(wishlist.has(current));
+  heartPop(wishlist.has(itemKey(BAGS[current])));
 });
 function swapGiant(lines){
   const token=++swapToken;
@@ -1385,7 +1475,7 @@ function go(i){
   busy=true;
   const dir=i>current?1:-1, prev=current; current=i;
   const bag=BAGS[i];
-  const liveEl=$('liveRegion'); if (liveEl) liveEl.textContent=bag.name+', '+String(i+1).padStart(2,'0')+' of 11'; /* #6: announce the product change */
+  const liveEl=$('liveRegion'); if (liveEl) liveEl.textContent=bag.name+', '+String(i+1).padStart(2,'0')+' of '+BAGS.length; /* #6: announce the product change */
   qty=1; syncBuyBar();
   ensureHero(i);
   setTheme(i);
@@ -1572,8 +1662,22 @@ let colFilter='all', colBuilt=false;
    retyped. Wheel order (flagship first) is untouched. */
 const RAIL_ORDER=BAGS.map((b,i)=>i).sort((a,b)=>{
   const ta=isTote(BAGS[a])?0:1, tb=isTote(BAGS[b])?0:1;
-  return ta-tb || (BAGS[a].num<BAGS[b].num?-1:1);
+  return ta-tb || (BAGS[a].num<BAGS[b].num?-1:BAGS[a].num>BAGS[b].num?1:a-b); /* a-b fallback: category pages share one num per colour */
 });
+/* New categories (17 Dec): the 3 category cards + their pages. A category is
+   NOT a wheel item on this page — its card opens its own page (cat-*.html)
+   where the wheel cycles that category's colours. */
+const CATS={
+  dior:{slug:'dior',page:'cat-dior.html',num:'12',code:'ZUNIA-12',name:'Dior Tote',file:'cat-dior-cream',png:true,ar:659/940,avg:'#baa591',colour:'Cream Woven',tote:true,cat:'Structured tote · Everyday collection',catShort:'DIOR TOTE · 5 COLOURS'},
+  gg:{slug:'gg',page:'cat-gg.html',num:'19',code:'ZUNIA-19',name:'Quilted Marble Bag',file:'cat-gg-group',png:true,ar:1194/528,avg:'#826862',colour:'Multicolour',tote:false,cat:'Quilted marble · Everyday collection',catShort:'QUILTED MARBLE · 7 COLOURS'},
+  pe:{slug:'pe',page:'cat-pe.html',num:'20',code:'ZUNIA-20',name:'Perry Ellis Shoulder',file:'cat-pe-group',png:true,ar:1312/447,avg:'#a68f6f',colour:'Multicolour',tote:false,cat:'Shoulder bag · Everyday collection',catShort:'PERRY ELLIS · 7 COLOURS'}
+};
+const RAIL_ITEMS=[...RAIL_ORDER.map(idx=>({idx})), {cat:'dior'}, {cat:'gg'}, {cat:'pe'}];
+function railItemData(it){
+  if (it.cat){ const c=CATS[it.cat]; return {key:'c'+it.cat, cat:it.cat, page:c.page, code:c.code, name:c.name, num:c.num, file:c.file, png:true, ar:c.ar, tote:c.tote}; }
+  const b=BAGS[it.idx];
+  return {key:'b'+it.idx, idx:it.idx, code:b.code, name:b.name, num:b.num, file:b.file, png:!!b.png, ar:b.ar, tote:isTote(b), single:!!b.single, itemKey:itemKey(b)};
+}
 /* rail geometry in u units (desktop / mobile); each bag hangs at railY(x) on
    the sagging cord, its hook ring sitting on the line */
 const railGeom=()=>isMobile()
@@ -1582,9 +1686,9 @@ const railGeom=()=>isMobile()
 const colLabelTotes=$('colLabelTotes'), colLabelHandbags=$('colLabelHandbags');
 let colLabelAnchors={totes:null, handbags:null}; /* group-label anchor x, in u units */
 function colVisibleIdx(){
-  return RAIL_ORDER.filter(idx=>{
+  return RAIL_ITEMS.map(railItemData).filter(d=>{
     if (colFilter==='all') return true;
-    return colFilter==='totes'?isTote(BAGS[idx]):!isTote(BAGS[idx]);
+    return colFilter==='totes'?d.tote:!d.tote;
   });
 }
 function railYc(x, Wc, g){
@@ -1611,8 +1715,7 @@ function layoutRail(){
   colRailSvg.querySelector('.col-rail-hi').setAttribute('transform', 'translate(0 '+(-1.3*u).toFixed(2)+')');
   const bags=colRailTrack.querySelectorAll('.col-bag');
   bags.forEach(el=>{
-    const idx=+el.dataset.idx;
-    const j=vis.indexOf(idx);
+    const j=vis.findIndex(v=>v.key===el.dataset.key);
     el.hidden=j<0;
     if (j<0) return;
     const x=g.start + j*g.gap;
@@ -1624,8 +1727,8 @@ function layoutRail(){
      (like the main site) so they never clip off-screen */
   colLabelAnchors={totes:null, handbags:null};
   [['totes', colLabelTotes], ['handbags', colLabelHandbags]].forEach(([grp, lbl])=>{
-    const first=vis.find(idx=>isTote(BAGS[idx])===(grp==='totes'));
-    if (first===undefined){ lbl.hidden=true; return; }
+    const first=vis.find(v=>v.tote===(grp==='totes'));
+    if (!first){ lbl.hidden=true; return; }
     colLabelAnchors[grp]=g.start + vis.indexOf(first)*g.gap;
   });
   positionColLabels();
@@ -1669,7 +1772,7 @@ function positionColLabels(){
     p.lbl.style.top=((railYc(slU+p.vxU, Wc, g)-8)*u)+'px';
   });
 }
-/* The rail is built only when the section nears the viewport — its 11 lazy
+/* The rail is built only when the section nears the viewport — its lazy
    thumbs would otherwise all load at boot (Chrome's lazy threshold reaches
    below-fold content) and blow the ~369 KB initial-load budget. */
 function ensureCollection(){ if (!colBuilt){ colBuilt=true; buildCollection(); } }
@@ -1683,10 +1786,12 @@ function initCollectionLazy(){
 }
 function buildCollection(){
   const frag=document.createDocumentFragment();
-  RAIL_ORDER.forEach((idx,k)=>{
-    const bag=BAGS[idx];
+  RAIL_ITEMS.forEach((it,k)=>{
+    const d=railItemData(it);
+    const bag=d;
     const g=document.createElement('div');
-    g.className='col-bag col-in'; g.dataset.idx=idx;
+    g.className='col-bag col-in'; g.dataset.key=d.key; g.dataset.code=d.code;
+    if (!d.cat) g.dataset.itemkey=d.itemKey;
     const lift=document.createElement('div'); lift.className='col-lift';
     lift.style.animationDelay=(k*60)+'ms';
     lift.innerHTML='<svg class="col-hook" viewBox="0 0 12 18" aria-hidden="true"><path d="M6 1 C6 5 6 7 6 9.5" stroke="#3E2F2F" stroke-width="1.6" fill="none"></path><circle cx="6" cy="13" r="3.4" fill="none" stroke="#B08D57" stroke-width="1.4"></circle></svg>';
@@ -1698,18 +1803,25 @@ function buildCollection(){
     const nn=document.createElement('span'); nn.className='col-bagname-n'; nn.textContent=bag.name; nm.appendChild(nn);
     const nc=document.createElement('span'); nc.className='col-bagname-c'; nc.textContent=bag.num+' / '+bag.code; nm.appendChild(nc);
     lift.appendChild(nm);
+    if (!d.cat){
     const fav=document.createElement('button');
     fav.type='button'; fav.className='col-fav';
-    fav.setAttribute('aria-pressed', wishlist.has(idx)?'true':'false');
+    fav.setAttribute('aria-pressed', wishlist.has(d.itemKey)?'true':'false');
     fav.setAttribute('aria-label', 'Save '+bag.name);
     fav.innerHTML='<svg><use href="#ic-heart"/></svg>';
-    fav.addEventListener('click', e=>{ e.stopPropagation(); toggleFav(idx, fav); });
+    fav.addEventListener('click', e=>{ e.stopPropagation(); toggleFav(d.itemKey, fav); });
     lift.appendChild(fav);
+    }
     const hit=document.createElement('button');
     hit.type='button'; hit.className='col-hit';
     hit.style.setProperty('--ar', bag.ar);
-    hit.setAttribute('aria-label', bag.name+', '+bag.code+' — select in the wheel');
-    hit.addEventListener('click', ()=>{ userInteract(); go(idx); scrollToTop(); });
+    if (d.cat){
+      hit.setAttribute('aria-label', d.name+', '+d.code+' — open the '+d.name+' page');
+      hit.addEventListener('click', ()=>{ userInteract(); location.href=d.page; });
+    } else {
+      hit.setAttribute('aria-label', d.name+', '+d.code+' — select in the wheel');
+      hit.addEventListener('click', ()=>{ userInteract(); go(d.idx); scrollToTop(); if (d.single) showToast(COLOURS_MSG); });
+    }
     lift.appendChild(hit);
     g.appendChild(lift);
     frag.appendChild(g);
@@ -1718,10 +1830,10 @@ function buildCollection(){
   layoutRail();
   syncColSel(START); syncColFav();
 }
-function toggleFav(idx, srcEl){
+function toggleFav(key, srcEl){
   userInteract();
-  const wasSaved=wishlist.has(idx);
-  if (wasSaved) wishlist.delete(idx); else wishlist.add(idx);
+  const wasSaved=wishlist.has(key);
+  if (wasSaved) wishlist.delete(key); else wishlist.add(key);
   saveWishlist(); /* P2-1 */
   syncBuyBar(); syncColFav();
   if (!wasSaved) heartBurst(srcEl); /* BUGHUNT3 #7: burst only on save */
@@ -1730,12 +1842,12 @@ function syncColFav(){
   if (!colBuilt) return;
   colRailTrack.querySelectorAll('.col-bag').forEach(g=>{
     const f=g.querySelector('.col-fav');
-    if (f) f.setAttribute('aria-pressed', wishlist.has(+g.dataset.idx)?'true':'false');
+    if (f) f.setAttribute('aria-pressed', wishlist.has(g.dataset.itemkey)?'true':'false');
   });
 }
 function syncColSel(i){
   if (!colBuilt) return;
-  colRailTrack.querySelectorAll('.col-bag').forEach(c=>c.classList.toggle('col-sel', +c.dataset.idx===i));
+  colRailTrack.querySelectorAll('.col-bag').forEach(c=>c.classList.toggle('col-sel', c.dataset.key==='b'+i));
 }
 function updateColProgress(){
   const max=colRail.scrollWidth-colRail.clientWidth;
@@ -1843,8 +1955,9 @@ function saveCart(){
     if (!Array.isArray(arr)) return;
     arr.forEach(pair=>{
       if (!Array.isArray(pair)) return;
-      const idx=pair[0], q=pair[1];
-      if (Number.isInteger(idx)&&idx>=0&&idx<BAGS.length&&Number.isInteger(q)&&q>=1) cart.set(idx,{qty:Math.min(9,q)});
+      const k=pair[0], q=pair[1];
+      if (typeof k==='string' && BY_KEY.has(k) && Number.isInteger(q)&&q>=1) cart.set(k,{qty:Math.min(9,q)});
+      else if (Number.isInteger(k)){ const kk=oldKey(k); if (kk && BY_KEY.has(kk) && Number.isInteger(q)&&q>=1) cart.set(kk,{qty:Math.min(9,q)}); }
     });
   }catch(e){}
 })();
@@ -1853,8 +1966,9 @@ function addToBag(){
   /* INSTANT BADGE: the count + header badge update synchronously here, at
      tap time. The 950ms flight below is purely visual — landBag() must NOT
      re-count (see landBag). Same 9-cap as before. */
-  const line=cart.get(current);
-  if (line) line.qty=Math.min(9,line.qty+qty); else cart.set(current,{qty:Math.min(9,qty)});
+  const ckey=itemKey(BAGS[current]);
+  const line=cart.get(ckey);
+  if (line) line.qty=Math.min(9,line.qty+qty); else cart.set(ckey,{qty:Math.min(9,qty)});
   qty=1; syncBuyBar();
   syncBagUI(); saveCart(); /* BUGHUNT3-T1b */
   showAddedToast(BAGS[current]); /* BUGHUNT3 #8 */
@@ -1868,10 +1982,13 @@ function addToBag(){
   Object.assign(flyer.style,{left:sx+'px',top:sy+'px',width:wr.width+'px',height:wr.height+'px'});
   Object.assign(ffit.style, boxStyle(bag));
   fpic.querySelectorAll('source').forEach(s=>s.remove());
-  const av=document.createElement('source'); av.type='image/avif'; av.srcset='images/'+bag.file+'-hires.avif';
-  const wb=document.createElement('source'); wb.type='image/webp'; wb.srcset='images/'+bag.file+'-hires.webp';
-  fpic.prepend(av); fpic.insertBefore(wb, fimg);
-  fimg.src='images/'+bag.file+'-hires.webp';
+  if (bag.png){ fimg.src='images/'+bag.file+'.png'; }
+  else {
+    const av=document.createElement('source'); av.type='image/avif'; av.srcset='images/'+bag.file+'-hires.avif';
+    const wb=document.createElement('source'); wb.type='image/webp'; wb.srcset='images/'+bag.file+'-hires.webp';
+    fpic.prepend(av); fpic.insertBefore(wb, fimg);
+    fimg.src='images/'+bag.file+'-hires.webp';
+  }
   fimg.alt=bag.name;
   flyer.hidden=false;
   const q=(a,c,b,t)=>{ const u=1-t; return u*u*a+2*u*t*c+t*t*b; };
@@ -1887,7 +2004,11 @@ function landBag(){
   /* VISUAL-ONLY: the cart count + badge were already updated synchronously
      in addToBag() at tap time — do NOT re-count here (a second increment
      would double-count every tap). Only the badge pop + button squash. */
-  if (checkoutOpen) renderCart(); // harmless re-render; drawer lines already current
+  /* RACE FIX: the flyer lands ~950ms after add-to-bag, which can be AFTER a
+     fast checkout submit — renderCart() with an empty cart would hide the
+     order confirmation and strand the user (found by QA, GG order flow).
+     Only re-render while the confirmation is not showing. */
+  if (checkoutOpen && $('coConfirmView').hidden) renderCart();
   /* the old actB badge is gone with the duplicate buttons — pop the header
      Bag count and squash the main ADD TO BAG button instead */
   const pop=bagCountEl.animate([{scale:0},{scale:1.35,offset:.55},{scale:1}],{duration:480,fill:'forwards'});
@@ -1911,11 +2032,15 @@ function syncBagUI(){
   const n=cartQty();
   bagCountEl.textContent=n; bagCountEl.hidden=n===0;
 }
-function lineHTML(idx,line){
-  const bag=BAGS[idx];
-  return '<div class="co-card co-line" data-idx="'+idx+'">'
-    +'<div class="co-thumb"><div class="fit" style="--ar:'+bag.ar+'"><picture><source type="image/avif" srcset="images/'+bag.file+'-320.avif"><source type="image/webp" srcset="images/'+bag.file+'-320.webp"><img alt="'+bag.name+'" src="images/'+bag.file+'-320.webp" loading="lazy" decoding="async"></picture></div></div>'
-    +'<div class="co-info"><div class="co-model">'+bag.name+'</div><div class="co-cw">'+bag.catShort+'</div>'
+function thumbHTML(bag){
+  if (bag.png) return '<picture><img alt="'+bag.name+'" src="images/'+bag.file+'.png" loading="lazy" decoding="async"></picture>';
+  return '<picture><source type="image/avif" srcset="images/'+bag.file+'-320.avif"><source type="image/webp" srcset="images/'+bag.file+'-320.webp"><img alt="'+bag.name+'" src="images/'+bag.file+'-320.webp" loading="lazy" decoding="async"></picture>';
+}
+function lineHTML(key,line){
+  const bag=BY_KEY.get(key);
+  return '<div class="co-card co-line" data-key="'+key+'">'
+    +'<div class="co-thumb"><div class="fit" style="--ar:'+bag.ar+'">'+thumbHTML(bag)+'</div></div>'
+    +'<div class="co-info"><div class="co-model">'+bag.name+(bag.isColour?' \u00b7 '+bag.colour:'')+'</div><div class="co-cw">'+bag.catShort+'</div>'
     +'<div class="co-qty"><button type="button" data-act="dec" aria-label="Decrease quantity">\u2212</button><span class="q">'+line.qty+'</span><button type="button" data-act="inc" aria-label="Increase quantity">+</button></div></div>'
     +'<div class="co-lineRight"><button type="button" class="co-remove" data-act="rm">Remove</button></div>'
     +'</div>';
@@ -1926,22 +2051,22 @@ function renderCart(){
     return;
   }
   coEmptyView.hidden=true; coConfirmView.hidden=true; coCartView.hidden=false;
-  let html=''; cart.forEach((line,idx)=>{ html+=lineHTML(idx,line); });
+  let html=''; cart.forEach((line,key)=>{ html+=lineHTML(key,line); });
   coItems.innerHTML=html;
 }
 coItems.addEventListener('click',e=>{
   const btn=e.target.closest('button[data-act]'); if(!btn) return;
   const card=e.target.closest('.co-line'); if(!card) return;
-  const idx=+card.dataset.idx, line=cart.get(idx); if(!line) return;
+  const key=card.dataset.key, line=cart.get(key); if(!line) return;
   const act=btn.dataset.act;
   if (act==='inc') line.qty=Math.min(9,line.qty+1);
-  else if (act==='dec'){ line.qty--; if (line.qty<=0) cart.delete(idx); }
-  else if (act==='rm') cart.delete(idx);
+  else if (act==='dec'){ line.qty--; if (line.qty<=0) cart.delete(key); }
+  else if (act==='rm') cart.delete(key);
   syncBagUI(); saveCart(); /* BUGHUNT3-T1b */ renderCart();
   /* P2-5: renderCart() rebuilds the lines, which drops focus to <body> — pull
      it back inside the drawer so Tab keeps cycling here (focus trap, B4/C2) */
   if (!coDrawer.contains(document.activeElement)){
-    const same=act!=='rm'?coItems.querySelector('.co-line[data-idx="'+idx+'"] button[data-act="'+act+'"]'):null;
+    const same=act!=='rm'?coItems.querySelector('.co-line[data-key="'+key+'"] button[data-act="'+act+'"]'):null;
     (same||coItems.querySelector('button')||$('coEmptyClose')).focus();
   }
 });
@@ -2011,7 +2136,9 @@ function validateField(key){
 }
 Object.keys(FIELDS).forEach(k=>FIELDS[k].el.addEventListener('input',()=>validateField(k)));
 function orderMessage(o){
-  const lines=o.lines.map(l=>'- '+l.name+' \u00d7 '+l.qty).join('\n');
+  /* one block per bag — Product + Colour + Code + absolute photo URL, so the
+     order is unambiguous on WhatsApp (a category's colours share a name). */
+  const lines=o.lines.map(l=>'Product: '+l.name+'\nColour: '+l.colour+'\nCode: '+l.code+'\nPhoto: '+l.photo+'\nQty: '+l.qty).join('\n');
   return 'Hello ZUNIA! New order '+o.no+'\n'+lines+'\nPrice on request\nPayment: Cash on Delivery\nName: '+o.name+'\nPhone: '+o.phone+'\nCity: '+o.city+'\nAddress: '+o.address;
 }
 coForm.addEventListener('submit',e=>{
@@ -2024,7 +2151,7 @@ coForm.addEventListener('submit',e=>{
     return;
   }
   const no='ZN-'+String(Math.floor(100000+Math.random()*900000));
-  const lines=[]; cart.forEach((line,idx)=>{ const b=BAGS[idx]; lines.push({name:b.name,qty:line.qty}); });
+  const lines=[]; cart.forEach((line,key)=>{ const b=BY_KEY.get(key); lines.push({name:b.name, colour:b.colour, code:b.code, photo:photoURL(b), isColour:!!b.isColour, qty:line.qty}); });
   lastOrder={no, lines,
     name:FIELDS.name.el.value.trim(), phone:FIELDS.phone.el.value.trim(),
     city:FIELDS.city.el.value.trim(), address:FIELDS.address.el.value.trim()};
@@ -2036,7 +2163,7 @@ coForm.addEventListener('submit',e=>{
 function showConfirmation(){
   const o=lastOrder;
   $('coOrderNo').textContent=o.no;
-  $('coSummary').innerHTML=o.lines.map(l=>'<div class="co-sumRow"><span>'+l.name+'</span><b>\u00d7 '+l.qty+'</b></div>').join('')
+  $('coSummary').innerHTML=o.lines.map(l=>'<div class="co-sumRow"><span>'+l.name+(l.isColour?' \u00b7 '+l.colour:'')+'</span><b>\u00d7 '+l.qty+'</b></div>').join('')
     +'<div class="co-sumRow"><span>Price</span><b>Price on request</b></div>'
     +'<div class="co-sumRow"><span>Payment</span><b>Cash on Delivery</b></div>';
   const wa=$('coWaBtn');
@@ -2083,13 +2210,14 @@ function resetBag(){
 let savedOpen=false, svCloseTimer=null, lastSvOpener=null;
 const svDrawer=$('svDrawer'), svBackdrop=$('svBackdrop'), svItems=$('svItems');
 function renderSaved(){
-  const ids=[...wishlist].sort((a,b)=>a-b);
-  $('svEmpty').hidden=ids.length>0;
-  svItems.innerHTML=ids.map(idx=>{
-    const bag=BAGS[idx];
-    return '<div class="co-card co-line sv-row" data-idx="'+idx+'" tabindex="0" role="button" aria-label="'+bag.name+', '+bag.code+' — show in the wheel">'
-      +'<div class="co-thumb"><div class="fit" style="--ar:'+bag.ar+'"><picture><source type="image/avif" srcset="images/'+bag.file+'-320.avif"><source type="image/webp" srcset="images/'+bag.file+'-320.webp"><img alt="'+bag.name+'" src="images/'+bag.file+'-320.webp" loading="lazy" decoding="async"></picture></div></div>'
-      +'<div class="co-info"><div class="co-model">'+bag.name+'</div><div class="co-cw">'+bag.code+'</div>'
+  const keys=[...wishlist].sort();
+  $('svEmpty').hidden=keys.length>0;
+  svItems.innerHTML=keys.map(key=>{
+    const bag=BY_KEY.get(key);
+    if (!bag) return '';
+    return '<div class="co-card co-line sv-row" data-key="'+key+'" tabindex="0" role="button" aria-label="'+bag.name+', '+bag.code+' — show in the wheel">'
+      +'<div class="co-thumb"><div class="fit" style="--ar:'+bag.ar+'">'+thumbHTML(bag)+'</div></div>'
+      +'<div class="co-info"><div class="co-model">'+bag.name+(bag.isColour?' \u00b7 '+bag.colour:'')+'</div><div class="co-cw">'+bag.code+'</div>'
       +'<button type="button" class="sv-order" data-act="order">Order</button></div>'
       +'<div class="co-lineRight"><button type="button" class="sv-unsave" data-act="unsave" aria-label="Remove '+bag.name+' from saved bags" aria-pressed="true"><svg><use href="#ic-heart"/></svg></button></div>'
       +'</div>';
@@ -2118,29 +2246,40 @@ function closeSaved(){
   svCloseTimer=setTimeout(()=>{ svCloseTimer=null; if (savedOpen) return; svBackdrop.classList.remove('open'); svDrawer.classList.remove('open'); svBackdrop.hidden=true; svDrawer.hidden=true; },380);
   if (lastSvOpener && document.contains(lastSvOpener)){ lastSvOpener.focus(); lastSvOpener=null; }
 }
-function jumpToSaved(idx){
+function jumpToSaved(key){
   closeSaved();
   userInteract();
-  go(idx); scrollToTop();
+  const i=BAGS.findIndex(b=>itemKey(b)===key);
+  if (i>=0){ go(i); scrollToTop(); return; }
+  /* not on this page's wheel — open the page that has it (?bag= boots there) */
+  const bag=BY_KEY.get(key);
+  if (bag && bag.isColour){
+    const slug=Object.keys(CATS).find(s2=>CATS[s2].code===bag.code);
+    if (slug){ location.href='cat-'+slug+'.html?bag='+encodeURIComponent(key); return; }
+  }
+  location.href='index.html?bag='+encodeURIComponent(key);
 }
-function orderSaved(idx){
+function orderSaved(key){
   /* add that bag to the cart (same cap as landBag) and open checkout for it */
   closeSaved();
   userInteract();
-  const line=cart.get(idx);
-  if (line) line.qty=Math.min(9,line.qty+1); else cart.set(idx,{qty:1});
+  const bag=BY_KEY.get(key);
+  if (!bag) return;
+  const line=cart.get(key);
+  if (line) line.qty=Math.min(9,line.qty+1); else cart.set(key,{qty:1});
   syncBagUI(); saveCart(); /* BUGHUNT3-T1b */
-  showAddedToast(BAGS[idx]); /* BUGHUNT3 #8 */
-  go(idx); scrollToTop();
+  showAddedToast(bag); /* BUGHUNT3 #8 */
+  const i=BAGS.findIndex(b=>itemKey(b)===key);
+  if (i>=0){ go(i); scrollToTop(); }
   openCheckout();
 }
 svItems.addEventListener('click', e=>{
   const row=e.target.closest('.sv-row'); if (!row) return;
-  const idx=+row.dataset.idx;
+  const key=row.dataset.key;
   const btn=e.target.closest('button[data-act]');
   if (btn && btn.dataset.act==='unsave'){
     userInteract();
-    wishlist.delete(idx);
+    wishlist.delete(key);
     saveWishlist();
     syncBuyBar(); syncColFav(); /* syncBuyBar re-renders the panel while it is open */
     /* the removed row's button is gone with the re-render — keep focus
@@ -2150,8 +2289,8 @@ svItems.addEventListener('click', e=>{
     }
     return;
   }
-  if (btn && btn.dataset.act==='order'){ orderSaved(idx); return; }
-  jumpToSaved(idx);
+  if (btn && btn.dataset.act==='order'){ orderSaved(key); return; }
+  jumpToSaved(key);
 });
 /* keyboard: Enter / Space on a row jumps to that bag (buttons AND links handle their own keys) */
 svItems.addEventListener('keydown', e=>{
@@ -2159,7 +2298,7 @@ svItems.addEventListener('keydown', e=>{
   if (e.target.closest('button')||e.target.closest('a')) return;
   const row=e.target.closest('.sv-row'); if (!row) return;
   e.preventDefault();
-  jumpToSaved(+row.dataset.idx);
+  jumpToSaved(row.dataset.key);
 });
 /* Tab / Shift+Tab cycle inside the panel while it is open — same trap as the
    checkout drawer (B4/C2) */
@@ -2234,6 +2373,15 @@ buildLayers(); buildThumbs(); initCollectionLazy(); buildGiant(BAGS[START].giant
 setTheme(START); syncBuyBar(); syncBagUI();
 slideRail(START,true); slidePill(START,true);
 document.title=BAGS[START].name+' — ZUNIA';
+$('liveRegion').textContent=BAGS[START].name+', '+String(START+1).padStart(2,'0')+' of '+BAGS.length;
+/* boot panel: the static HTML shows the flagship's texts — sync them to the
+   START bag (matters when START is not the flagship, e.g. ?bag=, and on
+   category pages whose first wheel item is a colour, not Blush Pink) */
+modelNumEl.textContent=BAGS[START].num;
+modelNameEl.textContent=BAGS[START].name;
+colourwayEl.textContent=BAGS[START].catShort;
+BAGS[START].feats.forEach((f,k)=>{ $('featT'+k).textContent=f[0]; $('featS'+k).textContent=f[1]; });
+descEl.innerHTML=BAGS[START].desc;
 document.fonts.ready.then(()=>computeGk(BAGS[current].giant));
 const heroImg=layers[START]._fit.querySelector('img');
 Promise.race([
