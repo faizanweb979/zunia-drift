@@ -797,7 +797,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 
   <!-- HEADER MENU -->
   <nav class="menu" id="menu" aria-label="Site menu" hidden>
-    <button type="button" id="menuCollection"><span class="mName">Our Collection</span><span class="mSub">27 styles — totes &amp; handbags</span></button>
+    <button type="button" id="menuCollection"><span class="mName">Our Collection</span><span class="mSub">25 styles — totes &amp; handbags</span></button>
     <button type="button" id="menuTotes"><span class="mName">Totes</span><span class="mSub">14 styles — embroidered totes</span></button>
     <button type="button" id="menuHandbags"><span class="mName">Handbags</span><span class="mSub">13 styles — structured handbags</span></button>
     <button type="button" id="menuHome"><span class="mName">Home</span><span class="mSub">Back to the wheel</span></button>
@@ -879,7 +879,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
     <h2 class="col-headline">Our Collection</h2>
     <div class="col-catbtns" role="group" aria-label="Filter by category">
       <button type="button" class="col-catbtn" data-cat="totes" aria-pressed="false"><span class="col-catbtn-full">Shop Totes &mdash; 14 styles</span><span class="col-catbtn-short">Totes &mdash; 14</span></button>
-      <button type="button" class="col-catbtn" data-cat="handbags" aria-pressed="false"><span class="col-catbtn-full">Shop Handbags &mdash; 13 styles</span><span class="col-catbtn-short">Handbags &mdash; 13</span></button>
+      <button type="button" class="col-catbtn" data-cat="handbags" aria-pressed="false"><span class="col-catbtn-full">Shop Handbags &mdash; 11 styles</span><span class="col-catbtn-short">Handbags &mdash; 11</span></button>
     </div>
     <div class="col-railzone" id="colRail" tabindex="0" role="region" aria-label="Collection rail — scroll sideways to browse the bags">
       <div class="col-railtrack" id="colRailTrack">
@@ -896,7 +896,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
           <path class="col-rail-hi" fill="none" stroke="rgba(255,247,226,.85)"></path>
         </svg>
         <div class="col-grouplabel" id="colLabelTotes" data-group="totes">Totes &mdash; 14 styles</div>
-        <div class="col-grouplabel" id="colLabelHandbags" data-group="handbags">Handbags &mdash; 13 styles</div>
+        <div class="col-grouplabel" id="colLabelHandbags" data-group="handbags">Handbags &mdash; 11 styles</div>
         <!-- bags injected by JS -->
       </div>
     </div>
@@ -1672,7 +1672,7 @@ const CATS={
   gg:{slug:'gg',page:'cat-gg.html',num:'19',code:'ZUNIA-19',name:'Quilted Marble Bag',file:'cat-gg-group',png:true,ar:1194/528,avg:'#826862',colour:'Multicolour',tote:false,cat:'Quilted marble · Everyday collection',catShort:'QUILTED MARBLE · 7 COLOURS'},
   pe:{slug:'pe',page:'cat-pe.html',num:'20',code:'ZUNIA-20',name:'Perry Ellis Shoulder',file:'cat-pe-group',png:true,ar:1312/447,avg:'#a68f6f',colour:'Multicolour',tote:false,cat:'Shoulder bag · Everyday collection',catShort:'PERRY ELLIS · 7 COLOURS'}
 };
-const RAIL_ITEMS=[...RAIL_ORDER.map(idx=>({idx})), {cat:'dior'}, {cat:'gg'}, {cat:'pe'}];
+const RAIL_ITEMS=[...RAIL_ORDER.map(idx=>({idx})), {cat:'dior'}]; /* GG/PE rail cards removed 17 Dec per Faizan (group shots) — their pages cat-gg/pe.html still live */
 function railItemData(it){
   if (it.cat){ const c=CATS[it.cat]; return {key:'c'+it.cat, cat:it.cat, page:c.page, code:c.code, name:c.name, num:c.num, file:c.file, png:true, ar:c.ar, tote:c.tote}; }
   const b=BAGS[it.idx];
