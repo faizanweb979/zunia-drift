@@ -863,7 +863,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
       <img src="images/zunia-lockup.jpg" alt="ZUNIA — Style Your Everyday" width="480" height="168">
     </a>
     <nav class="hdrNav" aria-label="Sections">
-      <a href="#collection" data-nav="all" class="on">The Collection</a><a href="#collection" data-nav="totes">Totes</a><a href="#collection" data-nav="handbags">Handbags</a><a href="loyalty.html">My Points</a>
+      <a href="#collection" data-nav="all" class="on">The Collection</a><a href="#collection" data-nav="totes">Totes</a><a href="#collection" data-nav="handbags">Handbags</a>
     </nav>
     <div class="hdrRight">
       <button type="button" class="savedBtn" id="savedBtn" aria-label="Saved bags"><svg><use href="#ic-heart"/></svg><span class="savedCount" id="savedCount" hidden>0</span></button>
@@ -878,7 +878,6 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
     <button type="button" id="menuTotes"><span class="mName">Totes</span><span class="mSub">7 styles — embroidered totes</span></button>
     <button type="button" id="menuHandbags"><span class="mName">Handbags</span><span class="mSub">4 styles — structured handbags</span></button>
     <button type="button" id="menuHome"><span class="mName">Home</span><span class="mSub">Back to the wheel</span></button>
-    <button type="button" id="menuPoints"><span class="mName">My Points</span><span class="mSub">300 per order · free bag at 1,000</span></button>
   </nav>
 
   <!-- 2. PRODUCT PANEL -->
@@ -1026,7 +1025,6 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
         <div class="co-done-title">Order placed!</div>
         <div class="co-orderno" id="coOrderNo">ZN-000000</div>
         <p class="co-note">Price on request — pay cash on delivery.<br>Send the order on WhatsApp so we can confirm it.</p>
-        <p class="co-note">You'll earn 300 loyalty points once your order is delivered.</p>
       </div>
       <div class="co-card" id="coSummary"></div>
       <a class="co-wa" id="coWaBtn" href="#" target="_blank" rel="noopener"><svg><use href="#ic-wa"/></svg>Send order on WhatsApp</a>
@@ -1650,7 +1648,6 @@ $('menuCollection').addEventListener('click', ()=>{ setMenu(false); navToCollect
 $('menuTotes').addEventListener('click', ()=>{ setMenu(false); navToCollection('totes'); });
 $('menuHandbags').addEventListener('click', ()=>{ setMenu(false); navToCollection('handbags'); });
 $('menuHome').addEventListener('click', ()=>{ setMenu(false); scrollToTop(); });
-$('menuPoints').addEventListener('click', ()=>{ location.href='loyalty.html'; });
 /* header nav (desktop) + burger-menu links: same destinations as the main
    site's header links — The Collection shows all, Totes/Handbags filter */
 function navToCollection(cat){
@@ -1660,7 +1657,6 @@ function navToCollection(cat){
   scrollToCollection();
 }
 document.querySelectorAll('.hdrNav a').forEach(a=>a.addEventListener('click', e=>{
-  if(!a.dataset.nav) return; /* plain links (e.g. My Points → loyalty.html) navigate on their own */
   e.preventDefault(); userInteract(); navToCollection(a.dataset.nav);
 }));
 /* header "Saved bags" heart: opens the Saved Bags panel (same wishlist
@@ -2133,24 +2129,6 @@ function orderMessage(o){
   const lines=o.lines.map(l=>'- '+l.name+' \u00d7 '+l.qty).join('\n');
   return 'Hello ZUNIA! New order '+o.no+'\n'+lines+'\nPrice on request\nPayment: Cash on Delivery\nName: '+o.name+'\nPhone: '+o.phone+'\nCity: '+o.city+'\nAddress: '+o.address;
 }
-/* LOYALTY (best-effort order record): ONE fire-and-forget POST per order
-   carrying all bag lines, so the admin sees every bag of a multi-bag order.
-   Never awaited, never blocks the WhatsApp flow: 3s timeout, every failure
-   swallowed. If the backend does not exist yet, the order still goes through
-   on WhatsApp exactly as before. */
-function recordOrder(o){
-  try{
-    const ctl=new AbortController();
-    const t=setTimeout(function(){ ctl.abort(); },3000);
-    const done=function(){ clearTimeout(t); };
-    fetch('/api/orders',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({order_number:o.no, customer_name:o.name, phone:o.phone, city:o.city, address:o.address, lines:o.lines.map(function(l){ return {bag_code:l.code, bag_name:l.name}; })}),
-      signal:ctl.signal
-    }).then(done,done);
-  }catch(_){}
-}
 coForm.addEventListener('submit',e=>{
   e.preventDefault();
   if (cart.size===0) return;
@@ -2161,11 +2139,10 @@ coForm.addEventListener('submit',e=>{
     return;
   }
   const no='ZN-'+String(Math.floor(100000+Math.random()*900000));
-  const lines=[]; cart.forEach((line,idx)=>{ const b=BAGS[idx]; lines.push({name:b.name,qty:line.qty,code:b.code}); });
+  const lines=[]; cart.forEach((line,idx)=>{ const b=BAGS[idx]; lines.push({name:b.name,qty:line.qty}); });
   lastOrder={no, lines,
     name:FIELDS.name.el.value.trim(), phone:FIELDS.phone.el.value.trim(),
     city:FIELDS.city.el.value.trim(), address:FIELDS.address.el.value.trim()};
-  recordOrder(lastOrder); /* LOYALTY: fire-and-forget — never awaited, never blocks WhatsApp */
   orderPlacedAt=Date.now(); /* P2-5 (A2): arms the double-click guard on "Continue shopping" */
   showConfirmation();
   resetBag();
