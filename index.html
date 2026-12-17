@@ -806,38 +806,6 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .col-bag:focus-within{outline:none}
 .col-hit:focus-visible{outline:2px solid #B08D57;outline-offset:2px}
 
-/* ============ SHARE BUTTONS (bughunt3 #11) ============
-   Hero share is a white circle like the wishlist heart; rail share mirrors
-   the rail heart on the opposite corner; Saved-row share is a small round
-   button under the row heart. All are plain wa.me text links (no attach). */
-.shareBtn{
-  --as:calc(46*var(--u));
-  position:relative;isolation:isolate;
-  width:max(44px,var(--as));height:max(44px,var(--as));
-  margin:calc((var(--as) - max(44px,var(--as)))/2);
-  border-radius:50%;flex:none;text-decoration:none;
-  display:flex;align-items:center;justify-content:center;
-  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
-}
-.shareBtn::before{
-  content:'';position:absolute;inset:0;margin:auto;z-index:-1;
-  width:var(--as);height:var(--as);border-radius:50%;background:#fff;
-  box-shadow:0 calc(3*var(--u)) calc(10*var(--u)) color-mix(in srgb,var(--sh) 14%,transparent);
-}
-.shareBtn:hover{transform:scale(1.1)}
-.shareBtn svg{width:calc(.52*var(--as));height:calc(.52*var(--as));color:var(--keyInk);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.col-share{
-  position:absolute;right:calc(6*var(--u));top:calc(14*var(--u));z-index:2;
-  width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  background:rgba(249,242,233,.88);border:1px solid #E6D9D2;color:#3E3A3C;text-decoration:none;
-}
-.col-share svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sv-share{
-  width:44px;height:44px;flex:none;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;color:var(--sub);text-decoration:none;
-}
-.sv-share svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-
 </style>
 </head>
 <body>
@@ -852,7 +820,6 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.5 9C20.5 15 12 20 12 20Z"/></symbol>
   <symbol id="ic-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.8H8a1.8 1.8 0 0 1-1.8-1.8L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></g></symbol>
   <symbol id="ic-wa" viewBox="0 0 24 24"><path d="M12 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4Zm-3.6 4.6c-.2 0-.5.1-.7.4-.3.4-.2 1.3.5 2.4.7 1 1.6 1.8 2.3 2.3.6.4 1.2.6 1.7.6.6 0 1-.3 1.2-.7.2-.3.5-.8.7-1.1.1-.3 0-.5-.2-.7l-1.1-.7c-.2-.1-.4 0-.6.2l-.4.5c-.1.2-.3.2-.5.1-.5-.3-1.1-.9-1.5-1.5-.2-.3-.1-.4.1-.6l.5-.4c.2-.2.3-.4.2-.6-.1-.3-.3-.9-.4-1.2-.2-.4-.3-.6-.8-.6Z" fill="currentColor"/></symbol>
-  <symbol id="ic-share" viewBox="0 0 24 24"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
 <div class="sr-only" id="liveRegion" aria-live="polite" aria-atomic="true">Blush Pink Handbag, 01 of 11</div>
@@ -945,8 +912,6 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
       <button type="button" id="qtyInc" aria-label="Increase quantity">+</button>
     </div>
     <button class="addBtn" id="addBtn" type="button">ADD TO BAG</button>
-    <!-- BUGHUNT3 #11: per-bag WhatsApp share (href is set per bag by syncBuyBar) -->
-    <a class="shareBtn" id="shareBtn" href="https://wa.me/?text=Blush%20Pink%20Handbag%20(ZUNIA-02)%20%E2%80%94%20Price%20on%20request%0APhoto%3A%20https%3A%2F%2Fzunia-drift.vercel.app%2Fimages%2Fpr8-hires.webp%0AShop%3A%20https%3A%2F%2Fzunia-drift.vercel.app%2F" target="_blank" rel="noopener" aria-label="Share Blush Pink Handbag on WhatsApp"><svg><use href="#ic-share"/></svg></a>
   </div>
 
 </div>
@@ -1363,10 +1328,6 @@ function syncBuyBar(){
   /* Saved Bags panel open: re-render its rows so a change made anywhere
      (panel heart, rail heart, hero heart) shows immediately */
   if (typeof savedOpen!=='undefined' && savedOpen) renderSaved();
-  /* BUGHUNT3 #11: the hero share link follows the current bag */
-  const sh=$('shareBtn');
-  sh.href=shareHref(current);
-  sh.setAttribute('aria-label','Share '+BAGS[current].name+' on WhatsApp');
 }
 function toggleWishlist(srcEl){
   userInteract();
@@ -1377,7 +1338,7 @@ function toggleWishlist(srcEl){
   if (!wasSaved) heartBurst(srcEl||wishBtn); /* BUGHUNT3 #7: burst only on save, not on unsave */
 }
 
-/* ================= BUGHUNT3 #7 HEART BURST + #8 TOAST + #10 HEART POP + #11 SHARE ================= */
+/* ================= BUGHUNT3 #7 HEART BURST + #8 TOAST + #10 HEART POP ================= */
 const HEART_PATH='M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.5 9C20.5 15 12 20 12 20Z';
 /* #7: a small burst of hearts animates out from the saved heart, plus a
    gentle bounce on the heart itself. pointer-events:none on the burst so it
@@ -1426,15 +1387,6 @@ function hideAddedToast(){
   setTimeout(()=>{ if (!$('bagToast').classList.contains('show')) $('bagToast').hidden=true; },280);
 }
 $('bagToastView').addEventListener('click',()=>{ hideAddedToast(); openCheckout(); });
-/* #11: WhatsApp share link (text only, no file attach): bag name + code +
-   "Price on request" + the bag's absolute photo URL + the site link.
-   wa.me/?text= opens WhatsApp so the user picks who to send it to. */
-const SITE_URL='https://zunia-drift.vercel.app/';
-function shareHref(idx){
-  const b=BAGS[idx];
-  const text=b.name+' ('+b.code+') — Price on request\nPhoto: '+SITE_URL+'images/'+b.file+'-hires.webp\nShop: '+SITE_URL;
-  return 'https://wa.me/?text='+encodeURIComponent(text);
-}
 /* #10: double-click / double-tap on the hero bag toggles the wishlist for
    the current bag, with a big heart pop. Single taps do nothing extra;
    wheel, drag and buy-bar controls sit outside #bagWrap and are unaffected. */
@@ -1811,15 +1763,6 @@ function buildCollection(){
     fav.innerHTML='<svg><use href="#ic-heart"/></svg>';
     fav.addEventListener('click', e=>{ e.stopPropagation(); toggleFav(idx, fav); });
     lift.appendChild(fav);
-    /* BUGHUNT3 #11: per-bag WhatsApp share (top-right, mirroring the heart).
-       A plain link, not a button — it navigates on its own and never triggers
-       the card's click-to-open-the-ring (.col-hit is a sibling). */
-    const share=document.createElement('a');
-    share.className='col-share'; share.href=shareHref(idx);
-    share.target='_blank'; share.rel='noopener';
-    share.setAttribute('aria-label','Share '+bag.name+' on WhatsApp');
-    share.innerHTML='<svg><use href="#ic-share"/></svg>';
-    lift.appendChild(share);
     const hit=document.createElement('button');
     hit.type='button'; hit.className='col-hit';
     hit.style.setProperty('--ar', bag.ar);
@@ -2206,8 +2149,7 @@ function renderSaved(){
       +'<div class="co-thumb"><div class="fit" style="--ar:'+bag.ar+'"><picture><source type="image/avif" srcset="images/'+bag.file+'-320.avif"><source type="image/webp" srcset="images/'+bag.file+'-320.webp"><img alt="'+bag.name+'" src="images/'+bag.file+'-320.webp" loading="lazy" decoding="async"></picture></div></div>'
       +'<div class="co-info"><div class="co-model">'+bag.name+'</div><div class="co-cw">'+bag.code+'</div>'
       +'<button type="button" class="sv-order" data-act="order">Order</button></div>'
-      +'<div class="co-lineRight"><button type="button" class="sv-unsave" data-act="unsave" aria-label="Remove '+bag.name+' from saved bags" aria-pressed="true"><svg><use href="#ic-heart"/></svg></button>'
-      +'<a class="sv-share" href="'+shareHref(idx)+'" target="_blank" rel="noopener" aria-label="Share '+bag.name+' on WhatsApp"><svg><use href="#ic-share"/></svg></a></div>'
+      +'<div class="co-lineRight"><button type="button" class="sv-unsave" data-act="unsave" aria-label="Remove '+bag.name+' from saved bags" aria-pressed="true"><svg><use href="#ic-heart"/></svg></button></div>'
       +'</div>';
   }).join('');
 }
@@ -2253,7 +2195,6 @@ function orderSaved(idx){
 svItems.addEventListener('click', e=>{
   const row=e.target.closest('.sv-row'); if (!row) return;
   const idx=+row.dataset.idx;
-  if (e.target.closest('.sv-share')) return; /* BUGHUNT3 #11: share link navigates on its own — don't jump the wheel */
   const btn=e.target.closest('button[data-act]');
   if (btn && btn.dataset.act==='unsave'){
     userInteract();
