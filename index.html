@@ -270,50 +270,6 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
    the button box grows to 44px (symmetric negative margin keeps its layout
    footprint), the circle + shadow live on ::before at the old size, and the
    heart is sized off --as so it does not grow with the box. */
-.wishBtn{
-  --as:calc(46*var(--u));
-  position:relative;isolation:isolate;
-  width:max(44px,var(--as));height:max(44px,var(--as));
-  margin:calc((var(--as) - max(44px,var(--as)))/2);
-  border-radius:50%;flex:none;
-  display:flex;align-items:center;justify-content:center;
-  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
-}
-.wishBtn::before{
-  content:'';position:absolute;inset:0;margin:auto;z-index:-1;
-  width:var(--as);height:var(--as);border-radius:50%;background:#fff;
-  box-shadow:0 calc(3*var(--u)) calc(10*var(--u)) color-mix(in srgb,var(--sh) 14%,transparent);
-}
-.wishBtn:hover{transform:scale(1.1)}
-.wishBtn svg{width:calc(.52*var(--as));height:calc(.52*var(--as));color:var(--keyInk);fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-.wishBtn.active svg{fill:var(--burnt);stroke:var(--burnt)}
-.qty{
-  display:flex;align-items:center;gap:calc(10*var(--u));flex:none;
-  height:calc(46*var(--u));padding:0 calc(8*var(--u));border-radius:calc(23*var(--u));background:#fff;
-  box-shadow:0 calc(3*var(--u)) calc(10*var(--u)) color-mix(in srgb,var(--sh) 14%,transparent);
-}
-.qty button{
-  --as:calc(30*var(--u));
-  position:relative;isolation:isolate;
-  width:max(44px,var(--as));height:max(44px,var(--as));
-  margin:calc((var(--as) - max(44px,var(--as)))/2);
-  border-radius:50%;color:var(--gold);
-  font-weight:900;font-size:calc(17*var(--u));line-height:1;display:flex;align-items:center;justify-content:center;
-}
-/* P2-4 (bug-hunt fix): visible 30u disc on ::before; the button box is 44px.
-   No box-shadow on this control, but ::before keeps the disc pixel-identical
-   (background-clip would shift it by the padding). z-index:-1 + isolate keeps
-   the +/- glyph above the disc. */
-.qty button::before{
-  content:'';position:absolute;inset:0;margin:auto;z-index:-1;
-  width:var(--as);height:var(--as);border-radius:50%;background:var(--esp);
-}
-.qty .qv{font-weight:800;font-size:calc(17*var(--u));min-width:calc(18*var(--u));text-align:center;color:var(--keyInk)}
-/* P2-5 (bug-hunt fix): hit height >=44px at any --u (41.7px at 390, 30.4px
-   at 320) while the visible pill stays 46u tall — the background + shadow
-   move to ::before at the old size (a taller button would visibly fatten
-   the pill), the symmetric negative margin keeps the layout footprint, and
-   the label stays centred on the same centre line. */
 .addBtn{
   position:relative;isolation:isolate;
   flex:none;height:calc(46*var(--u));min-height:44px;
@@ -903,14 +859,8 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
     Our flagship — made for every day, made to be noticed.
   </div>
 
-  <!-- 8. BUY BAR (only Wishlist / Add to bag set — the duplicate right-side buttons are gone) -->
+  <!-- 8. BUY BAR (ADD TO BAG only) -->
   <div class="buybar br px" style="--x:1388;--y:836" data-d="6">
-    <button class="wishBtn" id="wishBtn" aria-label="Add to wishlist" aria-pressed="false"><svg><use href="#ic-heart"/></svg></button>
-    <div class="qty">
-      <button type="button" id="qtyDec" aria-label="Decrease quantity">−</button>
-      <span class="qv" id="qtyVal">1</span>
-      <button type="button" id="qtyInc" aria-label="Increase quantity">+</button>
-    </div>
     <button class="addBtn" id="addBtn" type="button">ADD TO BAG</button>
   </div>
 
@@ -1117,8 +1067,7 @@ const root=document.documentElement, stage=$('stage'), giant=$('giant'), shadowE
   descEl=$('desc'),
   burger=$('burger'), menuEl=$('menu'),
   colRail=$('colRail'), colRailTrack=$('colRailTrack'), colRailSvg=$('colRailSvg'), colProgThumb=$('colProgThumb'),
-  savedBtn=$('savedBtn'), savedCountEl=$('savedCount'),
-  wishBtn=$('wishBtn'), qtyVal=$('qtyVal');
+  savedBtn=$('savedBtn'), savedCountEl=$('savedCount');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (reducedMotion) document.body.classList.add('rm');
 const mobileMQ=matchMedia('(max-width:820px), (max-aspect-ratio:1/1)');
@@ -1299,7 +1248,7 @@ const wishlist=new Set();
    it. Persist the saved bag indices in localStorage under a Drift-specific
    key (NOT the landing site's zunia:favs:v1 — different site, different
    shape) and restore them at boot, before the first syncBuyBar() renders
-   the hero heart / rail hearts / header badge. Storage failures (private
+   the rail hearts / header badge. Storage failures (private
    mode, disabled cookies) degrade silently to in-memory behaviour. */
 const WISH_KEY='zunia-drift:wishlist:v1';
 function saveWishlist(){
@@ -1315,10 +1264,6 @@ function saveWishlist(){
   }catch(e){}
 })();
 function syncBuyBar(){
-  qtyVal.textContent=qty;
-  wishBtn.classList.toggle('active', wishlist.has(current));
-  wishBtn.setAttribute('aria-pressed', wishlist.has(current)?'true':'false');
-  wishBtn.setAttribute('aria-label', (wishlist.has(current)?'Remove from wishlist: ':'Add to wishlist: ')+BAGS[current].name);
   /* header "Saved bags" heart mirrors the same wishlist state (count badge
      like the main site's zh-saved-count; filled while anything is saved) */
   const n=wishlist.size;
@@ -1326,7 +1271,7 @@ function syncBuyBar(){
   savedBtn.classList.toggle('has-saved', n>0);
   savedBtn.setAttribute('aria-label', n>0?('Saved bags ('+n+')'):'Saved bags');
   /* Saved Bags panel open: re-render its rows so a change made anywhere
-     (panel heart, rail heart, hero heart) shows immediately */
+     (panel heart, rail heart) shows immediately */
   if (typeof savedOpen!=='undefined' && savedOpen) renderSaved();
 }
 function toggleWishlist(srcEl){
@@ -1335,7 +1280,7 @@ function toggleWishlist(srcEl){
   if (wasSaved) wishlist.delete(current); else wishlist.add(current);
   saveWishlist(); /* P2-1 */
   syncBuyBar(); syncColFav();
-  if (!wasSaved) heartBurst(srcEl||wishBtn); /* BUGHUNT3 #7: burst only on save, not on unsave */
+  if (!wasSaved) heartBurst(srcEl); /* BUGHUNT3 #7: burst only on save, not on unsave */
 }
 
 /* ================= BUGHUNT3 #7 HEART BURST + #8 TOAST + #10 HEART POP ================= */
@@ -1547,9 +1492,6 @@ $('prevBtn').addEventListener('click',()=>{ userInteract(); go(current-1); });
 $('nextBtn').addEventListener('click',()=>{ userInteract(); go(current+1); });
 $('addBtn').addEventListener('click',()=>{ addToBag(); });
 $('stickyAddBtn').addEventListener('click',()=>{ addToBag(); }); /* #3: sticky CTA bar (≤900px) adds the same bag */
-$('wishBtn').addEventListener('click',()=>toggleWishlist(wishBtn));
-$('qtyDec').addEventListener('click',()=>{ qty=Math.max(1,qty-1); syncBuyBar(); });
-$('qtyInc').addEventListener('click',()=>{ qty=Math.min(9,qty+1); syncBuyBar(); });
 addEventListener('keydown',e=>{
   const tg=(e.target&&e.target.tagName)||'';
   if (tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA'){
@@ -1569,7 +1511,7 @@ addEventListener('keydown',e=>{
   if (e.key==='ArrowRight'){ userInteract(); go(current+1); }
   else if (e.key==='ArrowLeft'){ userInteract(); go(current-1); }
   else if (e.key==='b'||e.key==='B'){ addToBag(); }
-  else if (e.key==='y'||e.key==='Y'){ toggleWishlist(wishBtn); }
+  else if (e.key==='y'||e.key==='Y'){ toggleWishlist(); }
   else if (e.key===' '){ /* P2-5: Space steps the wheel forward — but ONLY with body focus, so it still activates a focused button and never types in a field */
     if (e.target===document.body||e.target===document.documentElement){ e.preventDefault(); userInteract(); go((current+1)%BAGS.length); }
   }
