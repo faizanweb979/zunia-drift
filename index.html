@@ -560,6 +560,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   white-space:nowrap;text-transform:uppercase;pointer-events:none;z-index:2;
 }
 .col-grouplabel[hidden]{display:none}
+.col-grouplabel{display:none} /* 17 Dec: 5 category filters — labels would show the wrong group for GG/PE/Dior views */
 .col-bag{position:absolute;left:0;top:0;width:calc(210*var(--u));transform:translateX(-50%);z-index:1}
 .col-bag[hidden]{display:none}
 .col-bag.col-sel{z-index:4}
@@ -797,9 +798,12 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 
   <!-- HEADER MENU -->
   <nav class="menu" id="menu" aria-label="Site menu" hidden>
-    <button type="button" id="menuCollection"><span class="mName">Our Collection</span><span class="mSub">25 styles — totes &amp; handbags</span></button>
+    <button type="button" id="menuCollection"><span class="mName">Our Collection</span><span class="mSub">27 styles — 5 categories</span></button>
     <button type="button" id="menuTotes"><span class="mName">Totes</span><span class="mSub">14 styles — embroidered totes</span></button>
-    <button type="button" id="menuHandbags"><span class="mName">Handbags</span><span class="mSub">13 styles — structured handbags</span></button>
+    <button type="button" id="menuHandbags"><span class="mName">Handbags</span><span class="mSub">11 styles — structured handbags</span></button>
+    <button type="button" id="menuGG"><span class="mName">Quilted Marble</span><span class="mSub">7 colours</span></button>
+    <button type="button" id="menuPE"><span class="mName">Perry Ellis</span><span class="mSub">3 colours</span></button>
+    <button type="button" id="menuDior"><span class="mName">Dior Tote</span><span class="mSub">5 colours</span></button>
     <button type="button" id="menuHome"><span class="mName">Home</span><span class="mSub">Back to the wheel</span></button>
   </nav>
 
@@ -878,8 +882,11 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   <div class="col-inner">
     <h2 class="col-headline">Our Collection</h2>
     <div class="col-catbtns" role="group" aria-label="Filter by category">
-      <button type="button" class="col-catbtn" data-cat="totes" aria-pressed="false"><span class="col-catbtn-full">Shop Totes &mdash; 14 styles</span><span class="col-catbtn-short">Totes &mdash; 14</span></button>
+      <button type="button" class="col-catbtn" data-cat="totes" aria-pressed="true"><span class="col-catbtn-full">Shop Totes &mdash; 14 styles</span><span class="col-catbtn-short">Totes &mdash; 14</span></button>
       <button type="button" class="col-catbtn" data-cat="handbags" aria-pressed="false"><span class="col-catbtn-full">Shop Handbags &mdash; 11 styles</span><span class="col-catbtn-short">Handbags &mdash; 11</span></button>
+      <button type="button" class="col-catbtn" data-cat="gg" aria-pressed="false"><span class="col-catbtn-full">Quilted Marble &mdash; 7 colours</span><span class="col-catbtn-short">Quilted Marble &mdash; 7</span></button>
+      <button type="button" class="col-catbtn" data-cat="pe" aria-pressed="false"><span class="col-catbtn-full">Perry Ellis &mdash; 3 colours</span><span class="col-catbtn-short">Perry Ellis &mdash; 3</span></button>
+      <button type="button" class="col-catbtn" data-cat="dior" aria-pressed="false"><span class="col-catbtn-full">Dior Tote &mdash; 5 colours</span><span class="col-catbtn-short">Dior &mdash; 5</span></button>
     </div>
     <div class="col-railzone" id="colRail" tabindex="0" role="region" aria-label="Collection rail — scroll sideways to browse the bags">
       <div class="col-railtrack" id="colRailTrack">
@@ -1631,12 +1638,16 @@ burger.addEventListener('click', ()=>{ userInteract(); setMenu(!menuOpen); });
 $('menuCollection').addEventListener('click', ()=>{ setMenu(false); navToCollection('all'); });
 $('menuTotes').addEventListener('click', ()=>{ setMenu(false); navToCollection('totes'); });
 $('menuHandbags').addEventListener('click', ()=>{ setMenu(false); navToCollection('handbags'); });
+$('menuGG').addEventListener('click', ()=>{ setMenu(false); navToCollection('gg'); });
+$('menuPE').addEventListener('click', ()=>{ setMenu(false); navToCollection('pe'); });
+$('menuDior').addEventListener('click', ()=>{ setMenu(false); navToCollection('dior'); });
 $('menuHome').addEventListener('click', ()=>{ setMenu(false); scrollToTop(); });
 /* header nav (desktop) + burger-menu links: same destinations as the main
    site's header links — The Collection shows all, Totes/Handbags filter */
 function navToCollection(cat){
   ensureCollection();
-  setColFilter(cat, false);
+  if (cat==='all') cat='totes'; /* no mixed 'all' rail any more — The Collection opens the default Totes view */
+  setColFilter(cat);
   document.querySelectorAll('.hdrNav a').forEach(a=>a.classList.toggle('on', a.dataset.nav===cat));
   scrollToCollection();
 }
@@ -1656,7 +1667,7 @@ document.addEventListener('click', e=>{
 
 /* ================= OUR COLLECTION (hanging rail below the hero) ================= */
 const isTote=b=>b.name.endsWith('Tote');
-let colFilter='all', colBuilt=false;
+let colFilter='totes', colBuilt=false; /* 17 Dec: default view is Totes; one category at a time, no mixed 'all' rail */
 /* Rail order (the main site's rail order): all 7 totes first in code order,
    then the 4 handbags in code order — derived from the BAGS array, never
    retyped. Wheel order (flagship first) is untouched. */
@@ -1672,11 +1683,16 @@ const CATS={
   gg:{slug:'gg',page:'cat-gg.html',num:'19',code:'ZUNIA-19',name:'Quilted Marble Bag',file:'cat-gg-group',png:true,ar:1194/528,avg:'#826862',colour:'Multicolour',tote:false,cat:'Quilted marble · Everyday collection',catShort:'QUILTED MARBLE · 7 COLOURS'},
   pe:{slug:'pe',page:'cat-pe.html',num:'20',code:'ZUNIA-20',name:'Perry Ellis Shoulder',file:'cat-pe-group',png:true,ar:1312/447,avg:'#a68f6f',colour:'Multicolour',tote:false,cat:'Shoulder bag · Everyday collection',catShort:'PERRY ELLIS · 7 COLOURS'}
 };
-const RAIL_ITEMS=[...RAIL_ORDER.map(idx=>({idx})), {cat:'dior'}]; /* GG/PE rail cards removed 17 Dec per Faizan (group shots) — their pages cat-gg/pe.html still live */
+/* Rail items: the 24 wheel bags + the Dior category card, then one rail card
+   per category colour (GG 7, PE 3, Dior 5). Wide overview shots (PE All
+   colours) stay off the rail — they render small in portrait slots. */
+const RAIL_COLOURS=CAT_COLOURS.filter(c=>!c.wide);
+const RAIL_ITEMS=[...RAIL_ORDER.map(idx=>({idx})), {cat:'dior'}, ...RAIL_COLOURS.map((c,i)=>({colour:i}))];
 function railItemData(it){
-  if (it.cat){ const c=CATS[it.cat]; return {key:'c'+it.cat, cat:it.cat, page:c.page, code:c.code, name:c.name, num:c.num, file:c.file, png:true, ar:c.ar, tote:c.tote}; }
+  if (it.cat){ const c=CATS[it.cat]; return {key:'c'+it.cat, cat:it.cat, page:c.page, code:c.code, name:c.name, num:c.num, file:c.file, png:true, ar:c.ar, tote:c.tote, filter:'totes', sub:c.num+' / '+c.code}; }
+  if (it.colour!==undefined){ const c=RAIL_COLOURS[it.colour]; const slug=Object.keys(CATS).find(s2=>CATS[s2].code===c.code); return {key:'cl'+it.colour, colour:it.colour, page:'cat-'+slug+'.html', code:c.code, name:c.name, num:c.num, file:c.file, png:true, ar:c.ar, tote:isTote(c), filter:slug, sub:c.colour, itemKey:itemKey(c)}; }
   const b=BAGS[it.idx];
-  return {key:'b'+it.idx, idx:it.idx, code:b.code, name:b.name, num:b.num, file:b.file, png:!!b.png, ar:b.ar, tote:isTote(b), single:!!b.single, itemKey:itemKey(b)};
+  return {key:'b'+it.idx, idx:it.idx, code:b.code, name:b.name, num:b.num, file:b.file, png:!!b.png, ar:b.ar, tote:isTote(b), single:!!b.single, itemKey:itemKey(b), filter:isTote(b)?'totes':'handbags', sub:b.num+' / '+b.code};
 }
 /* rail geometry in u units (desktop / mobile); each bag hangs at railY(x) on
    the sagging cord, its hook ring sitting on the line */
@@ -1686,10 +1702,7 @@ const railGeom=()=>isMobile()
 const colLabelTotes=$('colLabelTotes'), colLabelHandbags=$('colLabelHandbags');
 let colLabelAnchors={totes:null, handbags:null}; /* group-label anchor x, in u units */
 function colVisibleIdx(){
-  return RAIL_ITEMS.map(railItemData).filter(d=>{
-    if (colFilter==='all') return true;
-    return colFilter==='totes'?d.tote:!d.tote;
-  });
+  return RAIL_ITEMS.map(railItemData).filter(d=>d.filter===colFilter);
 }
 function railYc(x, Wc, g){
   const t=(x-Wc/2)/(Wc/2);
@@ -1801,7 +1814,7 @@ function buildCollection(){
     const sh=document.createElement('div'); sh.className='col-bagshadow'; lift.appendChild(sh);
     const nm=document.createElement('div'); nm.className='col-bagname';
     const nn=document.createElement('span'); nn.className='col-bagname-n'; nn.textContent=bag.name; nm.appendChild(nn);
-    const nc=document.createElement('span'); nc.className='col-bagname-c'; nc.textContent=bag.num+' / '+bag.code; nm.appendChild(nc);
+    const nc=document.createElement('span'); nc.className='col-bagname-c'; nc.textContent=d.sub; nm.appendChild(nc);
     lift.appendChild(nm);
     if (!d.cat){
     const fav=document.createElement('button');
@@ -1818,6 +1831,9 @@ function buildCollection(){
     if (d.cat){
       hit.setAttribute('aria-label', d.name+', '+d.code+' — open the '+d.name+' page');
       hit.addEventListener('click', ()=>{ userInteract(); location.href=d.page; });
+    } else if (d.colour!==undefined){
+      hit.setAttribute('aria-label', d.name+', '+d.sub+' — open the '+d.name+' page');
+      hit.addEventListener('click', ()=>{ userInteract(); location.href=d.page+'?bag='+encodeURIComponent(d.itemKey); });
     } else {
       hit.setAttribute('aria-label', d.name+', '+d.code+' — select in the wheel');
       hit.addEventListener('click', ()=>{ userInteract(); go(d.idx); scrollToTop(); if (d.single) showToast(COLOURS_MSG); });
@@ -1856,17 +1872,20 @@ function updateColProgress(){
   colProgThumb.style.width=w+'%';
   colProgThumb.style.left=(colRail.scrollLeft/max*(100-w))+'%';
 }
-function setColFilter(cat, toggle){
+function setColFilter(cat){
   ensureCollection();
-  if (toggle && colFilter===cat) cat='all';
+  /* the entrance drop (col-in) replays with its full build-time stagger
+     whenever a hidden card is shown again — up to 2.3s of empty rail after
+     a filter switch. Strip it on the first switch: cards then appear at once. */
+  colRailTrack.querySelectorAll('.col-bag.col-in').forEach(c=>c.classList.remove('col-in'));
   colFilter=cat;
   document.querySelectorAll('.col-catbtn').forEach(b=>b.setAttribute('aria-pressed', String(colFilter===b.dataset.cat)));
   layoutRail();
   colRail.scrollTo({left:0, behavior: reducedMotion?'auto':'smooth'});
   updateColProgress();
 }
-document.querySelectorAll('.col-catbtn').forEach(b=>b.addEventListener('click', ()=>setColFilter(b.dataset.cat, true)));
-$('colShopLink').addEventListener('click', ()=>{ ensureCollection(); setColFilter('all', false); colRail.scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'nearest'}); });
+document.querySelectorAll('.col-catbtn').forEach(b=>b.addEventListener('click', ()=>setColFilter(b.dataset.cat)));
+$('colShopLink').addEventListener('click', ()=>{ ensureCollection(); setColFilter('totes'); colRail.scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'nearest'}); });
 colRail.addEventListener('scroll', ()=>{ updateColProgress(); positionColLabels(); }, {passive:true});
 /* vertical wheel over the rail scrolls the rail sideways (like the main site);
    at either end the page scrolls instead */
