@@ -1,1 +1,0 @@
-{"dependencies":{"@supabase/supabase-js":"^2.120.1","bcryptjs":"^3.0.3"},"description":"ZUNIA loyalty points API — Vercel Serverless Functions (CommonJS).","engines":{"node":">=18"},"name":"zunia-loyalty-api","private":true,"version":"1.0.0"}
