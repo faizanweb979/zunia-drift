@@ -770,6 +770,12 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .col-bag:focus-within{outline:none}
 .col-hit:focus-visible{outline:2px solid #B08D57;outline-offset:2px}
 
+/* CAT PAGE — rail only (18 Dec fix): the hero stage is gone, so the header
+   (absolute inside the old stage) goes back into normal flow, its mobile
+   negative margins (which bled past the stage padding) are reset, and the
+   collection's top padding is tightened so the rail sits near the top. */
+.hdrBar{position:relative;top:auto;margin:0}
+.collection{padding-top:calc(28*var(--u))}
 </style>
 </head>
 <body>
@@ -787,10 +793,9 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 </defs></svg>
 
 <div class="sr-only" id="liveRegion" aria-live="polite" aria-atomic="true">Perry Ellis Shoulder, 01 of 4</div>
-<div class="stage pre" id="stage">
   <!-- 1. HEADER BAR (white, like the main site): lockup + nav + saved heart + Bag + burger -->
   <header class="hdrBar" id="hdrBar">
-    <a class="brand" href="#stage" aria-label="ZUNIA — back to the top">
+    <a class="brand" href="#hdrBar" aria-label="ZUNIA — back to the top">
       <img src="images/zunia-lockup.jpg" alt="ZUNIA — Style Your Everyday" width="480" height="168">
     </a>
     <nav class="hdrNav" aria-label="Sections">
@@ -808,75 +813,9 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
     <button type="button" id="menuCollection"><span class="mName">Perry Ellis Shoulder</span><span class="mSub">Perry Ellis Shoulder — 7 colours</span></button>
     <button type="button" id="menuTotes" hidden><span class="mName">Totes</span><span class="mSub">14 styles — embroidered totes</span></button>
     <button type="button" id="menuHandbags" hidden><span class="mName">Handbags</span><span class="mSub">13 styles — structured handbags</span></button>
-    <button type="button" id="menuHome"><span class="mName">Home</span><span class="mSub">Back to the wheel</span></button>
   </nav>
 
-  <!-- 2. PRODUCT PANEL -->
-  <div class="prod tr px" style="--x:1388;--y:96" data-d="8">
-    <div class="handbagsLabel" id="handbagsLabel">HANDBAGS</div>
-    <div class="plist">
-      <div class="headRow">
-        <div class="hexWrap">
-          <svg class="hx"><use href="#hexS"/></svg>
-          <div class="hxTxt"><span class="mask"><span class="slideTxt" id="modelNum">02</span></span></div>
-        </div>
-        <div class="headTxt">
-          <div class="modelName"><span class="mask"><span class="slideTxt" id="modelName">Blush Pink Handbag</span></span></div>
-          <div class="modelSub"><span class="mask"><span class="slideTxt" id="colourway">STRUCTURED · EVERYDAY</span></span></div>
-        </div>
-      </div>
-      <div class="featList">
-        <div class="featRow">
-          <div class="hexWrap"><svg class="hx"><use href="#hexS"/></svg><svg class="ic"><use href="#ic-leaf"/></svg></div>
-          <div class="featTxt"><div class="featTitle"><span class="mask"><span class="slideTxt" id="featT0">Structured silhouette</span></span></div><div class="featSub"><span class="mask"><span class="slideTxt" id="featS0">SIGNATURE</span></span></div></div>
-        </div>
-        <div class="featRow">
-          <div class="hexWrap"><svg class="hx"><use href="#hexS"/></svg><svg class="ic"><use href="#ic-cloud"/></svg></div>
-          <div class="featTxt"><div class="featTitle"><span class="mask"><span class="slideTxt" id="featT1">Soft-touch finish</span></span></div><div class="featSub"><span class="mask"><span class="slideTxt" id="featS1">PREMIUM</span></span></div></div>
-        </div>
-        <div class="featRow">
-          <div class="hexWrap"><svg class="hx"><use href="#hexS"/></svg><svg class="ic"><use href="#ic-dots"/></svg></div>
-          <div class="featTxt"><div class="featTitle"><span class="mask"><span class="slideTxt" id="featT2">Everyday essential</span></span></div><div class="featSub"><span class="mask"><span class="slideTxt" id="featS2">VERSATILE</span></span></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- HERO: giant name (above the bag, never overlapping) + shadow + bag -->
-  <div class="hero">
-    <div class="giant c px" style="--x:650;--y:220" data-d="14" id="giant"></div>
-    <div class="shadow c" style="--x:695;--y:750" id="shadow"></div>
-    <div class="bagWrap c" style="--x:695;--y:554" id="bagWrap">
-      <div class="bagFloat" id="bagFloat"></div>
-    </div>
-  </div>
-
-  <!-- 6. SELECTOR -->
-  <div class="sel c px" style="--x:695;--y:806" data-d="5">
-    <button class="arrow" id="prevBtn" aria-label="Previous bag"><svg><use href="#ic-chev-l"/></svg></button>
-    <div class="rail" id="rail">
-      <div class="pill" id="pill"><div class="glyph"></div><div class="pillLabel">Select</div></div>
-      <div class="track" id="track"></div>
-    </div>
-    <button class="arrow" id="nextBtn" aria-label="Next bag"><svg><use href="#ic-chev-r"/></svg></button>
-  </div>
-
-  <!-- 7. DESCRIPTION -->
-  <div class="desc bl px" style="--x:56;--y:762" data-d="6" id="desc">
-    Soft blush leather with a structured silhouette.<br>
-    Our flagship — made for every day, made to be noticed.
-  </div>
-
-  <!-- 8. BUY BAR (ADD TO BAG only) -->
-  <div class="buybar br px" style="--x:1388;--y:836" data-d="6">
-    <button class="addBtn" id="addBtn" type="button">ADD TO BAG</button>
-  </div>
-
-</div>
-
-<!-- STICKY CTA (#3): fixed ADD TO BAG bar on ≤900px — the in-flow buy bar
-     sits below the fold at 390×844 / 320×640 -->
-<div class="stickyCta" id="stickyCta"><button type="button" id="stickyAddBtn">ADD TO BAG</button></div>
 
 <!-- BUGHUNT3 #8: "Added ✓" toast — filled by JS on every add to bag -->
 <div class="bagToast" id="bagToast" role="status" hidden><span id="bagToastMsg"></span><button type="button" id="bagToastView">View Bag</button></div>
@@ -1156,6 +1095,12 @@ const root=document.documentElement, stage=$('stage'), giant=$('giant'), shadowE
   descEl=$('desc'),
   burger=$('burger'), menuEl=$('menu'),
   savedBtn=$('savedBtn'), savedCountEl=$('savedCount');
+/* CAT PAGE — rail only (18 Dec): the hero stage (wheel, giant, panel,
+   selector, buy bar) is gone from this page, so HAS_WHEEL is false and
+   every wheel-only entry point below is a no-op — nothing throws on the
+   missing hero elements. Rail, cart, drawers and menu are untouched. */
+const HAS_WHEEL=!!($('giant')&&$('bagWrap'));
+
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (reducedMotion) document.body.classList.add('rm');
 const mobileMQ=matchMedia('(max-width:820px), (max-aspect-ratio:1/1)');
@@ -1175,7 +1120,7 @@ function setTheme(i){
      per-bag — "TOTES" on the 7 totes, "HANDBAGS" on the 4 handbags. Driven
      here so it updates on every wheel change; the --label colour (round-1
      fix, ≥4.5 on all 11) is untouched. */
-  $('handbagsLabel').textContent=BAGS[i].name.endsWith('Tote')?'TOTES':'HANDBAGS';
+  const hl=$('handbagsLabel'); if (hl) hl.textContent=BAGS[i].name.endsWith('Tote')?'TOTES':'HANDBAGS';
 }
 
 /* ================= PICTURES (AVIF primary + WebP fallback, lazy except the flagship hero) ================= */
@@ -1207,6 +1152,7 @@ measureSpan.style.cssText='position:absolute;left:-9999px;top:-9999px;visibility
 document.body.appendChild(measureSpan);
 function measureEm(text){ measureSpan.textContent=text; return measureSpan.offsetWidth/100; }
 function computeGk(lines){
+  if (!giant) return 1; /* no hero on this page */
   const longest=Math.max(...lines.map(measureEm));
   /* base font 140u; shrink only if the longest line would exceed 860u (clears
      the product panel's hexagons at x>=1110 with the giant centred at 650).
@@ -1222,6 +1168,7 @@ function computeGk(lines){
   return gk;
 }
 function buildGiant(lines, startDown){
+  if (!giant) return; /* no hero on this page */
   /* BOTH lines live in #giant, stacked ABOVE the bag (2026-12-12 fix) — the
      name and the bag never overlap on any bag; both share the --gk factor */
   giant.innerHTML='';
@@ -1249,6 +1196,7 @@ function boxStyle(bag){ // .fit div inside a stage .bag layer (contained in shar
 }
 const layers=[];
 function buildLayers(){
+  if (!bagFloat) return; /* no hero on this page */
   BAGS.forEach((bag,i)=>{
     const layer=document.createElement('div'); layer.className='bag'+(i===START?' cur':'');
     const fit=document.createElement('div'); fit.className='fit';
@@ -1269,6 +1217,7 @@ function preloadNeighbours(){
   [current-1, current+1].forEach(i=>{ if (i>=0 && i<BAGS.length) ensureHero(i); });
 }
 function buildThumbs(){
+  if (!track) return; /* no hero on this page */
   BAGS.forEach((bag,i)=>{
     const b=document.createElement('button');
     b.className='thumb'+(i===START?' sel':''); b.setAttribute('aria-label', bag.name+' — '+bag.code);
@@ -1317,12 +1266,14 @@ function trackOffset(i){
   return Math.max(0, Math.min(centre-L.view/2, L.trackW-L.view));
 }
 function slideRail(i, instant){
+  if (!track) return; /* no hero on this page */
   const off=trackOffset(i);
   if (instant || reducedMotion){ track.style.transition='none'; track.style.transform='translateX('+(-off*uPx())+'px)'; void track.offsetWidth; track.style.transition=''; }
   else track.style.transform='translateX('+(-off*uPx())+'px)';
 }
 let pillXpx=0;
 function slidePill(i, instant){
+  if (!pill) return; /* no hero on this page */
   const L=layout();
   const x=(L.pad + i*(L.thumb+L.gap) - trackOffset(i))*uPx();
   pill.getAnimations().forEach(a=>a.cancel());
@@ -1335,7 +1286,7 @@ function markThumb(i){
   track.querySelectorAll('.thumb').forEach((t,k)=>t.classList.toggle('sel', k===i));
 }
 /* all visible giant letters, line 1 then line 2, in stagger order */
-const giantLetters=()=>[...giant.querySelectorAll('.ch')];
+const giantLetters=()=>giant?[...giant.querySelectorAll('.ch')]:[]; /* no hero on this page */
 
 /* ================= §6 SWITCHING go(i) ================= */
 let current=START, busy=false, queued=null, swapToken=0;
@@ -1438,6 +1389,7 @@ $('bagToastView').addEventListener('click',()=>{ hideAddedToast(); openCheckout(
    the current bag, with a big heart pop. Single taps do nothing extra;
    wheel, drag and buy-bar controls sit outside #bagWrap and are unaffected. */
 function heartPop(saved){
+  if (!bagWrap) return; /* no hero bag on this page */
   if (reducedMotion) return; /* no animation, just the state change */
   const old=bagWrap.querySelector('.heartPop'); if (old) old.remove();
   const pop=document.createElement('div');
@@ -1453,7 +1405,7 @@ function heartPop(saved){
     {duration:750,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
   a.onfinish=()=>pop.remove();
 }
-bagWrap.addEventListener('dblclick',()=>{
+if (bagWrap) bagWrap.addEventListener('dblclick',()=>{
   toggleWishlist();
   heartPop(wishlist.has(itemKey(BAGS[current])));
 });
@@ -1478,6 +1430,7 @@ function swapGiant(lines){
   });
 }
 function go(i){
+  if (!HAS_WHEEL) return; /* no wheel on this page (rail taps use orderBag) */
   /* P2-5 (bug-hunt fix): the wheel wraps — manual controls (buttons, arrows,
      wheel, swipe) go last→first and first→last, like autoplay already did.
      Callers that pass an exact index (thumbs, rail, Saved) are unaffected. */
@@ -1539,6 +1492,7 @@ function go(i){
 let autoplayTimer=null, autoplayStopped=false;
 let wheelEndWrapped=false; /* P2-5: set when the wheel wraps at the last bag — see the wheel handler */
 function startAutoplay(){
+  if (!HAS_WHEEL) return; /* no wheel on this page */
   if (reducedMotion||autoplayStopped) return;
   if (autoplayTimer) clearInterval(autoplayTimer);
   autoplayTimer=setInterval(()=>{ go((current+1)%BAGS.length); },4200);
@@ -1556,6 +1510,7 @@ function requestStep(dir){
 }
 function step(dir){ go(current+dir); }
 addEventListener('wheel',e=>{
+  if (!HAS_WHEEL) return; // no wheel on this page — let the page scroll natively
   if (typeof checkoutOpen!=='undefined' && checkoutOpen) return; // let the drawer scroll
   if (typeof savedOpen!=='undefined' && savedOpen) return; // same for the Saved Bags panel
   if (isMobile()) return; // small layout scrolls instead
@@ -1590,10 +1545,6 @@ addEventListener('wheel',e=>{
   wheel.hist.push(a); if (wheel.hist.length>8) wheel.hist.shift();
 },{passive:false});
 
-$('prevBtn').addEventListener('click',()=>{ userInteract(); go(current-1); });
-$('nextBtn').addEventListener('click',()=>{ userInteract(); go(current+1); });
-$('addBtn').addEventListener('click',()=>{ addToBag(); });
-$('stickyAddBtn').addEventListener('click',()=>{ addToBag(); }); /* #3: sticky CTA bar (≤900px) adds the same bag */
 addEventListener('keydown',e=>{
   const tg=(e.target&&e.target.tagName)||'';
   if (tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA'){
@@ -1642,7 +1593,6 @@ burger.addEventListener('click', ()=>{ userInteract(); setMenu(!menuOpen); });
 $('menuCollection').addEventListener('click', ()=>{ setMenu(false); navToCollection('all'); });
 $('menuTotes').addEventListener('click', ()=>{ setMenu(false); navToCollection('totes'); });
 $('menuHandbags').addEventListener('click', ()=>{ setMenu(false); navToCollection('handbags'); });
-$('menuHome').addEventListener('click', ()=>{ setMenu(false); scrollToTop(); });
 /* header nav (desktop) + burger-menu links: each link scrolls to its rail
    section — The Collection to the top of the collection, the rest to their
    rail. On a category page there is one rail, so every link lands there. */
@@ -1935,6 +1885,7 @@ function saveCart(){
   }catch(e){}
 })();
 function addToBag(){
+  if (!HAS_WHEEL) return; /* no hero bag on this page (rail taps use orderBag) */
   userInteract();
   /* INSTANT BADGE: the count + header badge update synchronously here, at
      tap time. The 950ms flight below is purely visual — landBag() must NOT
@@ -1974,6 +1925,7 @@ function addToBag(){
   anim.onfinish=()=>{ flyer.hidden=true; anim.cancel(); landBag(); };
 }
 function landBag(){
+  if (!HAS_WHEEL) return; /* no hero bag on this page */
   /* VISUAL-ONLY: the cart count + badge were already updated synchronously
      in addToBag() at tap time — do NOT re-count here (a second increment
      would double-count every tap). Only the badge pop + button squash. */
@@ -2302,6 +2254,7 @@ function fadeUp(els, delay, distU, stagger){
   return out;
 }
 function startIntro(){
+  if (!HAS_WHEEL) return; /* no hero on this page */
   if (introStarted) return; introStarted=true;
   root.classList.add('notr'); setTheme(START); void root.offsetWidth; root.classList.remove('notr');
   if (reducedMotion){
@@ -2350,13 +2303,15 @@ $('liveRegion').textContent=BAGS[START].name+', '+String(START+1).padStart(2,'0'
 /* boot panel: the static HTML shows the flagship's texts — sync them to the
    START bag (matters when START is not the flagship, e.g. ?bag=, and on
    category pages whose first wheel item is a colour, not Blush Pink) */
-modelNumEl.textContent=BAGS[START].num;
-modelNameEl.textContent=BAGS[START].name;
-colourwayEl.textContent=BAGS[START].catShort;
-BAGS[START].feats.forEach((f,k)=>{ $('featT'+k).textContent=f[0]; $('featS'+k).textContent=f[1]; });
-descEl.innerHTML=BAGS[START].desc;
+if (HAS_WHEEL){ /* boot panel sync — hero only; skipped on this page */
+  modelNumEl.textContent=BAGS[START].num;
+  modelNameEl.textContent=BAGS[START].name;
+  colourwayEl.textContent=BAGS[START].catShort;
+  BAGS[START].feats.forEach((f,k)=>{ $('featT'+k).textContent=f[0]; $('featS'+k).textContent=f[1]; });
+  descEl.innerHTML=BAGS[START].desc;
+}
 document.fonts.ready.then(()=>computeGk(BAGS[current].giant));
-const heroImg=layers[START]._fit.querySelector('img');
+const heroImg=(HAS_WHEEL&&layers[START])?layers[START]._fit.querySelector('img'):null; /* no hero on this page */
 Promise.race([
   Promise.all([document.fonts.ready, heroImg?heroImg.decode().catch(()=>{}):Promise.resolve()]),
   new Promise(r=>setTimeout(r,2500))
