@@ -1712,32 +1712,32 @@ function railYc(x, Wc, g){
   const t=(x-Wc/2)/(Wc/2);
   return g.railTop + g.sag*(1-t*t);
 }
-/* Rail spread (18 Dec): a category with few cards (PE 3, Handbags 4, Dior 5)
-   leaves the natural track ending mid-screen — the rail looks half cut and
-   the cord stops early. Spread the cards so the track covers the full
-   container width: first card at the left inset, last card's right edge at
-   the right inset. Wide categories (Totes 7 / GG 7) keep the natural gap
-   and stay scrollable. Shared by layoutRail + positionColLabels. */
+/* Rail cord (18 Dec): a category with few cards (PE 3, Handbags 4, Dior 5)
+   leaves the natural track ending mid-screen — the rail looks half cut.
+   The fix is the CORD, not the cards: the bags keep their natural gap and
+   stay close together on the left, while the gold cord spans the full
+   container width (cordWc). The cards hang on that full-width cord, so
+   their tops use cordWc too. Wide categories (Totes 7 / GG 7) keep the
+   natural cord and stay scrollable. Shared by layoutRail +
+   positionColLabels. (The earlier spread-the-cards fix was wrong — Faizan
+   corrected it: bags close, rail full.) */
 function railLayout(){
   const g=railGeom(), u=uPx(), vis=colVisibleIdx();
-  const natWc=g.start + Math.max(0,vis.length-1)*g.gap + g.bagW + 60;
+  const Wc=g.start + Math.max(0,vis.length-1)*g.gap + g.bagW + 60; /* natural content width */
   const availWc=colRail.clientWidth/u;
-  if (vis.length>1 && natWc<availWc){
-    return {g, gap:(availWc-g.start-g.bagW-60)/(vis.length-1), Wc:availWc, vis};
-  }
-  return {g, gap:g.gap, Wc:natWc, vis};
+  return {g, gap:g.gap, Wc, cordWc:Math.max(Wc, availWc), vis};
 }
 /* positions every visible bag on the cord + draws the cord + places the group
    labels above their groups; re-run on build / filter / resize */
 function layoutRail(){
   if (!colBuilt) return;
-  const u=uPx(), {g, gap, Wc, vis}=railLayout();
-  colRailTrack.style.width=(Wc*u)+'px';
-  /* the sagging cord: one quadratic across the whole track */
-  colRailSvg.setAttribute('width', Wc*u);
+  const u=uPx(), {g, gap, Wc, cordWc, vis}=railLayout();
+  colRailTrack.style.width=(cordWc*u)+'px';
+  /* the sagging cord: one quadratic across the whole cord (full width) */
+  colRailSvg.setAttribute('width', cordWc*u);
   colRailSvg.setAttribute('height', colRail.clientHeight);
   const y0=g.railTop*u, yc=(g.railTop+2*g.sag)*u;
-  const d='M0 '+y0.toFixed(2)+' Q '+(Wc*u/2).toFixed(2)+' '+yc.toFixed(2)+' '+(Wc*u).toFixed(2)+' '+y0.toFixed(2);
+  const d='M0 '+y0.toFixed(2)+' Q '+(cordWc*u/2).toFixed(2)+' '+yc.toFixed(2)+' '+(cordWc*u).toFixed(2)+' '+y0.toFixed(2);
   colRailSvg.querySelectorAll('path').forEach(p=>p.setAttribute('d', d));
   colRailSvg.querySelector('.col-rail-shadow').setAttribute('stroke-width', (3*u).toFixed(2));
   colRailSvg.querySelector('.col-rail-main').setAttribute('stroke-width', (5.2*u).toFixed(2));
@@ -1751,7 +1751,7 @@ function layoutRail(){
     if (j<0) return;
     const x=g.start + j*gap;
     el.style.left=(x*u)+'px';
-    el.style.top=((railYc(x, Wc, g)-13)*u)+'px'; /* hook ring (cy 13) sits on the cord */
+    el.style.top=((railYc(x, cordWc, g)-13)*u)+'px'; /* hook ring (cy 13) sits on the cord */
   });
   /* group-label anchors: the first visible bag of each group; the labels
      themselves are clamped into the visible window by positionColLabels()
@@ -1769,7 +1769,7 @@ function layoutRail(){
    clip off-screen (main-site behaviour); re-run on rail scroll */
 function positionColLabels(){
   if (!colBuilt) return;
-  const u=uPx(), {g, Wc, vis}=railLayout();
+  const u=uPx(), {g, cordWc:Wc, vis}=railLayout();
   const slU=colRail.scrollLeft/u, zoneWU=colRail.clientWidth/u;
   /* compute both labels' clamped centres first (unhiding to measure) … */
   const placed=[['totes', colLabelTotes], ['handbags', colLabelHandbags]].map(([grp, lbl])=>{
