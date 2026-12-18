@@ -533,20 +533,25 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .col-headline{
   font-size:calc(48*var(--u));font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1.1;color:#3E2F2F;
 }
-.col-catbtns{display:flex;gap:calc(12*var(--u));margin-top:calc(20*var(--u));flex-wrap:wrap}
-.col-catbtn{
-  border:1.5px solid #B08D57;border-radius:999px;background:transparent;color:#3E2F2F;
-  font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;
-  padding:calc(10*var(--u)) calc(18*var(--u));min-height:44px;cursor:pointer;
-  transition:background .25s ease,color .25s ease;
-}
-.col-catbtn:hover,.col-catbtn:focus-visible{background:#B08D57;color:#F9F2E9;outline:none}
-.col-catbtn[aria-pressed="true"]{background:#3E2F2F;border-color:#3E2F2F;color:#F9F2E9}
-.col-catbtn-short{display:none}
+/* 4 stacked rails by size (18 Dec): one section per size group, each with its
+   own heading, full-width cord and cards. --imgh = the rail's normalized
+   image height (its smallest bag's display height, u units); --zh = the zone
+   height that fits hook + image + shadow + name (incl. hover-lift slack). */
+.col-railsec{margin-top:calc(40*var(--u))}
+.col-railsec:first-of-type{margin-top:calc(24*var(--u))}
+.col-railhead{font-size:calc(24*var(--u));font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;color:#3E2F2F}
+.col-railhead span{color:#6E6258;font-weight:700}
+.col-railsec[data-rail="totes"]{--imgh:263;--zh:458}
+.col-railsec[data-rail="biggest"]{--imgh:300;--zh:495}
+.col-railsec[data-rail="middle"]{--imgh:261;--zh:456}
+.col-railsec[data-rail="smallest"]{--imgh:251;--zh:446}
+.col-railsec[data-rail="gg"]{--imgh:251;--zh:446}
+.col-railsec[data-rail="pe"]{--imgh:268;--zh:463}
+.col-railsec[data-rail="dior"]{--imgh:281;--zh:476}
 /* rail zone: native horizontal scroll; the track inside is as wide as the
    hanging bags, so the SVG cord and the hooks scroll together. */
 .col-railzone{
-  position:relative;height:calc(500*var(--u));margin-top:calc(16*var(--u));
+  position:relative;height:calc(var(--zh,500)*var(--u));margin-top:calc(16*var(--u));
   overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#B08D57 transparent;
   -webkit-overflow-scrolling:touch;cursor:grab;
 }
@@ -554,13 +559,6 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .col-railzone.dragging{cursor:grabbing;user-select:none} /* P2-3: mouse-drag state */
 .col-railtrack{position:relative;height:100%}
 .col-railsvg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.col-grouplabel{
-  position:absolute;transform:translate(-50%,-100%);
-  font-size:calc(13*var(--u));font-weight:700;letter-spacing:.18em;color:#6E6258;
-  white-space:nowrap;text-transform:uppercase;pointer-events:none;z-index:2;
-}
-.col-grouplabel[hidden]{display:none}
-.col-grouplabel{display:none} /* 17 Dec: 5 category filters — labels would show the wrong group for GG/PE/Dior views */
 .col-bag{position:absolute;left:0;top:0;width:calc(210*var(--u));transform:translateX(-50%);z-index:1}
 .col-bag[hidden]{display:none}
 .col-bag.col-sel{z-index:4}
@@ -568,8 +566,8 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .col-bag.col-sel .col-lift{transform:translateY(calc(4*var(--u))) scale(1.02)}
 .col-hook{display:block;width:calc(12*var(--u));height:calc(18*var(--u));margin:0 auto}
 .col-bagimg{position:relative;margin-top:calc(-2*var(--u))}
-.col-bagimg picture{display:block}
-.col-bagimg img{display:block;width:100%;height:auto}
+.col-bagimg picture{display:flex;justify-content:center}
+.col-bagimg img{display:block;height:calc(var(--imgh,270)*var(--u));width:auto;max-width:100%}
 .col-bagshadow{
   width:70%;height:calc(14*var(--u));margin:calc(4*var(--u)) auto 0;border-radius:50%;
   background:radial-gradient(closest-side,rgba(70,52,34,.16),transparent);
@@ -584,7 +582,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 }
 .col-fav svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.4}
 .col-fav[aria-pressed="true"] svg{fill:#d8a7a0;stroke:#b98179}
-.col-hit{position:absolute;left:0;top:calc(16*var(--u));width:100%;aspect-ratio:var(--ar);background:transparent;border:0;padding:0;cursor:pointer}
+.col-hit{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;padding:0;cursor:pointer}
 .col-bag.col-in .col-lift{animation:col-drop .62s cubic-bezier(.2,.9,.3,1) backwards}
 @keyframes col-drop{from{transform:translateY(calc(-42*var(--u)));opacity:0;filter:blur(6px)}to{transform:translateY(0);opacity:1;filter:blur(0)}}
 .col-progress{margin-top:calc(6*var(--u))}
@@ -670,9 +668,14 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   /* collection on small screens */
   .collection{padding:calc(40*var(--u)) calc(20*var(--u)) calc(44*var(--u))}
   .col-headline{font-size:calc(30*var(--u))}
-  .col-catbtn-full{display:none}
-  .col-catbtn-short{display:inline}
-  .col-railzone{height:calc(380*var(--u))}
+  .col-railhead{font-size:calc(19*var(--u))}
+  .col-railsec[data-rail="totes"]{--imgh:188;--zh:352}
+  .col-railsec[data-rail="biggest"]{--imgh:214;--zh:378}
+  .col-railsec[data-rail="middle"]{--imgh:186;--zh:350}
+  .col-railsec[data-rail="smallest"]{--imgh:179;--zh:343}
+  .col-railsec[data-rail="gg"]{--imgh:179;--zh:343}
+  .col-railsec[data-rail="pe"]{--imgh:191;--zh:355}
+  .col-railsec[data-rail="dior"]{--imgh:201;--zh:365}
   .col-bag{width:calc(150*var(--u))}
   /* P2-5 (bug-hunt fix): 13u rail names overrun the rail pitch on phones —
      "White Leather Handbag" × "Taupe Bow Handbag" overlapped 19.2px at 390
@@ -787,7 +790,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
       <img src="images/zunia-lockup.jpg" alt="ZUNIA — Style Your Everyday" width="480" height="168">
     </a>
     <nav class="hdrNav" aria-label="Sections">
-      <a href="#collection" data-nav="all" class="on">The Collection</a><a href="#collection" data-nav="totes">Totes</a><a href="#collection" data-nav="handbags">Handbags</a>
+      <a href="#collection" data-nav="all" class="on">The Collection</a><a href="#collection" data-nav="totes">Totes</a><a href="#collection" data-nav="biggest">Biggest</a><a href="#collection" data-nav="middle">Middle</a><a href="#collection" data-nav="smallest">Smallest</a>
     </nav>
     <div class="hdrRight">
       <button type="button" class="savedBtn" id="savedBtn" aria-label="Saved bags"><svg><use href="#ic-heart"/></svg><span class="savedCount" id="savedCount" hidden>0</span></button>
@@ -798,12 +801,11 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 
   <!-- HEADER MENU -->
   <nav class="menu" id="menu" aria-label="Site menu" hidden>
-    <button type="button" id="menuCollection"><span class="mName">Our Collection</span><span class="mSub">27 styles — 5 categories</span></button>
+    <button type="button" id="menuCollection"><span class="mName">Our Collection</span><span class="mSub">27 styles — 4 rails</span></button>
     <button type="button" id="menuTotes"><span class="mName">Totes</span><span class="mSub">7 styles — embroidered totes</span></button>
-    <button type="button" id="menuHandbags"><span class="mName">Handbags</span><span class="mSub">4 styles — structured handbags</span></button>
-    <button type="button" id="menuGG"><span class="mName">Quilted Marble</span><span class="mSub">7 colours</span></button>
-    <button type="button" id="menuPE"><span class="mName">Perry Ellis</span><span class="mSub">3 colours</span></button>
-    <button type="button" id="menuDior"><span class="mName">Dior Tote</span><span class="mSub">5 colours</span></button>
+    <button type="button" id="menuBiggest"><span class="mName">Biggest Handbags</span><span class="mSub">8 styles — the tallest bags</span></button>
+    <button type="button" id="menuMiddle"><span class="mName">Middle Handbags</span><span class="mSub">9 styles</span></button>
+    <button type="button" id="menuSmallest"><span class="mName">Smallest Handbags</span><span class="mSub">3 styles — the smallest bags</span></button>
     <button type="button" id="menuHome"><span class="mName">Home</span><span class="mSub">Back to the wheel</span></button>
   </nav>
 
@@ -877,39 +879,96 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 <!-- BUGHUNT3 #8: "Added ✓" toast — filled by JS on every add to bag -->
 <div class="bagToast" id="bagToast" role="status" hidden><span id="bagToastMsg"></span><button type="button" id="bagToastView">View Bag</button></div>
 
-<!-- OUR COLLECTION (hanging rail, adapted from ZUNIA landing #rail-section) -->
+<!-- OUR COLLECTION (4 stacked rails by size, 18 Dec) -->
 <section class="collection" id="collection" aria-label="Our Collection">
   <div class="col-inner">
     <h2 class="col-headline">Our Collection</h2>
-    <div class="col-catbtns" role="group" aria-label="Filter by category">
-      <button type="button" class="col-catbtn" data-cat="totes" aria-pressed="true"><span class="col-catbtn-full">Shop Totes &mdash; 7 styles</span><span class="col-catbtn-short">Totes &mdash; 7</span></button>
-      <button type="button" class="col-catbtn" data-cat="handbags" aria-pressed="false"><span class="col-catbtn-full">Shop Handbags &mdash; 4 styles</span><span class="col-catbtn-short">Handbags &mdash; 4</span></button>
-      <button type="button" class="col-catbtn" data-cat="gg" aria-pressed="false"><span class="col-catbtn-full">Quilted Marble &mdash; 7 colours</span><span class="col-catbtn-short">Quilted Marble &mdash; 7</span></button>
-      <button type="button" class="col-catbtn" data-cat="pe" aria-pressed="false"><span class="col-catbtn-full">Perry Ellis &mdash; 3 colours</span><span class="col-catbtn-short">Perry Ellis &mdash; 3</span></button>
-      <button type="button" class="col-catbtn" data-cat="dior" aria-pressed="false"><span class="col-catbtn-full">Dior Tote &mdash; 5 colours</span><span class="col-catbtn-short">Dior &mdash; 5</span></button>
-    </div>
-    <div class="col-railzone" id="colRail" tabindex="0" role="region" aria-label="Collection rail — scroll sideways to browse the bags">
-      <div class="col-railtrack" id="colRailTrack">
-        <svg class="col-railsvg" id="colRailSvg" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="col-rail-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#E9DCBC"></stop>
-              <stop offset=".45" stop-color="#C2A877"></stop>
-              <stop offset="1" stop-color="#7F6743"></stop>
-            </linearGradient>
-          </defs>
-          <path class="col-rail-shadow" fill="none" stroke="rgba(80,60,35,.12)"></path>
-          <path class="col-rail-main" fill="none" stroke="url(#col-rail-grad)"></path>
-          <path class="col-rail-hi" fill="none" stroke="rgba(255,247,226,.85)"></path>
-        </svg>
-        <div class="col-grouplabel" id="colLabelTotes" data-group="totes">Totes &mdash; 7 styles</div>
-        <div class="col-grouplabel" id="colLabelHandbags" data-group="handbags">Handbags &mdash; 4 styles</div>
-        <!-- bags injected by JS -->
+    <div class="col-railsec" data-rail="totes" id="rail-totes">
+      <h3 class="col-railhead">Totes <span>&mdash; 7 styles</span></h3>
+      <div class="col-railzone" id="colRail-totes" tabindex="0" role="region" aria-label="Totes rail — scroll sideways to browse the bags">
+        <div class="col-railtrack" id="colRailTrack-totes">
+          <svg class="col-railsvg" id="colRailSvg-totes" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="col-rail-grad-totes" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#E9DCBC"></stop>
+                <stop offset=".45" stop-color="#C2A877"></stop>
+                <stop offset="1" stop-color="#7F6743"></stop>
+              </linearGradient>
+            </defs>
+            <path class="col-rail-shadow" fill="none" stroke="rgba(80,60,35,.12)"></path>
+            <path class="col-rail-main" fill="none" stroke="url(#col-rail-grad-totes)"></path>
+            <path class="col-rail-hi" fill="none" stroke="rgba(255,247,226,.85)"></path>
+          </svg>
+          <!-- bags injected by JS -->
+        </div>
       </div>
+      <div class="col-progress" aria-hidden="true"><div class="col-track"><div class="col-thumb" id="colProgThumb-totes"></div></div></div>
     </div>
-    <div class="col-progress" aria-hidden="true"><div class="col-track"><div class="col-thumb" id="colProgThumb"></div></div></div>
+    <div class="col-railsec" data-rail="biggest" id="rail-biggest">
+      <h3 class="col-railhead">Biggest Handbags <span>&mdash; 8 styles</span></h3>
+      <div class="col-railzone" id="colRail-biggest" tabindex="0" role="region" aria-label="Biggest handbags rail — scroll sideways to browse the bags">
+        <div class="col-railtrack" id="colRailTrack-biggest">
+          <svg class="col-railsvg" id="colRailSvg-biggest" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="col-rail-grad-biggest" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#E9DCBC"></stop>
+                <stop offset=".45" stop-color="#C2A877"></stop>
+                <stop offset="1" stop-color="#7F6743"></stop>
+              </linearGradient>
+            </defs>
+            <path class="col-rail-shadow" fill="none" stroke="rgba(80,60,35,.12)"></path>
+            <path class="col-rail-main" fill="none" stroke="url(#col-rail-grad-biggest)"></path>
+            <path class="col-rail-hi" fill="none" stroke="rgba(255,247,226,.85)"></path>
+          </svg>
+          <!-- bags injected by JS -->
+        </div>
+      </div>
+      <div class="col-progress" aria-hidden="true"><div class="col-track"><div class="col-thumb" id="colProgThumb-biggest"></div></div></div>
+    </div>
+    <div class="col-railsec" data-rail="middle" id="rail-middle">
+      <h3 class="col-railhead">Middle Handbags <span>&mdash; 9 styles</span></h3>
+      <div class="col-railzone" id="colRail-middle" tabindex="0" role="region" aria-label="Middle handbags rail — scroll sideways to browse the bags">
+        <div class="col-railtrack" id="colRailTrack-middle">
+          <svg class="col-railsvg" id="colRailSvg-middle" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="col-rail-grad-middle" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#E9DCBC"></stop>
+                <stop offset=".45" stop-color="#C2A877"></stop>
+                <stop offset="1" stop-color="#7F6743"></stop>
+              </linearGradient>
+            </defs>
+            <path class="col-rail-shadow" fill="none" stroke="rgba(80,60,35,.12)"></path>
+            <path class="col-rail-main" fill="none" stroke="url(#col-rail-grad-middle)"></path>
+            <path class="col-rail-hi" fill="none" stroke="rgba(255,247,226,.85)"></path>
+          </svg>
+          <!-- bags injected by JS -->
+        </div>
+      </div>
+      <div class="col-progress" aria-hidden="true"><div class="col-track"><div class="col-thumb" id="colProgThumb-middle"></div></div></div>
+    </div>
+    <div class="col-railsec" data-rail="smallest" id="rail-smallest">
+      <h3 class="col-railhead">Smallest Handbags <span>&mdash; 3 styles</span></h3>
+      <div class="col-railzone" id="colRail-smallest" tabindex="0" role="region" aria-label="Smallest handbags rail — scroll sideways to browse the bags">
+        <div class="col-railtrack" id="colRailTrack-smallest">
+          <svg class="col-railsvg" id="colRailSvg-smallest" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="col-rail-grad-smallest" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#E9DCBC"></stop>
+                <stop offset=".45" stop-color="#C2A877"></stop>
+                <stop offset="1" stop-color="#7F6743"></stop>
+              </linearGradient>
+            </defs>
+            <path class="col-rail-shadow" fill="none" stroke="rgba(80,60,35,.12)"></path>
+            <path class="col-rail-main" fill="none" stroke="url(#col-rail-grad-smallest)"></path>
+            <path class="col-rail-hi" fill="none" stroke="rgba(255,247,226,.85)"></path>
+          </svg>
+          <!-- bags injected by JS -->
+        </div>
+      </div>
+      <div class="col-progress" aria-hidden="true"><div class="col-track"><div class="col-thumb" id="colProgThumb-smallest"></div></div></div>
+    </div>
     <div class="col-foot">
-      <div class="col-hint"><span class="col-hint-rule"></span><span class="col-hint-text"><span class="col-hint-hover">Hover a bag &middot; click to open the ring</span><span class="col-hint-touch">Tap a bag to open the ring</span></span></div>
+      <div class="col-hint"><span class="col-hint-rule"></span><span class="col-hint-text"><span class="col-hint-hover">Hover a bag &middot; click to order</span><span class="col-hint-touch">Tap a bag to order</span></span></div>
       <div class="col-foot-right">
         <p class="col-copy">Handcrafted in small batches.<br>Ordered on WhatsApp. Made to be carried.</p>
         <button type="button" class="col-shop-link" id="colShopLink">Shop the Collection <svg width="15" height="10" viewBox="0 0 15 10" aria-hidden="true"><path d="M0 5 H13 M9 1 L13 5 L9 9" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></button>
@@ -1135,7 +1194,6 @@ const root=document.documentElement, stage=$('stage'), giant=$('giant'), shadowE
   modelNumEl=$('modelNum'), modelNameEl=$('modelName'), colourwayEl=$('colourway'),
   descEl=$('desc'),
   burger=$('burger'), menuEl=$('menu'),
-  colRail=$('colRail'), colRailTrack=$('colRailTrack'), colRailSvg=$('colRailSvg'), colProgThumb=$('colProgThumb'),
   savedBtn=$('savedBtn'), savedCountEl=$('savedCount');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (reducedMotion) document.body.classList.add('rm');
@@ -1415,20 +1473,6 @@ function hideAddedToast(){
   setTimeout(()=>{ if (!$('bagToast').classList.contains('show')) $('bagToast').hidden=true; },280);
 }
 $('bagToastView').addEventListener('click',()=>{ hideAddedToast(); openCheckout(); });
-/* Colours toast (new categories 17 Dec): a plain message, no View button —
-   the tapped single is already in the wheel, ready to order. Shares the
-   #bagToast element + timer with showAddedToast. */
-const COLOURS_MSG='Is bag ke mazeed colours filhal available nahi hn';
-function showToast(msg){
-  const t=$('bagToast');
-  $('bagToastMsg').textContent=msg;
-  $('bagToastView').hidden=true;
-  t.hidden=false;
-  void t.offsetWidth; /* restart the .show transition when re-showing fast */
-  t.classList.add('show');
-  if (toastTimer) clearTimeout(toastTimer);
-  toastTimer=setTimeout(hideAddedToast,3000);
-}
 /* #10: double-click / double-tap on the hero bag toggles the wishlist for
    the current bag, with a big heart pop. Single taps do nothing extra;
    wheel, drag and buy-bar controls sit outside #bagWrap and are unaffected. */
@@ -1633,23 +1677,21 @@ function setMenu(open, focusBurger){
   else if (focusBurger) burger.focus();
 }
 function scrollToTop(){ window.scrollTo({top:0, behavior: reducedMotion?'auto':'smooth'}); }
-function scrollToCollection(){ ensureCollection(); $('collection').scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'start'}); }
 burger.addEventListener('click', ()=>{ userInteract(); setMenu(!menuOpen); });
 $('menuCollection').addEventListener('click', ()=>{ setMenu(false); navToCollection('all'); });
 $('menuTotes').addEventListener('click', ()=>{ setMenu(false); navToCollection('totes'); });
-$('menuHandbags').addEventListener('click', ()=>{ setMenu(false); navToCollection('handbags'); });
-$('menuGG').addEventListener('click', ()=>{ setMenu(false); navToCollection('gg'); });
-$('menuPE').addEventListener('click', ()=>{ setMenu(false); navToCollection('pe'); });
-$('menuDior').addEventListener('click', ()=>{ setMenu(false); navToCollection('dior'); });
+$('menuBiggest').addEventListener('click', ()=>{ setMenu(false); navToCollection('biggest'); });
+$('menuMiddle').addEventListener('click', ()=>{ setMenu(false); navToCollection('middle'); });
+$('menuSmallest').addEventListener('click', ()=>{ setMenu(false); navToCollection('smallest'); });
 $('menuHome').addEventListener('click', ()=>{ setMenu(false); scrollToTop(); });
-/* header nav (desktop) + burger-menu links: same destinations as the main
-   site's header links — The Collection shows all, Totes/Handbags filter */
+/* header nav (desktop) + burger-menu links: each link scrolls to its rail
+   section — The Collection to the top of the collection, the rest to their
+   rail. On a category page there is one rail, so every link lands there. */
 function navToCollection(cat){
   ensureCollection();
-  if (cat==='all') cat='totes'; /* no mixed 'all' rail any more — The Collection opens the default Totes view */
-  setColFilter(cat);
+  const sec=(cat && cat!=='all') ? $('rail-'+cat) : null;
+  (sec||$('collection')).scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'start'});
   document.querySelectorAll('.hdrNav a').forEach(a=>a.classList.toggle('on', a.dataset.nav===cat));
-  scrollToCollection();
 }
 document.querySelectorAll('.hdrNav a').forEach(a=>a.addEventListener('click', e=>{
   e.preventDefault(); userInteract(); navToCollection(a.dataset.nav);
@@ -1665,145 +1707,99 @@ document.addEventListener('click', e=>{
   setMenu(false);
 });
 
-/* ================= OUR COLLECTION (hanging rail below the hero) ================= */
-const isTote=b=>b.name.endsWith('Tote');
-let colFilter='totes', colBuilt=false; /* 17 Dec: default view is Totes; one category at a time, no mixed 'all' rail */
-/* Rail order (the main site's rail order): all 7 totes first in code order,
-   then the 4 handbags in code order — derived from the BAGS array, never
-   retyped. Wheel order (flagship first) is untouched. */
-const RAIL_ORDER=BAGS.map((b,i)=>i).sort((a,b)=>{
-  const ta=isTote(BAGS[a])?0:1, tb=isTote(BAGS[b])?0:1;
-  return ta-tb || (BAGS[a].num<BAGS[b].num?-1:BAGS[a].num>BAGS[b].num?1:a-b); /* a-b fallback: category pages share one num per colour */
-});
-/* New categories (17 Dec): the 3 category cards + their pages. A category is
-   NOT a wheel item on this page — its card opens its own page (cat-*.html)
-   where the wheel cycles that category's colours. */
+/* ================= OUR COLLECTION (4 stacked rails by size, 18 Dec) ================= */
+/* One card per PRODUCT. GG/PE/Dior appear once, as their first colour
+   (the representative image — NOT the wide group shot, which renders tiny).
+   Click a rep → its category page (one rail of all colours there). Click a
+   single → the order section opens directly for that bag. */
 const CATS={
   dior:{slug:'dior',page:'cat-dior.html',num:'12',code:'ZUNIA-12',name:'Dior Tote',file:'cat-dior-cream',png:true,ar:659/940,avg:'#baa591',colour:'Cream Woven',tote:true,cat:'Structured tote · Everyday collection',catShort:'DIOR TOTE · 5 COLOURS'},
-  gg:{slug:'gg',page:'cat-gg.html',num:'19',code:'ZUNIA-19',name:'Quilted Marble Bag',file:'cat-gg-group',png:true,ar:1194/528,avg:'#826862',colour:'Multicolour',tote:false,cat:'Quilted marble · Everyday collection',catShort:'QUILTED MARBLE · 7 COLOURS'},
-  pe:{slug:'pe',page:'cat-pe.html',num:'20',code:'ZUNIA-20',name:'Perry Ellis Shoulder',file:'cat-pe-group',png:true,ar:1312/447,avg:'#a68f6f',colour:'Multicolour',tote:false,cat:'Shoulder bag · Everyday collection',catShort:'PERRY ELLIS · 7 COLOURS'}
+  gg:{slug:'gg',page:'cat-gg.html',num:'19',code:'ZUNIA-19',name:'Quilted Marble Bag',file:'cat-gg-lavender',png:true,ar:678/837,avg:'#B69DA1',colour:'Lavender',tote:false,cat:'Quilted marble · Everyday collection',catShort:'QUILTED MARBLE · 7 COLOURS'},
+  pe:{slug:'pe',page:'cat-pe.html',num:'20',code:'ZUNIA-20',name:'Perry Ellis Shoulder',file:'cat-pe-yellow',png:true,ar:567/729,avg:'#AD7A1A',colour:'Yellow',tote:false,cat:'Shoulder bag · Everyday collection',catShort:'PERRY ELLIS · 7 COLOURS'}
 };
-/* Rail items (18 Dec): the ORIGINAL 11 wheel bags only (num 01-11) + one
-   rail card per category colour (GG 7, PE 3, Dior 5). The 13 new singles
-   stay on the wheel only — they are a separate set with mixed sizes, and
-   the Totes/Handbags rails are the uniform originals. The Dior category
-   card left the Totes rail (the Dior button is its gateway now). Wide
-   overview shots (PE All colours) stay off the rail — they render small
-   in portrait slots. */
-const RAIL_COLOURS=CAT_COLOURS.filter(c=>!c.wide);
-const RAIL_ITEMS=[...RAIL_ORDER.filter(idx=>+BAGS[idx].num<=11).map(idx=>({idx})), ...RAIL_COLOURS.map((c,i)=>({colour:i}))];
-function railItemData(it){
-  if (it.cat){ const c=CATS[it.cat]; return {key:'c'+it.cat, cat:it.cat, page:c.page, code:c.code, name:c.name, num:c.num, file:c.file, png:true, ar:c.ar, tote:c.tote, filter:'totes', sub:c.num+' / '+c.code}; }
-  if (it.colour!==undefined){ const c=RAIL_COLOURS[it.colour]; const slug=Object.keys(CATS).find(s2=>CATS[s2].code===c.code); return {key:'cl'+it.colour, colour:it.colour, page:'cat-'+slug+'.html', code:c.code, name:c.name, num:c.num, file:c.file, png:true, ar:c.ar, tote:isTote(c), filter:slug, sub:c.colour, itemKey:itemKey(c)}; }
-  const b=BAGS[it.idx];
-  return {key:'b'+it.idx, idx:it.idx, code:b.code, name:b.name, num:b.num, file:b.file, png:!!b.png, ar:b.ar, tote:isTote(b), single:!!b.single, itemKey:itemKey(b), filter:isTote(b)?'totes':'handbags', sub:b.num+' / '+b.code};
+const REP_COLOUR={dior:'Cream Woven', gg:'Lavender', pe:'Yellow'};
+let colBuilt=false;
+/* Rail membership (18 Dec, Faizan-confirmed): Totes = the 7 original totes
+   ONLY — new totes join only when he says so (standing rule: Totes rail
+   mein sirf tote, abhi bhi aur future mein bhi). The other rails group the
+   remaining products by display height; each rail's images are normalized
+   by CSS to that rail's smallest height (see --imgh). */
+const RAILS=[
+  {id:'totes', items:[{num:'01'},{num:'03'},{num:'05'},{num:'07'},{num:'09'},{num:'10'},{num:'11'}]},
+  {id:'biggest', items:[{num:'14'},{num:'27'},{num:'26'},{num:'16'},{num:'17'},{num:'22'},{num:'25'},{rep:'dior'}]},
+  {id:'middle', items:[{num:'24'},{num:'13'},{num:'18'},{num:'08'},{num:'02'},{num:'15'},{rep:'pe'},{num:'23'},{num:'06'}]},
+  {id:'smallest', items:[{num:'21'},{rep:'gg'},{num:'04'}]}
+];
+function railData(rail){
+  return rail.items.map(it=>{
+    if (it.rep){
+      const c=CAT_COLOURS.find(x=>x.code===CATS[it.rep].code && x.colour===REP_COLOUR[it.rep]);
+      return {key:'rep-'+it.rep, rep:it.rep, page:CATS[it.rep].page, code:c.code, name:c.name, num:c.num, file:c.file, png:true, ar:c.ar, sub:c.num+' / '+c.code, itemKey:itemKey(c)};
+    }
+    const idx=it.idx!==undefined?it.idx:BAGS.findIndex(b=>b.num===it.num);
+    const b=BAGS[idx];
+    return {key:'b'+idx, idx, code:b.code, name:b.name, num:b.num, file:b.file, png:!!b.png, ar:b.ar, itemKey:itemKey(b), sub:b.isColour?b.colour:b.num+' / '+b.code};
+  });
 }
 /* rail geometry in u units (desktop / mobile); each bag hangs at railY(x) on
    the sagging cord, its hook ring sitting on the line */
 const railGeom=()=>isMobile()
   ? {start:80, gap:150, bagW:150, railTop:56, sag:26} /* P2-5: gap was 132u — with 13u names the handbag pairs overlapped; 150u + the 11.5u name font clears every pair */
   : {start:113, gap:170, bagW:210, railTop:64, sag:46};
-const colLabelTotes=$('colLabelTotes'), colLabelHandbags=$('colLabelHandbags');
-let colLabelAnchors={totes:null, handbags:null}; /* group-label anchor x, in u units */
-function colVisibleIdx(){
-  return RAIL_ITEMS.map(railItemData).filter(d=>d.filter===colFilter);
-}
 function railYc(x, Wc, g){
   const t=(x-Wc/2)/(Wc/2);
   return g.railTop + g.sag*(1-t*t);
 }
-/* Rail cord (18 Dec): a category with few cards (PE 3, Handbags 4, Dior 5)
-   leaves the natural track ending mid-screen — the rail looks half cut.
-   The fix is the CORD, not the cards: the bags keep their natural gap and
-   stay close together on the left, while the gold cord spans the full
-   container width (cordWc). The cards hang on that full-width cord, so
-   their tops use cordWc too. Wide categories (Totes 7 / GG 7) keep the
-   natural cord and stay scrollable. Shared by layoutRail +
-   positionColLabels. (The earlier spread-the-cards fix was wrong — Faizan
-   corrected it: bags close, rail full.) */
-function railLayout(){
-  const g=railGeom(), u=uPx(), vis=colVisibleIdx();
-  const Wc=g.start + Math.max(0,vis.length-1)*g.gap + g.bagW + 60; /* natural content width */
-  const availWc=colRail.clientWidth/u;
-  return {g, gap:g.gap, Wc, cordWc:Math.max(Wc, availWc), vis};
+/* Rail cord (18 Dec): a rail with few cards leaves the natural track ending
+   mid-screen — the rail looks half cut. The fix is the CORD, not the cards:
+   the bags keep their natural gap and stay close together on the left,
+   while the gold cord spans the full container width (cordWc). The cards
+   hang on that full-width cord, so their tops use cordWc too. */
+function railLayout(rail){
+  const g=railGeom(), u=uPx(), n=rail.items.length;
+  const zone=$('colRail-'+rail.id);
+  const Wc=g.start + Math.max(0,n-1)*g.gap + g.bagW + 60; /* natural content width */
+  const availWc=zone.clientWidth/u;
+  return {g, gap:g.gap, Wc, cordWc:Math.max(Wc, availWc)};
 }
-/* positions every visible bag on the cord + draws the cord + places the group
-   labels above their groups; re-run on build / filter / resize */
+/* positions every bag on its rail's cord + draws the cord; re-run on build / resize */
 function layoutRail(){
   if (!colBuilt) return;
-  const u=uPx(), {g, gap, Wc, cordWc, vis}=railLayout();
-  colRailTrack.style.width=(cordWc*u)+'px';
-  /* the sagging cord: one quadratic across the whole cord (full width) */
-  colRailSvg.setAttribute('width', cordWc*u);
-  colRailSvg.setAttribute('height', colRail.clientHeight);
-  const y0=g.railTop*u, yc=(g.railTop+2*g.sag)*u;
-  const d='M0 '+y0.toFixed(2)+' Q '+(cordWc*u/2).toFixed(2)+' '+yc.toFixed(2)+' '+(cordWc*u).toFixed(2)+' '+y0.toFixed(2);
-  colRailSvg.querySelectorAll('path').forEach(p=>p.setAttribute('d', d));
-  colRailSvg.querySelector('.col-rail-shadow').setAttribute('stroke-width', (3*u).toFixed(2));
-  colRailSvg.querySelector('.col-rail-main').setAttribute('stroke-width', (5.2*u).toFixed(2));
-  colRailSvg.querySelector('.col-rail-hi').setAttribute('stroke-width', (1.1*u).toFixed(2));
-  colRailSvg.querySelector('.col-rail-shadow').setAttribute('transform', 'translate(0 '+(4*u).toFixed(2)+')');
-  colRailSvg.querySelector('.col-rail-hi').setAttribute('transform', 'translate(0 '+(-1.3*u).toFixed(2)+')');
-  const bags=colRailTrack.querySelectorAll('.col-bag');
-  bags.forEach(el=>{
-    const j=vis.findIndex(v=>v.key===el.dataset.key);
-    el.hidden=j<0;
-    if (j<0) return;
-    const x=g.start + j*gap;
-    el.style.left=(x*u)+'px';
-    el.style.top=((railYc(x, cordWc, g)-13)*u)+'px'; /* hook ring (cy 13) sits on the cord */
-  });
-  /* group-label anchors: the first visible bag of each group; the labels
-     themselves are clamped into the visible window by positionColLabels()
-     (like the main site) so they never clip off-screen */
-  colLabelAnchors={totes:null, handbags:null};
-  [['totes', colLabelTotes], ['handbags', colLabelHandbags]].forEach(([grp, lbl])=>{
-    const first=vis.find(v=>v.tote===(grp==='totes'));
-    if (!first){ lbl.hidden=true; return; }
-    colLabelAnchors[grp]=g.start + vis.indexOf(first)*gap;
-  });
-  positionColLabels();
-  updateColProgress();
-}
-/* group labels ride above the rail over their groups, clamped so they never
-   clip off-screen (main-site behaviour); re-run on rail scroll */
-function positionColLabels(){
-  if (!colBuilt) return;
-  const u=uPx(), {g, cordWc:Wc, vis}=railLayout();
-  const slU=colRail.scrollLeft/u, zoneWU=colRail.clientWidth/u;
-  /* compute both labels' clamped centres first (unhiding to measure) … */
-  const placed=[['totes', colLabelTotes], ['handbags', colLabelHandbags]].map(([grp, lbl])=>{
-    const ax=colLabelAnchors[grp];
-    if (ax===null||ax===undefined) return {grp, lbl, ax:null};
-    lbl.hidden=false;
-    const lwU=(lbl.offsetWidth||0)/u;
-    const vxU=Math.max(lwU/2+6, Math.min(ax-slU, zoneWU-lwU/2-6));
-    return {grp, lbl, ax, lwU, vxU};
-  });
-  /* …then hide one if the two would print on top of each other: at max
-     scroll on narrow phones both clamp to the left edge (P2-5). The label
-     whose group anchor is farther from the visible window goes away; the
-     nearer group keeps its label. At 1440 / scroll 0 they never collide. */
-  const pa=placed[0], pb=placed[1];
-  if (pa.ax!==null && pb.ax!==null){
-    const overlap=Math.min(pa.vxU+pa.lwU/2, pb.vxU+pb.lwU/2)-Math.max(pa.vxU-pa.lwU/2, pb.vxU-pb.lwU/2);
-    if (overlap>1){
-      const midU=slU+zoneWU/2;
-      (Math.abs(pa.ax-midU)>=Math.abs(pb.ax-midU)?pa:pb).lbl.hidden=true;
-    }
-  }
-  placed.forEach(p=>{
-    if (p.ax===null){ p.lbl.hidden=true; return; }
-    if (p.lbl.hidden) return;
-    /* top from the CLAMPED x: railY dives for off-screen anchors, which
-       would otherwise pull the label up into the headline */
-    p.lbl.style.left=((slU+p.vxU)*u)+'px';
-    p.lbl.style.top=((railYc(slU+p.vxU, Wc, g)-8)*u)+'px';
+  const u=uPx();
+  RAILS.forEach(rail=>{
+    const {g, gap, cordWc}=railLayout(rail);
+    const track=$('colRailTrack-'+rail.id), svg=$('colRailSvg-'+rail.id), zone=$('colRail-'+rail.id);
+    track.style.width=(cordWc*u)+'px';
+    /* the sagging cord: one quadratic across the whole cord (full width) */
+    svg.setAttribute('width', cordWc*u);
+    svg.setAttribute('height', zone.clientHeight);
+    const y0=g.railTop*u, yc=(g.railTop+2*g.sag)*u;
+    const d='M0 '+y0.toFixed(2)+' Q '+(cordWc*u/2).toFixed(2)+' '+yc.toFixed(2)+' '+(cordWc*u).toFixed(2)+' '+y0.toFixed(2);
+    svg.querySelectorAll('path').forEach(p=>p.setAttribute('d', d));
+    svg.querySelector('.col-rail-shadow').setAttribute('stroke-width', (3*u).toFixed(2));
+    svg.querySelector('.col-rail-main').setAttribute('stroke-width', (5.2*u).toFixed(2));
+    svg.querySelector('.col-rail-hi').setAttribute('stroke-width', (1.1*u).toFixed(2));
+    svg.querySelector('.col-rail-shadow').setAttribute('transform', 'translate(0 '+(4*u).toFixed(2)+')');
+    svg.querySelector('.col-rail-hi').setAttribute('transform', 'translate(0 '+(-1.3*u).toFixed(2)+')');
+    track.querySelectorAll('.col-bag').forEach((el,j)=>{
+      const x=g.start + j*gap;
+      el.style.left=(x*u)+'px';
+      el.style.top=((railYc(x, cordWc, g)-13)*u)+'px'; /* hook ring (cy 13) sits on the cord */
+    });
+    updateRailProgress(rail);
   });
 }
-/* The rail is built only when the section nears the viewport — its lazy
-   thumbs would otherwise all load at boot (Chrome's lazy threshold reaches
-   below-fold content) and blow the ~369 KB initial-load budget. */
+function updateRailProgress(rail){
+  const zone=$('colRail-'+rail.id), thumb=$('colProgThumb-'+rail.id);
+  const max=zone.scrollWidth-zone.clientWidth;
+  if (max<=0){ thumb.style.width='100%'; thumb.style.left='0%'; return; }
+  const w=Math.max(12, zone.clientWidth/zone.scrollWidth*100);
+  thumb.style.width=w+'%';
+  thumb.style.left=(zone.scrollLeft/max*(100-w))+'%';
+}
+function updateColProgress(){ if (!colBuilt) return; RAILS.forEach(updateRailProgress); }
+/* The rails are built only when the section nears the viewport — lazy
+   thumbs would otherwise all load at boot and blow the initial-load budget. */
 function ensureCollection(){ if (!colBuilt){ colBuilt=true; buildCollection(); } }
 function initCollectionLazy(){
   if ('IntersectionObserver' in window){
@@ -1814,53 +1810,60 @@ function initCollectionLazy(){
   } else ensureCollection();
 }
 function buildCollection(){
-  const frag=document.createDocumentFragment();
-  RAIL_ITEMS.forEach((it,k)=>{
-    const d=railItemData(it);
-    const bag=d;
-    const g=document.createElement('div');
-    g.className='col-bag col-in'; g.dataset.key=d.key; g.dataset.code=d.code;
-    if (!d.cat) g.dataset.itemkey=d.itemKey;
-    const lift=document.createElement('div'); lift.className='col-lift';
-    lift.style.animationDelay=(k*60)+'ms';
-    lift.innerHTML='<svg class="col-hook" viewBox="0 0 12 18" aria-hidden="true"><path d="M6 1 C6 5 6 7 6 9.5" stroke="#3E2F2F" stroke-width="1.6" fill="none"></path><circle cx="6" cy="13" r="3.4" fill="none" stroke="#B08D57" stroke-width="1.4"></circle></svg>';
-    const imgWrap=document.createElement('div'); imgWrap.className='col-bagimg';
-    imgWrap.appendChild(makePicture(bag,'thumb',true).pic);
-    lift.appendChild(imgWrap);
-    const sh=document.createElement('div'); sh.className='col-bagshadow'; lift.appendChild(sh);
-    const nm=document.createElement('div'); nm.className='col-bagname';
-    const nn=document.createElement('span'); nn.className='col-bagname-n'; nn.textContent=bag.name; nm.appendChild(nn);
-    const nc=document.createElement('span'); nc.className='col-bagname-c'; nc.textContent=d.sub; nm.appendChild(nc);
-    lift.appendChild(nm);
-    if (!d.cat){
-    const fav=document.createElement('button');
-    fav.type='button'; fav.className='col-fav';
-    fav.setAttribute('aria-pressed', wishlist.has(d.itemKey)?'true':'false');
-    fav.setAttribute('aria-label', 'Save '+bag.name);
-    fav.innerHTML='<svg><use href="#ic-heart"/></svg>';
-    fav.addEventListener('click', e=>{ e.stopPropagation(); toggleFav(d.itemKey, fav); });
-    lift.appendChild(fav);
-    }
-    const hit=document.createElement('button');
-    hit.type='button'; hit.className='col-hit';
-    hit.style.setProperty('--ar', bag.ar);
-    if (d.cat){
-      hit.setAttribute('aria-label', d.name+', '+d.code+' — open the '+d.name+' page');
-      hit.addEventListener('click', ()=>{ userInteract(); location.href=d.page; });
-    } else if (d.colour!==undefined){
-      hit.setAttribute('aria-label', d.name+', '+d.sub+' — open the '+d.name+' page');
-      hit.addEventListener('click', ()=>{ userInteract(); location.href=d.page+'?bag='+encodeURIComponent(d.itemKey); });
-    } else {
-      hit.setAttribute('aria-label', d.name+', '+d.code+' — select in the wheel');
-      hit.addEventListener('click', ()=>{ userInteract(); go(d.idx); scrollToTop(); if (d.single) showToast(COLOURS_MSG); });
-    }
-    lift.appendChild(hit);
-    g.appendChild(lift);
-    frag.appendChild(g);
+  RAILS.forEach(rail=>{
+    const frag=document.createDocumentFragment();
+    railData(rail).forEach((d,k)=>{
+      const bag=d;
+      const g=document.createElement('div');
+      g.className='col-bag col-in'; g.dataset.key=d.key; g.dataset.code=d.code;
+      g.dataset.itemkey=d.itemKey;
+      const lift=document.createElement('div'); lift.className='col-lift';
+      lift.style.animationDelay=(k*60)+'ms'; /* stagger resets per rail — no empty-rail delay on render */
+      lift.innerHTML='<svg class="col-hook" viewBox="0 0 12 18" aria-hidden="true"><path d="M6 1 C6 5 6 7 6 9.5" stroke="#3E2F2F" stroke-width="1.6" fill="none"></path><circle cx="6" cy="13" r="3.4" fill="none" stroke="#B08D57" stroke-width="1.4"></circle></svg>';
+      const imgWrap=document.createElement('div'); imgWrap.className='col-bagimg';
+      imgWrap.appendChild(makePicture(bag,'thumb',true).pic);
+      lift.appendChild(imgWrap);
+      const sh=document.createElement('div'); sh.className='col-bagshadow'; lift.appendChild(sh);
+      const nm=document.createElement('div'); nm.className='col-bagname';
+      const nn=document.createElement('span'); nn.className='col-bagname-n'; nn.textContent=bag.name; nm.appendChild(nn);
+      const nc=document.createElement('span'); nc.className='col-bagname-c'; nc.textContent=d.sub; nm.appendChild(nc);
+      lift.appendChild(nm);
+      const fav=document.createElement('button');
+      fav.type='button'; fav.className='col-fav';
+      fav.setAttribute('aria-pressed', wishlist.has(d.itemKey)?'true':'false');
+      fav.setAttribute('aria-label', 'Save '+bag.name);
+      fav.innerHTML='<svg><use href="#ic-heart"/></svg>';
+      fav.addEventListener('click', e=>{ e.stopPropagation(); toggleFav(d.itemKey, fav); });
+      lift.appendChild(fav);
+      const hit=document.createElement('button');
+      hit.type='button'; hit.className='col-hit';
+      if (d.rep){
+        hit.setAttribute('aria-label', d.name+', '+d.code+' — open the '+d.name+' page');
+        hit.addEventListener('click', ()=>{ userInteract(); location.href=d.page; });
+      } else {
+        hit.setAttribute('aria-label', d.name+', '+d.code+' — order this bag');
+        hit.addEventListener('click', ()=>orderBag(d));
+      }
+      lift.appendChild(hit);
+      g.appendChild(lift);
+      frag.appendChild(g);
+    });
+    $('colRailTrack-'+rail.id).appendChild(frag);
+    bindRailZone(rail);
   });
-  colRailTrack.appendChild(frag);
   layoutRail();
   syncColSel(START); syncColFav();
+}
+function orderBag(d){
+  /* rail tap → the order section opens directly for that bag: add it to the
+     cart (same 9-cap as ADD TO BAG) and open the checkout drawer */
+  userInteract();
+  const line=cart.get(d.itemKey);
+  if (line) line.qty=Math.min(9,line.qty+1); else cart.set(d.itemKey,{qty:1});
+  syncBagUI(); saveCart();
+  showAddedToast(BY_KEY.get(d.itemKey));
+  if (d.idx!==undefined) go(d.idx);
+  openCheckout();
 }
 function toggleFav(key, srcEl){
   userInteract();
@@ -1872,82 +1875,61 @@ function toggleFav(key, srcEl){
 }
 function syncColFav(){
   if (!colBuilt) return;
-  colRailTrack.querySelectorAll('.col-bag').forEach(g=>{
+  $('collection').querySelectorAll('.col-bag').forEach(g=>{
     const f=g.querySelector('.col-fav');
     if (f) f.setAttribute('aria-pressed', wishlist.has(g.dataset.itemkey)?'true':'false');
   });
 }
 function syncColSel(i){
   if (!colBuilt) return;
-  colRailTrack.querySelectorAll('.col-bag').forEach(c=>c.classList.toggle('col-sel', c.dataset.key==='b'+i));
+  $('collection').querySelectorAll('.col-bag').forEach(c=>c.classList.toggle('col-sel', c.dataset.key==='b'+i));
 }
-function updateColProgress(){
-  const max=colRail.scrollWidth-colRail.clientWidth;
-  if (max<=0){ colProgThumb.style.width='100%'; colProgThumb.style.left='0%'; return; }
-  const w=Math.max(12, colRail.clientWidth/colRail.scrollWidth*100);
-  colProgThumb.style.width=w+'%';
-  colProgThumb.style.left=(colRail.scrollLeft/max*(100-w))+'%';
-}
-function setColFilter(cat){
-  ensureCollection();
-  /* the entrance drop (col-in) replays with its full build-time stagger
-     whenever a hidden card is shown again — up to 2.3s of empty rail after
-     a filter switch. Strip it on the first switch: cards then appear at once. */
-  colRailTrack.querySelectorAll('.col-bag.col-in').forEach(c=>c.classList.remove('col-in'));
-  colFilter=cat;
-  document.querySelectorAll('.col-catbtn').forEach(b=>b.setAttribute('aria-pressed', String(colFilter===b.dataset.cat)));
-  layoutRail();
-  colRail.scrollTo({left:0, behavior: reducedMotion?'auto':'smooth'});
-  updateColProgress();
-}
-document.querySelectorAll('.col-catbtn').forEach(b=>b.addEventListener('click', ()=>setColFilter(b.dataset.cat)));
-$('colShopLink').addEventListener('click', ()=>{ ensureCollection(); setColFilter('totes'); colRail.scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'nearest'}); });
-colRail.addEventListener('scroll', ()=>{ updateColProgress(); positionColLabels(); }, {passive:true});
-/* vertical wheel over the rail scrolls the rail sideways (like the main site);
-   at either end the page scrolls instead */
-colRail.addEventListener('wheel', e=>{
-  if (Math.abs(e.deltaX)>Math.abs(e.deltaY)) return; /* native horizontal scroll */
-  const max=colRail.scrollWidth-colRail.clientWidth;
-  if (max<=0) return;
-  const next=colRail.scrollLeft+e.deltaY;
-  if (next<0||next>max) return;
-  e.preventDefault();
-  colRail.scrollLeft=next;
-},{passive:false});
-
-/* P2-3 (bug-hunt fix): mouse drag scrolls the rail sideways. Touch keeps its
-   native swipe (pointerType touch is ignored here); wheel, keyboard and the
-   progress thumb are untouched. A press without a real drag (>4px) is still
-   a click, so rail hearts and bag clicks keep working: the capture-phase
-   click listener swallows only the click that ends a genuine drag. */
+$('colShopLink').addEventListener('click', ()=>{ ensureCollection(); ($('rail-totes')||$('collection')).scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'nearest'}); });
+/* per-rail scroll / wheel / drag wiring — vertical wheel over a rail scrolls
+   it sideways; mouse drag scrolls it; a press without a real drag (>4px)
+   is still a click, so rail hearts and bag clicks keep working */
 let railDrag=null, railDragMoved=false, railSuppressClick=false;
-colRail.addEventListener('dragstart', e=>e.preventDefault()); /* no native image drag */
-colRail.addEventListener('pointerdown', e=>{
-  if (e.pointerType==='touch'||e.button!==0) return;
-  railDrag={x:e.clientX, left:colRail.scrollLeft};
-  railDragMoved=false; railSuppressClick=false;
-  colRail.classList.add('dragging');
-});
+function bindRailZone(rail){
+  const zone=$('colRail-'+rail.id);
+  zone.addEventListener('scroll', ()=>updateRailProgress(rail), {passive:true});
+  zone.addEventListener('wheel', e=>{
+    if (Math.abs(e.deltaX)>Math.abs(e.deltaY)) return; /* native horizontal scroll */
+    const max=zone.scrollWidth-zone.clientWidth;
+    if (max<=0) return;
+    const next=zone.scrollLeft+e.deltaY;
+    if (next<0||next>max) return;
+    e.preventDefault();
+    zone.scrollLeft=next;
+  },{passive:false});
+  zone.addEventListener('dragstart', e=>e.preventDefault()); /* no native image drag */
+  zone.addEventListener('pointerdown', e=>{
+    if (e.pointerType==='touch'||e.button!==0) return;
+    railDrag={x:e.clientX, left:zone.scrollLeft, zone};
+    railDragMoved=false; railSuppressClick=false;
+    zone.classList.add('dragging');
+  });
+  zone.addEventListener('click', e=>{
+    if (railSuppressClick){ e.preventDefault(); e.stopPropagation(); railSuppressClick=false; }
+  }, true);
+}
 addEventListener('pointermove', e=>{
   if (!railDrag) return;
   const dx=e.clientX-railDrag.x;
   if (Math.abs(dx)>4) railDragMoved=true;
-  if (railDragMoved) colRail.scrollLeft=railDrag.left-dx;
+  if (railDragMoved) railDrag.zone.scrollLeft=railDrag.left-dx;
 }, {passive:true});
 function endRailDrag(){
   if (!railDrag) return;
+  const z=railDrag.zone;
   if (railDragMoved){
     railSuppressClick=true;
     setTimeout(()=>{ railSuppressClick=false; }, 120);
   }
   railDrag=null;
-  colRail.classList.remove('dragging');
+  z.classList.remove('dragging');
 }
 addEventListener('pointerup', endRailDrag);
 addEventListener('pointercancel', endRailDrag);
-colRail.addEventListener('click', e=>{
-  if (railSuppressClick){ e.preventDefault(); e.stopPropagation(); railSuppressClick=false; }
-}, true);
 
 /* ================= §8 HOVER PARALLAX + IDLE FLOAT ================= */
 let mx=0,my=0,tx=0,ty=0,introDone=false;
