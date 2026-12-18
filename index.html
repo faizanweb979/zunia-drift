@@ -1712,12 +1712,26 @@ function railYc(x, Wc, g){
   const t=(x-Wc/2)/(Wc/2);
   return g.railTop + g.sag*(1-t*t);
 }
+/* Rail spread (18 Dec): a category with few cards (PE 3, Handbags 4, Dior 5)
+   leaves the natural track ending mid-screen — the rail looks half cut and
+   the cord stops early. Spread the cards so the track covers the full
+   container width: first card at the left inset, last card's right edge at
+   the right inset. Wide categories (Totes 7 / GG 7) keep the natural gap
+   and stay scrollable. Shared by layoutRail + positionColLabels. */
+function railLayout(){
+  const g=railGeom(), u=uPx(), vis=colVisibleIdx();
+  const natWc=g.start + Math.max(0,vis.length-1)*g.gap + g.bagW + 60;
+  const availWc=colRail.clientWidth/u;
+  if (vis.length>1 && natWc<availWc){
+    return {g, gap:(availWc-g.start-g.bagW-60)/(vis.length-1), Wc:availWc, vis};
+  }
+  return {g, gap:g.gap, Wc:natWc, vis};
+}
 /* positions every visible bag on the cord + draws the cord + places the group
    labels above their groups; re-run on build / filter / resize */
 function layoutRail(){
   if (!colBuilt) return;
-  const g=railGeom(), u=uPx(), vis=colVisibleIdx();
-  const Wc=g.start + Math.max(0,vis.length-1)*g.gap + g.bagW + 60;
+  const u=uPx(), {g, gap, Wc, vis}=railLayout();
   colRailTrack.style.width=(Wc*u)+'px';
   /* the sagging cord: one quadratic across the whole track */
   colRailSvg.setAttribute('width', Wc*u);
@@ -1735,7 +1749,7 @@ function layoutRail(){
     const j=vis.findIndex(v=>v.key===el.dataset.key);
     el.hidden=j<0;
     if (j<0) return;
-    const x=g.start + j*g.gap;
+    const x=g.start + j*gap;
     el.style.left=(x*u)+'px';
     el.style.top=((railYc(x, Wc, g)-13)*u)+'px'; /* hook ring (cy 13) sits on the cord */
   });
@@ -1746,7 +1760,7 @@ function layoutRail(){
   [['totes', colLabelTotes], ['handbags', colLabelHandbags]].forEach(([grp, lbl])=>{
     const first=vis.find(v=>v.tote===(grp==='totes'));
     if (!first){ lbl.hidden=true; return; }
-    colLabelAnchors[grp]=g.start + vis.indexOf(first)*g.gap;
+    colLabelAnchors[grp]=g.start + vis.indexOf(first)*gap;
   });
   positionColLabels();
   updateColProgress();
@@ -1755,9 +1769,7 @@ function layoutRail(){
    clip off-screen (main-site behaviour); re-run on rail scroll */
 function positionColLabels(){
   if (!colBuilt) return;
-  const g=railGeom(), u=uPx();
-  const vis=colVisibleIdx();
-  const Wc=g.start + Math.max(0,vis.length-1)*g.gap + g.bagW + 60;
+  const u=uPx(), {g, Wc, vis}=railLayout();
   const slU=colRail.scrollLeft/u, zoneWU=colRail.clientWidth/u;
   /* compute both labels' clamped centres first (unhiding to measure) … */
   const placed=[['totes', colLabelTotes], ['handbags', colLabelHandbags]].map(([grp, lbl])=>{
