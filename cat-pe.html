@@ -533,6 +533,10 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .col-headline{
   font-size:calc(48*var(--u));font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1.1;color:#3E2F2F;
 }
+/* back arrow to the main shop (18 Dec fix): prominent pill, top-left above the rail */
+.col-back{display:inline-flex;align-items:center;gap:calc(10*var(--u));margin-top:calc(18*var(--u));min-height:44px;padding:calc(10*var(--u)) calc(18*var(--u));border:1.5px solid #B08D57;border-radius:999px;background:transparent;color:#3E2F2F;font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;transition:background .25s ease,color .25s ease}
+.col-back:hover,.col-back:focus-visible{background:#B08D57;color:#F9F2E9;outline:none}
+.col-back svg{width:calc(16*var(--u));height:calc(16*var(--u))}
 /* 4 stacked rails by size (18 Dec): one section per size group, each with its
    own heading, full-width cord and cards. --imgh = the rail's normalized
    image height (its smallest bag's display height, u units); --zh = the zone
@@ -790,7 +794,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
       <img src="images/zunia-lockup.jpg" alt="ZUNIA — Style Your Everyday" width="480" height="168">
     </a>
     <nav class="hdrNav" aria-label="Sections">
-      <a href="#collection" data-nav="all" class="on">The Collection</a><a href="#collection" data-nav="totes">Totes</a><a href="#collection" data-nav="handbags">Handbags</a>
+      <a href="#collection" data-nav="all" class="on">The Collection</a>
     </nav>
     <div class="hdrRight">
       <button type="button" class="savedBtn" id="savedBtn" aria-label="Saved bags"><svg><use href="#ic-heart"/></svg><span class="savedCount" id="savedCount" hidden>0</span></button>
@@ -881,6 +885,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 <section class="collection" id="collection" aria-label="Our Collection">
   <div class="col-inner">
     <h2 class="col-headline">Perry Ellis Shoulder — 7 colours</h2>
+    <a class="col-back" href="index.html" aria-label="Back to the shop"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2 L4 8 L10 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to shop</span></a>
     <div class="col-railsec" data-rail="pe" id="rail-pe">
       <h3 class="col-railhead">All colours</h3>
       <div class="col-railzone" id="colRail-pe" tabindex="0" role="region" aria-label="Perry Ellis colours rail — scroll sideways to browse the colours">

@@ -533,10 +533,23 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .col-headline{
   font-size:calc(48*var(--u));font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1.1;color:#3E2F2F;
 }
-/* 4 stacked rails by size (18 Dec): one section per size group, each with its
-   own heading, full-width cord and cards. --imgh = the rail's normalized
-   image height (its smallest bag's display height, u units); --zh = the zone
-   height that fits hook + image + shadow + name (incl. hover-lift slack). */
+/* size-filter buttons (18 Dec fix — restored from the old 5-filter pattern):
+   one rail visible at a time; the pressed button is the active rail. */
+.col-catbtns{display:flex;gap:calc(12*var(--u));margin-top:calc(20*var(--u));flex-wrap:wrap}
+.col-catbtn{
+  border:1.5px solid #B08D57;border-radius:999px;background:transparent;color:#3E2F2F;
+  font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;
+  padding:calc(10*var(--u)) calc(18*var(--u));min-height:44px;cursor:pointer;
+  transition:background .25s ease,color .25s ease;
+}
+.col-catbtn:hover,.col-catbtn:focus-visible{background:#B08D57;color:#F9F2E9;outline:none}
+.col-catbtn[aria-pressed="true"]{background:#3E2F2F;border-color:#3E2F2F;color:#F9F2E9}
+.col-catbtn-short{display:none}
+/* ONE rail + 4 size buttons (18 Dec fix): a single section whose data-rail
+   is the active size group (set by JS on switch) — --imgh = that rail's
+   normalized image height (its smallest bag's display height, u units);
+   --zh = the zone height that fits hook + image + shadow + name (incl.
+   hover-lift slack). The cord spans the full container width (cordWc). */
 .col-railsec{margin-top:calc(40*var(--u))}
 .col-railsec:first-of-type{margin-top:calc(24*var(--u))}
 .col-railhead{font-size:calc(24*var(--u));font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;color:#3E2F2F}
@@ -669,6 +682,8 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .collection{padding:calc(40*var(--u)) calc(20*var(--u)) calc(44*var(--u))}
   .col-headline{font-size:calc(30*var(--u))}
   .col-railhead{font-size:calc(19*var(--u))}
+  .col-catbtn-full{display:none}
+  .col-catbtn-short{display:inline}
   .col-railsec[data-rail="totes"]{--imgh:188;--zh:352}
   .col-railsec[data-rail="biggest"]{--imgh:214;--zh:378}
   .col-railsec[data-rail="middle"]{--imgh:186;--zh:350}
@@ -790,7 +805,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
       <img src="images/zunia-lockup.jpg" alt="ZUNIA — Style Your Everyday" width="480" height="168">
     </a>
     <nav class="hdrNav" aria-label="Sections">
-      <a href="#collection" data-nav="all" class="on">The Collection</a><a href="#collection" data-nav="totes">Totes</a><a href="#collection" data-nav="biggest">Biggest</a><a href="#collection" data-nav="middle">Middle</a><a href="#collection" data-nav="smallest">Smallest</a>
+      <a href="#collection" data-nav="all" class="on">The Collection</a>
     </nav>
     <div class="hdrRight">
       <button type="button" class="savedBtn" id="savedBtn" aria-label="Saved bags"><svg><use href="#ic-heart"/></svg><span class="savedCount" id="savedCount" hidden>0</span></button>
@@ -879,93 +894,36 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 <!-- BUGHUNT3 #8: "Added ✓" toast — filled by JS on every add to bag -->
 <div class="bagToast" id="bagToast" role="status" hidden><span id="bagToastMsg"></span><button type="button" id="bagToastView">View Bag</button></div>
 
-<!-- OUR COLLECTION (4 stacked rails by size, 18 Dec) -->
+<!-- OUR COLLECTION (one rail + 4 size buttons, 18 Dec fix) -->
 <section class="collection" id="collection" aria-label="Our Collection">
   <div class="col-inner">
     <h2 class="col-headline">Our Collection</h2>
-    <div class="col-railsec" data-rail="totes" id="rail-totes">
-      <h3 class="col-railhead">Totes <span>&mdash; 7 styles</span></h3>
-      <div class="col-railzone" id="colRail-totes" tabindex="0" role="region" aria-label="Totes rail — scroll sideways to browse the bags">
-        <div class="col-railtrack" id="colRailTrack-totes">
-          <svg class="col-railsvg" id="colRailSvg-totes" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="col-rail-grad-totes" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#E9DCBC"></stop>
-                <stop offset=".45" stop-color="#C2A877"></stop>
-                <stop offset="1" stop-color="#7F6743"></stop>
-              </linearGradient>
-            </defs>
-            <path class="col-rail-shadow" fill="none" stroke="rgba(80,60,35,.12)"></path>
-            <path class="col-rail-main" fill="none" stroke="url(#col-rail-grad-totes)"></path>
-            <path class="col-rail-hi" fill="none" stroke="rgba(255,247,226,.85)"></path>
-          </svg>
-          <!-- bags injected by JS -->
-        </div>
-      </div>
-      <div class="col-progress" aria-hidden="true"><div class="col-track"><div class="col-thumb" id="colProgThumb-totes"></div></div></div>
+    <div class="col-catbtns" role="group" aria-label="Filter by size">
+      <button type="button" class="col-catbtn" data-rail="totes" aria-pressed="true"><span class="col-catbtn-full">Shop Totes &mdash; 7 styles</span><span class="col-catbtn-short">Totes &mdash; 7</span></button>
+      <button type="button" class="col-catbtn" data-rail="biggest" aria-pressed="false"><span class="col-catbtn-full">Biggest Handbags &mdash; 8 styles</span><span class="col-catbtn-short">Biggest &mdash; 8</span></button>
+      <button type="button" class="col-catbtn" data-rail="middle" aria-pressed="false"><span class="col-catbtn-full">Middle Handbags &mdash; 9 styles</span><span class="col-catbtn-short">Middle &mdash; 9</span></button>
+      <button type="button" class="col-catbtn" data-rail="smallest" aria-pressed="false"><span class="col-catbtn-full">Smallest Handbags &mdash; 3 styles</span><span class="col-catbtn-short">Smallest &mdash; 3</span></button>
     </div>
-    <div class="col-railsec" data-rail="biggest" id="rail-biggest">
-      <h3 class="col-railhead">Biggest Handbags <span>&mdash; 8 styles</span></h3>
-      <div class="col-railzone" id="colRail-biggest" tabindex="0" role="region" aria-label="Biggest handbags rail — scroll sideways to browse the bags">
-        <div class="col-railtrack" id="colRailTrack-biggest">
-          <svg class="col-railsvg" id="colRailSvg-biggest" aria-hidden="true" focusable="false">
+    <div class="col-railsec" data-rail="totes" id="rail-main">
+      <h3 class="col-railhead" id="colRailHead">Totes <span>&mdash; 7 styles</span></h3>
+      <div class="col-railzone" id="colRail" tabindex="0" role="region" aria-label="Totes rail — scroll sideways to browse the bags">
+        <div class="col-railtrack" id="colRailTrack">
+          <svg class="col-railsvg" id="colRailSvg" aria-hidden="true" focusable="false">
             <defs>
-              <linearGradient id="col-rail-grad-biggest" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id="col-rail-grad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#E9DCBC"></stop>
                 <stop offset=".45" stop-color="#C2A877"></stop>
                 <stop offset="1" stop-color="#7F6743"></stop>
               </linearGradient>
             </defs>
             <path class="col-rail-shadow" fill="none" stroke="rgba(80,60,35,.12)"></path>
-            <path class="col-rail-main" fill="none" stroke="url(#col-rail-grad-biggest)"></path>
+            <path class="col-rail-main" fill="none" stroke="url(#col-rail-grad)"></path>
             <path class="col-rail-hi" fill="none" stroke="rgba(255,247,226,.85)"></path>
           </svg>
           <!-- bags injected by JS -->
         </div>
       </div>
-      <div class="col-progress" aria-hidden="true"><div class="col-track"><div class="col-thumb" id="colProgThumb-biggest"></div></div></div>
-    </div>
-    <div class="col-railsec" data-rail="middle" id="rail-middle">
-      <h3 class="col-railhead">Middle Handbags <span>&mdash; 9 styles</span></h3>
-      <div class="col-railzone" id="colRail-middle" tabindex="0" role="region" aria-label="Middle handbags rail — scroll sideways to browse the bags">
-        <div class="col-railtrack" id="colRailTrack-middle">
-          <svg class="col-railsvg" id="colRailSvg-middle" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="col-rail-grad-middle" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#E9DCBC"></stop>
-                <stop offset=".45" stop-color="#C2A877"></stop>
-                <stop offset="1" stop-color="#7F6743"></stop>
-              </linearGradient>
-            </defs>
-            <path class="col-rail-shadow" fill="none" stroke="rgba(80,60,35,.12)"></path>
-            <path class="col-rail-main" fill="none" stroke="url(#col-rail-grad-middle)"></path>
-            <path class="col-rail-hi" fill="none" stroke="rgba(255,247,226,.85)"></path>
-          </svg>
-          <!-- bags injected by JS -->
-        </div>
-      </div>
-      <div class="col-progress" aria-hidden="true"><div class="col-track"><div class="col-thumb" id="colProgThumb-middle"></div></div></div>
-    </div>
-    <div class="col-railsec" data-rail="smallest" id="rail-smallest">
-      <h3 class="col-railhead">Smallest Handbags <span>&mdash; 3 styles</span></h3>
-      <div class="col-railzone" id="colRail-smallest" tabindex="0" role="region" aria-label="Smallest handbags rail — scroll sideways to browse the bags">
-        <div class="col-railtrack" id="colRailTrack-smallest">
-          <svg class="col-railsvg" id="colRailSvg-smallest" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="col-rail-grad-smallest" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#E9DCBC"></stop>
-                <stop offset=".45" stop-color="#C2A877"></stop>
-                <stop offset="1" stop-color="#7F6743"></stop>
-              </linearGradient>
-            </defs>
-            <path class="col-rail-shadow" fill="none" stroke="rgba(80,60,35,.12)"></path>
-            <path class="col-rail-main" fill="none" stroke="url(#col-rail-grad-smallest)"></path>
-            <path class="col-rail-hi" fill="none" stroke="rgba(255,247,226,.85)"></path>
-          </svg>
-          <!-- bags injected by JS -->
-        </div>
-      </div>
-      <div class="col-progress" aria-hidden="true"><div class="col-track"><div class="col-thumb" id="colProgThumb-smallest"></div></div></div>
+      <div class="col-progress" aria-hidden="true"><div class="col-track"><div class="col-thumb" id="colProgThumb"></div></div></div>
     </div>
     <div class="col-foot">
       <div class="col-hint"><span class="col-hint-rule"></span><span class="col-hint-text"><span class="col-hint-hover">Hover a bag &middot; click to order</span><span class="col-hint-touch">Tap a bag to order</span></span></div>
@@ -1684,14 +1642,13 @@ $('menuBiggest').addEventListener('click', ()=>{ setMenu(false); navToCollection
 $('menuMiddle').addEventListener('click', ()=>{ setMenu(false); navToCollection('middle'); });
 $('menuSmallest').addEventListener('click', ()=>{ setMenu(false); navToCollection('smallest'); });
 $('menuHome').addEventListener('click', ()=>{ setMenu(false); scrollToTop(); });
-/* header nav (desktop) + burger-menu links: each link scrolls to its rail
-   section — The Collection to the top of the collection, the rest to their
-   rail. On a category page there is one rail, so every link lands there. */
+/* header nav (desktop) + burger-menu links: the header has ONE link now
+   (The Collection only, per Faizan 18 Dec) — it shows the default Totes
+   rail; the menu links switch to their rail. */
 function navToCollection(cat){
   ensureCollection();
-  const sec=(cat && cat!=='all') ? $('rail-'+cat) : null;
-  (sec||$('collection')).scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'start'});
-  document.querySelectorAll('.hdrNav a').forEach(a=>a.classList.toggle('on', a.dataset.nav===cat));
+  setRailFilter((cat && cat!=='all') ? cat : 'totes');
+  $('collection').scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'start'});
 }
 document.querySelectorAll('.hdrNav a').forEach(a=>a.addEventListener('click', e=>{
   e.preventDefault(); userInteract(); navToCollection(a.dataset.nav);
@@ -1707,7 +1664,7 @@ document.addEventListener('click', e=>{
   setMenu(false);
 });
 
-/* ================= OUR COLLECTION (4 stacked rails by size, 18 Dec) ================= */
+/* ================= OUR COLLECTION (one rail + 4 size buttons, 18 Dec fix) ================= */
 /* One card per PRODUCT. GG/PE/Dior appear once, as their first colour
    (the representative image — NOT the wide group shot, which renders tiny).
    Click a rep → its category page (one rail of all colours there). Click a
@@ -1757,7 +1714,7 @@ function railYc(x, Wc, g){
    hang on that full-width cord, so their tops use cordWc too. */
 function railLayout(rail){
   const g=railGeom(), u=uPx(), n=rail.items.length;
-  const zone=$('colRail-'+rail.id);
+  const zone=$('colRail');
   const Wc=g.start + Math.max(0,n-1)*g.gap + g.bagW + 60; /* natural content width */
   const availWc=zone.clientWidth/u;
   return {g, gap:g.gap, Wc, cordWc:Math.max(Wc, availWc)};
@@ -1765,39 +1722,38 @@ function railLayout(rail){
 /* positions every bag on its rail's cord + draws the cord; re-run on build / resize */
 function layoutRail(){
   if (!colBuilt) return;
+  const rail=RAILS.find(r=>r.id===colFilter)||RAILS[0];
   const u=uPx();
-  RAILS.forEach(rail=>{
-    const {g, gap, cordWc}=railLayout(rail);
-    const track=$('colRailTrack-'+rail.id), svg=$('colRailSvg-'+rail.id), zone=$('colRail-'+rail.id);
-    track.style.width=(cordWc*u)+'px';
-    /* the sagging cord: one quadratic across the whole cord (full width) */
-    svg.setAttribute('width', cordWc*u);
-    svg.setAttribute('height', zone.clientHeight);
-    const y0=g.railTop*u, yc=(g.railTop+2*g.sag)*u;
-    const d='M0 '+y0.toFixed(2)+' Q '+(cordWc*u/2).toFixed(2)+' '+yc.toFixed(2)+' '+(cordWc*u).toFixed(2)+' '+y0.toFixed(2);
-    svg.querySelectorAll('path').forEach(p=>p.setAttribute('d', d));
-    svg.querySelector('.col-rail-shadow').setAttribute('stroke-width', (3*u).toFixed(2));
-    svg.querySelector('.col-rail-main').setAttribute('stroke-width', (5.2*u).toFixed(2));
-    svg.querySelector('.col-rail-hi').setAttribute('stroke-width', (1.1*u).toFixed(2));
-    svg.querySelector('.col-rail-shadow').setAttribute('transform', 'translate(0 '+(4*u).toFixed(2)+')');
-    svg.querySelector('.col-rail-hi').setAttribute('transform', 'translate(0 '+(-1.3*u).toFixed(2)+')');
-    track.querySelectorAll('.col-bag').forEach((el,j)=>{
-      const x=g.start + j*gap;
-      el.style.left=(x*u)+'px';
-      el.style.top=((railYc(x, cordWc, g)-13)*u)+'px'; /* hook ring (cy 13) sits on the cord */
-    });
-    updateRailProgress(rail);
+  const {g, gap, cordWc}=railLayout(rail);
+  const track=$('colRailTrack'), svg=$('colRailSvg'), zone=$('colRail');
+  track.style.width=(cordWc*u)+'px';
+  /* the sagging cord: one quadratic across the whole cord (full width) */
+  svg.setAttribute('width', cordWc*u);
+  svg.setAttribute('height', zone.clientHeight);
+  const y0=g.railTop*u, yc=(g.railTop+2*g.sag)*u;
+  const d='M0 '+y0.toFixed(2)+' Q '+(cordWc*u/2).toFixed(2)+' '+yc.toFixed(2)+' '+(cordWc*u).toFixed(2)+' '+y0.toFixed(2);
+  svg.querySelectorAll('path').forEach(p=>p.setAttribute('d', d));
+  svg.querySelector('.col-rail-shadow').setAttribute('stroke-width', (3*u).toFixed(2));
+  svg.querySelector('.col-rail-main').setAttribute('stroke-width', (5.2*u).toFixed(2));
+  svg.querySelector('.col-rail-hi').setAttribute('stroke-width', (1.1*u).toFixed(2));
+  svg.querySelector('.col-rail-shadow').setAttribute('transform', 'translate(0 '+(4*u).toFixed(2)+')');
+  svg.querySelector('.col-rail-hi').setAttribute('transform', 'translate(0 '+(-1.3*u).toFixed(2)+')');
+  track.querySelectorAll('.col-bag').forEach((el,j)=>{
+    const x=g.start + j*gap;
+    el.style.left=(x*u)+'px';
+    el.style.top=((railYc(x, cordWc, g)-13)*u)+'px'; /* hook ring (cy 13) sits on the cord */
   });
+  updateRailProgress();
 }
-function updateRailProgress(rail){
-  const zone=$('colRail-'+rail.id), thumb=$('colProgThumb-'+rail.id);
+function updateRailProgress(){
+  const zone=$('colRail'), thumb=$('colProgThumb');
   const max=zone.scrollWidth-zone.clientWidth;
   if (max<=0){ thumb.style.width='100%'; thumb.style.left='0%'; return; }
   const w=Math.max(12, zone.clientWidth/zone.scrollWidth*100);
   thumb.style.width=w+'%';
   thumb.style.left=(zone.scrollLeft/max*(100-w))+'%';
 }
-function updateColProgress(){ if (!colBuilt) return; RAILS.forEach(updateRailProgress); }
+function updateColProgress(){ if (!colBuilt) return; updateRailProgress(); }
 /* The rails are built only when the section nears the viewport — lazy
    thumbs would otherwise all load at boot and blow the initial-load budget. */
 function ensureCollection(){ if (!colBuilt){ colBuilt=true; buildCollection(); } }
@@ -1809,48 +1765,87 @@ function initCollectionLazy(){
     io.observe($('collection'));
   } else ensureCollection();
 }
-function buildCollection(){
-  RAILS.forEach(rail=>{
-    const frag=document.createDocumentFragment();
-    railData(rail).forEach((d,k)=>{
-      const bag=d;
-      const g=document.createElement('div');
-      g.className='col-bag col-in'; g.dataset.key=d.key; g.dataset.code=d.code;
-      g.dataset.itemkey=d.itemKey;
-      const lift=document.createElement('div'); lift.className='col-lift';
-      lift.style.animationDelay=(k*60)+'ms'; /* stagger resets per rail — no empty-rail delay on render */
-      lift.innerHTML='<svg class="col-hook" viewBox="0 0 12 18" aria-hidden="true"><path d="M6 1 C6 5 6 7 6 9.5" stroke="#3E2F2F" stroke-width="1.6" fill="none"></path><circle cx="6" cy="13" r="3.4" fill="none" stroke="#B08D57" stroke-width="1.4"></circle></svg>';
-      const imgWrap=document.createElement('div'); imgWrap.className='col-bagimg';
-      imgWrap.appendChild(makePicture(bag,'thumb',true).pic);
-      lift.appendChild(imgWrap);
-      const sh=document.createElement('div'); sh.className='col-bagshadow'; lift.appendChild(sh);
-      const nm=document.createElement('div'); nm.className='col-bagname';
-      const nn=document.createElement('span'); nn.className='col-bagname-n'; nn.textContent=bag.name; nm.appendChild(nn);
-      const nc=document.createElement('span'); nc.className='col-bagname-c'; nc.textContent=d.sub; nm.appendChild(nc);
-      lift.appendChild(nm);
-      const fav=document.createElement('button');
-      fav.type='button'; fav.className='col-fav';
-      fav.setAttribute('aria-pressed', wishlist.has(d.itemKey)?'true':'false');
-      fav.setAttribute('aria-label', 'Save '+bag.name);
-      fav.innerHTML='<svg><use href="#ic-heart"/></svg>';
-      fav.addEventListener('click', e=>{ e.stopPropagation(); toggleFav(d.itemKey, fav); });
-      lift.appendChild(fav);
-      const hit=document.createElement('button');
-      hit.type='button'; hit.className='col-hit';
-      if (d.rep){
-        hit.setAttribute('aria-label', d.name+', '+d.code+' — open the '+d.name+' page');
-        hit.addEventListener('click', ()=>{ userInteract(); location.href=d.page; });
-      } else {
-        hit.setAttribute('aria-label', d.name+', '+d.code+' — order this bag');
-        hit.addEventListener('click', ()=>orderBag(d));
-      }
-      lift.appendChild(hit);
-      g.appendChild(lift);
-      frag.appendChild(g);
-    });
-    $('colRailTrack-'+rail.id).appendChild(frag);
-    bindRailZone(rail);
+/* ONE rail + 4 size buttons (18 Dec fix — Faizan: "ak he rail show ho lkn
+   ply jasy btn bnaye huy thy asy he btn bnao 4"). A button click re-renders
+   the single rail for that size group; the rail's --imgh (set via the
+   section's data-rail) keeps every visible image exactly equal. */
+let colFilter='totes';
+const RAIL_HEAD={
+  totes:'Totes <span>&mdash; 7 styles</span>',
+  biggest:'Biggest Handbags <span>&mdash; 8 styles</span>',
+  middle:'Middle Handbags <span>&mdash; 9 styles</span>',
+  smallest:'Smallest Handbags <span>&mdash; 3 styles</span>'
+};
+const RAIL_ARIA={
+  totes:'Totes rail — scroll sideways to browse the bags',
+  biggest:'Biggest handbags rail — scroll sideways to browse the bags',
+  middle:'Middle handbags rail — scroll sideways to browse the bags',
+  smallest:'Smallest handbags rail — scroll sideways to browse the bags'
+};
+function renderRailCards(rail, animate){
+  const track=$('colRailTrack');
+  track.querySelectorAll('.col-bag').forEach(el=>el.remove());
+  const frag=document.createDocumentFragment();
+  railData(rail).forEach((d,k)=>{
+    const bag=d;
+    const g=document.createElement('div');
+    g.className=animate?'col-bag col-in':'col-bag'; g.dataset.key=d.key; g.dataset.code=d.code;
+    g.dataset.itemkey=d.itemKey;
+    const lift=document.createElement('div'); lift.className='col-lift';
+    if (animate) lift.style.animationDelay=(k*60)+'ms'; /* entrance stagger on first build only */
+    lift.innerHTML='<svg class="col-hook" viewBox="0 0 12 18" aria-hidden="true"><path d="M6 1 C6 5 6 7 6 9.5" stroke="#3E2F2F" stroke-width="1.6" fill="none"></path><circle cx="6" cy="13" r="3.4" fill="none" stroke="#B08D57" stroke-width="1.4"></circle></svg>';
+    const imgWrap=document.createElement('div'); imgWrap.className='col-bagimg';
+    imgWrap.appendChild(makePicture(bag,'thumb',true).pic);
+    lift.appendChild(imgWrap);
+    const sh=document.createElement('div'); sh.className='col-bagshadow'; lift.appendChild(sh);
+    const nm=document.createElement('div'); nm.className='col-bagname';
+    const nn=document.createElement('span'); nn.className='col-bagname-n'; nn.textContent=bag.name; nm.appendChild(nn);
+    const nc=document.createElement('span'); nc.className='col-bagname-c'; nc.textContent=d.sub; nm.appendChild(nc);
+    lift.appendChild(nm);
+    const fav=document.createElement('button');
+    fav.type='button'; fav.className='col-fav';
+    fav.setAttribute('aria-pressed', wishlist.has(d.itemKey)?'true':'false');
+    fav.setAttribute('aria-label', 'Save '+bag.name);
+    fav.innerHTML='<svg><use href="#ic-heart"/></svg>';
+    fav.addEventListener('click', e=>{ e.stopPropagation(); toggleFav(d.itemKey, fav); });
+    lift.appendChild(fav);
+    const hit=document.createElement('button');
+    hit.type='button'; hit.className='col-hit';
+    if (d.rep){
+      hit.setAttribute('aria-label', d.name+', '+d.code+' — open the '+d.name+' page');
+      hit.addEventListener('click', ()=>{ userInteract(); location.href=d.page; });
+    } else {
+      hit.setAttribute('aria-label', d.name+', '+d.code+' — order this bag');
+      hit.addEventListener('click', ()=>orderBag(d));
+    }
+    lift.appendChild(hit);
+    g.appendChild(lift);
+    frag.appendChild(g);
   });
+  track.appendChild(frag);
+}
+function setRailFilter(id){
+  ensureCollection();
+  const rail=RAILS.find(r=>r.id===id)||RAILS[0];
+  colFilter=rail.id;
+  const sec=$('rail-main');
+  sec.dataset.rail=rail.id; /* --imgh/--zh follow the active rail */
+  $('colRailHead').innerHTML=RAIL_HEAD[rail.id];
+  $('colRail').setAttribute('aria-label', RAIL_ARIA[rail.id]);
+  document.querySelectorAll('.col-catbtn').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.rail===rail.id)));
+  /* no entrance stagger on switch — cards appear at once (the old
+     setColFilter fix: the drop-in replay left the rail empty up to 2.3s) */
+  renderRailCards(rail, false);
+  layoutRail();
+  $('colRail').scrollTo({left:0, behavior: reducedMotion?'auto':'smooth'});
+  updateColProgress();
+  syncColSel(current); syncColFav();
+}
+document.querySelectorAll('.col-catbtn').forEach(b=>b.addEventListener('click', ()=>setRailFilter(b.dataset.rail)));
+function buildCollection(){
+  const rail=RAILS.find(r=>r.id===colFilter)||RAILS[0];
+  renderRailCards(rail, true);
+  bindRailZone();
   layoutRail();
   syncColSel(START); syncColFav();
 }
@@ -1884,14 +1879,14 @@ function syncColSel(i){
   if (!colBuilt) return;
   $('collection').querySelectorAll('.col-bag').forEach(c=>c.classList.toggle('col-sel', c.dataset.key==='b'+i));
 }
-$('colShopLink').addEventListener('click', ()=>{ ensureCollection(); ($('rail-totes')||$('collection')).scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'nearest'}); });
+$('colShopLink').addEventListener('click', ()=>{ ensureCollection(); setRailFilter('totes'); $('collection').scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'nearest'}); });
 /* per-rail scroll / wheel / drag wiring — vertical wheel over a rail scrolls
    it sideways; mouse drag scrolls it; a press without a real drag (>4px)
    is still a click, so rail hearts and bag clicks keep working */
 let railDrag=null, railDragMoved=false, railSuppressClick=false;
-function bindRailZone(rail){
-  const zone=$('colRail-'+rail.id);
-  zone.addEventListener('scroll', ()=>updateRailProgress(rail), {passive:true});
+function bindRailZone(){
+  const zone=$('colRail');
+  zone.addEventListener('scroll', ()=>updateColProgress(), {passive:true});
   zone.addEventListener('wheel', e=>{
     if (Math.abs(e.deltaX)>Math.abs(e.deltaY)) return; /* native horizontal scroll */
     const max=zone.scrollWidth-zone.clientWidth;
