@@ -537,21 +537,29 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .col-back{display:inline-flex;align-items:center;gap:calc(10*var(--u));margin-top:calc(18*var(--u));min-height:44px;padding:calc(10*var(--u)) calc(18*var(--u));border:1.5px solid #B08D57;border-radius:999px;background:transparent;color:#3E2F2F;font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;transition:background .25s ease,color .25s ease}
 .col-back:hover,.col-back:focus-visible{background:#B08D57;color:#F9F2E9;outline:none}
 .col-back svg{width:calc(16*var(--u));height:calc(16*var(--u))}
-/* 4 stacked rails by size (18 Dec): one section per size group, each with its
-   own heading, full-width cord and cards. --imgh = the rail's normalized
-   image height (its smallest bag's display height, u units); --zh = the zone
-   height that fits hook + image + shadow + name (incl. hover-lift slack). */
+/* ARTWORK-equal rails (19 Dec): --imgh used to be the IMAGE height, but the
+   artwork inside each cutout fills a different fraction of its canvas, so
+   equal images still showed mixed bag sizes (Gold Chloé f 0.78, Blush Pink
+   f 0.88 vs ~0.97 for the rest — measured opaque bbox, alpha>10). Each card
+   now gets --rh (image height) and --rs (up-shift cropping the empty canvas
+   above the artwork) from the ART map in JS, so the VISIBLE artwork is
+   exactly --ch tall on every card, tops and bottoms aligned, names on one
+   baseline. --ch = rail target T / 210 (bagW units); T is the largest artwork
+   height whose widest card still fits its 210u card. --bagW = card width
+   (210 desktop / 150 phone); --zslack = zone slack (195 / 164); --zh is
+   computed from them. */
 .col-railsec{margin-top:calc(40*var(--u))}
 .col-railsec:first-of-type{margin-top:calc(24*var(--u))}
 .col-railhead{font-size:calc(24*var(--u));font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;color:#3E2F2F}
 .col-railhead span{color:#6E6258;font-weight:700}
-.col-railsec[data-rail="totes"]{--imgh:263;--zh:458}
-.col-railsec[data-rail="biggest"]{--imgh:300;--zh:495}
-.col-railsec[data-rail="middle"]{--imgh:261;--zh:456}
-.col-railsec[data-rail="smallest"]{--imgh:251;--zh:446}
-.col-railsec[data-rail="gg"]{--imgh:251;--zh:446}
-.col-railsec[data-rail="pe"]{--imgh:268;--zh:463}
-.col-railsec[data-rail="dior"]{--imgh:281;--zh:476}
+.col-railsec{--bagW:210;--zslack:195;--zh:calc(var(--ch)*var(--bagW) + var(--zslack))}
+.col-railsec[data-rail="totes"]{--ch:1.2095;--imgh:254}
+.col-railsec[data-rail="biggest"]{--ch:1.3667;--imgh:287}
+.col-railsec[data-rail="middle"]{--ch:1.1333;--imgh:238}
+.col-railsec[data-rail="smallest"]{--ch:1.1619;--imgh:244}
+.col-railsec[data-rail="gg"]{--ch:1.1524;--imgh:242}
+.col-railsec[data-rail="pe"]{--ch:1.2286;--imgh:258}
+.col-railsec[data-rail="dior"]{--ch:1.3000;--imgh:273}
 /* rail zone: native horizontal scroll; the track inside is as wide as the
    hanging bags, so the SVG cord and the hooks scroll together. */
 .col-railzone{
@@ -563,15 +571,15 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .col-railzone.dragging{cursor:grabbing;user-select:none} /* P2-3: mouse-drag state */
 .col-railtrack{position:relative;height:100%}
 .col-railsvg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.col-bag{position:absolute;left:0;top:0;width:calc(210*var(--u));transform:translateX(-50%);z-index:1}
+.col-bag{position:absolute;left:0;top:0;width:calc(var(--bagW,210)*var(--u));transform:translateX(-50%);z-index:1}
 .col-bag[hidden]{display:none}
 .col-bag.col-sel{z-index:4}
 .col-lift{position:relative;transition:transform .42s cubic-bezier(.22,1,.36,1);transform-origin:50% 0}
 .col-bag.col-sel .col-lift{transform:translateY(calc(4*var(--u))) scale(1.02)}
 .col-hook{display:block;width:calc(12*var(--u));height:calc(18*var(--u));margin:0 auto}
-.col-bagimg{position:relative;margin-top:calc(-2*var(--u))}
-.col-bagimg picture{display:flex;justify-content:center}
-.col-bagimg img{display:block;height:calc(var(--imgh,270)*var(--u));width:auto;max-width:100%}
+.col-bagimg{position:relative;margin-top:calc(-2*var(--u));height:calc(var(--ch,1.2857)*var(--bagW,210)*var(--u));overflow:hidden}
+.col-bagimg picture{display:flex;justify-content:center;margin-top:calc(var(--rs,0)*var(--bagW,210)*var(--u))}
+.col-bagimg img{display:block;height:calc(var(--rh,1.2857)*var(--bagW,210)*var(--u));width:auto;max-width:100%}
 .col-bagshadow{
   width:70%;height:calc(14*var(--u));margin:calc(4*var(--u)) auto 0;border-radius:50%;
   background:radial-gradient(closest-side,rgba(70,52,34,.16),transparent);
@@ -673,14 +681,15 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .collection{padding:calc(40*var(--u)) calc(20*var(--u)) calc(44*var(--u))}
   .col-headline{font-size:calc(30*var(--u))}
   .col-railhead{font-size:calc(19*var(--u))}
-  .col-railsec[data-rail="totes"]{--imgh:188;--zh:352}
-  .col-railsec[data-rail="biggest"]{--imgh:214;--zh:378}
-  .col-railsec[data-rail="middle"]{--imgh:186;--zh:350}
-  .col-railsec[data-rail="smallest"]{--imgh:179;--zh:343}
-  .col-railsec[data-rail="gg"]{--imgh:179;--zh:343}
-  .col-railsec[data-rail="pe"]{--imgh:191;--zh:355}
-  .col-railsec[data-rail="dior"]{--imgh:201;--zh:365}
-  .col-bag{width:calc(150*var(--u))}
+  .col-railsec{--bagW:150;--zslack:164}
+  .col-railsec[data-rail="totes"]{--imgh:181}
+  .col-railsec[data-rail="biggest"]{--imgh:205}
+  .col-railsec[data-rail="middle"]{--imgh:170}
+  .col-railsec[data-rail="smallest"]{--imgh:174}
+  .col-railsec[data-rail="gg"]{--imgh:173}
+  .col-railsec[data-rail="pe"]{--imgh:184}
+  .col-railsec[data-rail="dior"]{--imgh:195}
+  .col-bag{width:calc(var(--bagW,150)*var(--u))}
   /* P2-5 (bug-hunt fix): 13u rail names overrun the rail pitch on phones —
      "White Leather Handbag" × "Taupe Bow Handbag" overlapped 19.2px at 390
      and 14.0px at 320. 11.5u here + the 150u mobile gap in railGeom() clears
@@ -1718,6 +1727,19 @@ function initCollectionLazy(){
     io.observe($('collection'));
   } else ensureCollection();
 }
+/* ARTWORK-equal rails (19 Dec): measured opaque bbox (alpha>10) of every
+   rail cutout — [f, tf]: f = artwork height / canvas height, tf = artwork
+   top / canvas height. Most bags are tight-trimmed (f ~0.96-0.99); the
+   outliers are Gold Chloé (f 0.780, tf 0.213 — 287px empty canvas above
+   the chain) and Blush Pink (f 0.875, tf 0.111 — 46px above the handle).
+   RAIL_T is the rail's artwork target in desktop u: the largest height
+   whose widest card still fits its 210u card (binding bag per rail:
+   totes pr3, biggest Gold Chloé, middle pr8, smallest pr9, gg mint,
+   pe red, dior black). The card builder sets --rh (image height) and
+   --rs (up-shift) per card so the visible artwork is exactly RAIL_T
+   tall, tops and bottoms aligned. No image files changed; hero untouched. */
+const ART={'cat-dior-black':[0.9749,0.0122],'cat-dior-brown':[0.9737,0.0131],'cat-dior-cream':[0.9649,0.0160],'cat-dior-cream-plain':[0.9793,0.0100],'cat-dior-red':[0.9798,0.0097],'cat-gg-black':[0.9684,0.0152],'cat-gg-cream':[0.9682,0.0178],'cat-gg-lavender':[0.9701,0.0143],'cat-gg-magenta':[0.9690,0.0167],'cat-gg-maroon':[0.9691,0.0160],'cat-gg-mint':[0.9674,0.0175],'cat-gg-tan':[0.9697,0.0140],'cat-pe-red':[0.9658,0.0185],'cat-pe-white':[0.9840,0.0080],'cat-pe-yellow':[0.9671,0.0151],'cat-s1-pink-dclasp':[0.9608,0.0196],'cat-s10-jimmy-choo':[0.9732,0.0151],'cat-s11-chloe-pom':[0.9690,0.0155],'cat-s12-chloe-gold':[0.7797,0.2129],'cat-s13-marc-tote':[0.9715,0.0147],'cat-s2-ar-tote':[0.9584,0.0195],'cat-s3-green-dclasp':[0.9720,0.0140],'cat-s4-chain-tote':[0.9701,0.0139],'cat-s5-purple-velvet':[0.9564,0.0218],'cat-s6-forever-young':[0.9630,0.0185],'cat-s7-ck-tote':[0.9658,0.0181],'cat-s8-blush-croc':[0.9701,0.0149],'cat-s9-pink-bow':[0.9651,0.0185],'pr1':[0.9629,0.0371],'pr10':[0.9647,0.0176],'pr11':[0.9691,0.0166],'pr2':[0.9718,0.0130],'pr3':[0.9676,0.0175],'pr4':[0.9663,0.0169],'pr5':[0.9707,0.0146],'pr66':[0.9857,0.0143],'pr7':[0.9839,0.0161],'pr8':[0.8750,0.1106],'pr9':[0.9589,0.0206]};
+const RAIL_T={"totes": 254, "biggest": 287, "middle": 238, "smallest": 244, "gg": 242, "pe": 258, "dior": 273};
 function buildCollection(){
   RAILS.forEach(rail=>{
     const frag=document.createDocumentFragment();
@@ -1726,6 +1748,7 @@ function buildCollection(){
       const g=document.createElement('div');
       g.className='col-bag col-in'; g.dataset.key=d.key; g.dataset.code=d.code;
       g.dataset.itemkey=d.itemKey;
+      const _a=ART[d.file]; if(_a){const _R=RAIL_T[rail.id]/_a[0];g.style.setProperty('--rh',(_R/210).toFixed(4));g.style.setProperty('--rs',(-(_R*_a[1])/210).toFixed(4));}
       const lift=document.createElement('div'); lift.className='col-lift';
       lift.style.animationDelay=(k*60)+'ms'; /* stagger resets per rail — no empty-rail delay on render */
       lift.innerHTML='<svg class="col-hook" viewBox="0 0 12 18" aria-hidden="true"><path d="M6 1 C6 5 6 7 6 9.5" stroke="#3E2F2F" stroke-width="1.6" fill="none"></path><circle cx="6" cy="13" r="3.4" fill="none" stroke="#B08D57" stroke-width="1.4"></circle></svg>';
