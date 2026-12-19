@@ -562,9 +562,9 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .col-railhead span{color:#6E6258;font-weight:700}
 .col-railsec{--bagW:210;--zslack:195;--zh:calc(var(--ch)*var(--bagW) + var(--zslack))}
 .col-railsec[data-rail="totes"]{--ch:1.2095;--imgh:254}
-.col-railsec[data-rail="biggest"]{--ch:1.3667;--imgh:287}
+.col-railsec[data-rail="biggest"]{--ch:1.3714;--imgh:288}
 .col-railsec[data-rail="middle"]{--ch:1.1333;--imgh:238}
-.col-railsec[data-rail="smallest"]{--ch:1.1619;--imgh:244}
+.col-railsec[data-rail="smallest"]{--ch:1.1810;--imgh:248}
 .col-railsec[data-rail="gg"]{--ch:1.1524;--imgh:242}
 .col-railsec[data-rail="pe"]{--ch:1.2286;--imgh:258}
 .col-railsec[data-rail="dior"]{--ch:1.3000;--imgh:273}
@@ -693,9 +693,9 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .col-catbtn-short{display:inline}
   .col-railsec{--bagW:150;--zslack:164}
   .col-railsec[data-rail="totes"]{--imgh:181}
-  .col-railsec[data-rail="biggest"]{--imgh:205}
+  .col-railsec[data-rail="biggest"]{--imgh:206}
   .col-railsec[data-rail="middle"]{--imgh:170}
-  .col-railsec[data-rail="smallest"]{--imgh:174}
+  .col-railsec[data-rail="smallest"]{--imgh:177}
   .col-railsec[data-rail="gg"]{--imgh:173}
   .col-railsec[data-rail="pe"]{--imgh:184}
   .col-railsec[data-rail="dior"]{--imgh:195}
@@ -826,9 +826,9 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   <nav class="menu" id="menu" aria-label="Site menu" hidden>
     <button type="button" id="menuCollection"><span class="mName">Our Collection</span><span class="mSub">27 styles — 4 rails</span></button>
     <button type="button" id="menuTotes"><span class="mName">Totes</span><span class="mSub">7 styles — embroidered totes</span></button>
-    <button type="button" id="menuBiggest"><span class="mName">Biggest Handbags</span><span class="mSub">8 styles — the tallest bags</span></button>
-    <button type="button" id="menuMiddle"><span class="mName">Middle Handbags</span><span class="mSub">9 styles</span></button>
-    <button type="button" id="menuSmallest"><span class="mName">Smallest Handbags</span><span class="mSub">3 styles — the smallest bags</span></button>
+    <button type="button" id="menuBiggest"><span class="mName">Biggest Handbags</span><span class="mSub">6 styles — the tallest bags</span></button>
+    <button type="button" id="menuMiddle"><span class="mName">Middle Handbags</span><span class="mSub">10 styles</span></button>
+    <button type="button" id="menuSmallest"><span class="mName">Smallest Handbags</span><span class="mSub">4 styles — the smallest bags</span></button>
     <button type="button" id="menuHome"><span class="mName">Home</span><span class="mSub">Back to the wheel</span></button>
   </nav>
 
@@ -908,9 +908,9 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
     <h2 class="col-headline">Our Collection</h2>
     <div class="col-catbtns" role="group" aria-label="Filter by size">
       <button type="button" class="col-catbtn" data-rail="totes" aria-pressed="true"><span class="col-catbtn-full">Shop Totes &mdash; 7 styles</span><span class="col-catbtn-short">Totes &mdash; 7</span></button>
-      <button type="button" class="col-catbtn" data-rail="biggest" aria-pressed="false"><span class="col-catbtn-full">Biggest Handbags &mdash; 8 styles</span><span class="col-catbtn-short">Biggest &mdash; 8</span></button>
-      <button type="button" class="col-catbtn" data-rail="middle" aria-pressed="false"><span class="col-catbtn-full">Middle Handbags &mdash; 9 styles</span><span class="col-catbtn-short">Middle &mdash; 9</span></button>
-      <button type="button" class="col-catbtn" data-rail="smallest" aria-pressed="false"><span class="col-catbtn-full">Smallest Handbags &mdash; 3 styles</span><span class="col-catbtn-short">Smallest &mdash; 3</span></button>
+      <button type="button" class="col-catbtn" data-rail="biggest" aria-pressed="false"><span class="col-catbtn-full">Biggest Handbags &mdash; 6 styles</span><span class="col-catbtn-short">Biggest &mdash; 6</span></button>
+      <button type="button" class="col-catbtn" data-rail="middle" aria-pressed="false"><span class="col-catbtn-full">Middle Handbags &mdash; 10 styles</span><span class="col-catbtn-short">Middle &mdash; 10</span></button>
+      <button type="button" class="col-catbtn" data-rail="smallest" aria-pressed="false"><span class="col-catbtn-full">Smallest Handbags &mdash; 4 styles</span><span class="col-catbtn-short">Smallest &mdash; 4</span></button>
     </div>
     <div class="col-railsec" data-rail="totes" id="rail-main">
       <h3 class="col-railhead" id="colRailHead">Totes <span>&mdash; 7 styles</span></h3>
@@ -1691,9 +1691,9 @@ let colBuilt=false;
    by CSS to that rail's smallest height (see --imgh). */
 const RAILS=[
   {id:'totes', items:[{num:'01'},{num:'03'},{num:'05'},{num:'07'},{num:'09'},{num:'10'},{num:'11'}]},
-  {id:'biggest', items:[{num:'14'},{num:'27'},{num:'26'},{num:'16'},{num:'17'},{num:'22'},{num:'25'},{rep:'dior'}]},
-  {id:'middle', items:[{num:'24'},{num:'13'},{num:'18'},{num:'08'},{num:'02'},{num:'15'},{rep:'pe'},{num:'23'},{num:'06'}]},
-  {id:'smallest', items:[{num:'21'},{rep:'gg'},{num:'04'}]}
+  {id:'biggest', items:[{num:'14'},{num:'16'},{num:'17'},{num:'22'},{num:'25'},{rep:'dior'}]},
+  {id:'middle', items:[{num:'24'},{num:'13'},{num:'18'},{num:'08'},{num:'02'},{num:'15'},{num:'23'},{num:'06'},{rep:'gg'},{num:'04'}]},
+  {id:'smallest', items:[{num:'21'},{num:'27'},{num:'26'},{rep:'pe'}]}
 ];
 function railData(rail){
   return rail.items.map(it=>{
@@ -1780,9 +1780,9 @@ function initCollectionLazy(){
 let colFilter='totes';
 const RAIL_HEAD={
   totes:'Totes <span>&mdash; 7 styles</span>',
-  biggest:'Biggest Handbags <span>&mdash; 8 styles</span>',
-  middle:'Middle Handbags <span>&mdash; 9 styles</span>',
-  smallest:'Smallest Handbags <span>&mdash; 3 styles</span>'
+  biggest:'Biggest Handbags <span>&mdash; 6 styles</span>',
+  middle:'Middle Handbags <span>&mdash; 10 styles</span>',
+  smallest:'Smallest Handbags <span>&mdash; 4 styles</span>'
 };
 const RAIL_ARIA={
   totes:'Totes rail — scroll sideways to browse the bags',
@@ -1797,12 +1797,12 @@ const RAIL_ARIA={
    the chain) and Blush Pink (f 0.875, tf 0.111 — 46px above the handle).
    RAIL_T is the rail's artwork target in desktop u: the largest height
    whose widest card still fits its 210u card (binding bag per rail:
-   totes pr3, biggest Gold Chloé, middle pr8, smallest pr9, gg mint,
+   totes pr3, biggest Dior Cream, middle pr8, smallest Pink D-Clasp, gg mint,
    pe red, dior black). The card builder sets --rh (image height) and
    --rs (up-shift) per card so the visible artwork is exactly RAIL_T
    tall, tops and bottoms aligned. No image files changed; hero untouched. */
 const ART={'cat-dior-black':[0.9749,0.0122],'cat-dior-brown':[0.9737,0.0131],'cat-dior-cream':[0.9649,0.0160],'cat-dior-cream-plain':[0.9793,0.0100],'cat-dior-red':[0.9798,0.0097],'cat-gg-black':[0.9684,0.0152],'cat-gg-cream':[0.9682,0.0178],'cat-gg-lavender':[0.9701,0.0143],'cat-gg-magenta':[0.9690,0.0167],'cat-gg-maroon':[0.9691,0.0160],'cat-gg-mint':[0.9674,0.0175],'cat-gg-tan':[0.9697,0.0140],'cat-pe-red':[0.9658,0.0185],'cat-pe-white':[0.9840,0.0080],'cat-pe-yellow':[0.9671,0.0151],'cat-s1-pink-dclasp':[0.9608,0.0196],'cat-s10-jimmy-choo':[0.9732,0.0151],'cat-s11-chloe-pom':[0.9690,0.0155],'cat-s12-chloe-gold':[0.7797,0.2129],'cat-s13-marc-tote':[0.9715,0.0147],'cat-s2-ar-tote':[0.9584,0.0195],'cat-s3-green-dclasp':[0.9720,0.0140],'cat-s4-chain-tote':[0.9701,0.0139],'cat-s5-purple-velvet':[0.9564,0.0218],'cat-s6-forever-young':[0.9630,0.0185],'cat-s7-ck-tote':[0.9658,0.0181],'cat-s8-blush-croc':[0.9701,0.0149],'cat-s9-pink-bow':[0.9651,0.0185],'pr1':[0.9629,0.0371],'pr10':[0.9647,0.0176],'pr11':[0.9691,0.0166],'pr2':[0.9718,0.0130],'pr3':[0.9676,0.0175],'pr4':[0.9663,0.0169],'pr5':[0.9707,0.0146],'pr66':[0.9857,0.0143],'pr7':[0.9839,0.0161],'pr8':[0.8750,0.1106],'pr9':[0.9589,0.0206]};
-const RAIL_T={"totes": 254, "biggest": 287, "middle": 238, "smallest": 244, "gg": 242, "pe": 258, "dior": 273};
+const RAIL_T={"totes": 254, "biggest": 288, "middle": 238, "smallest": 248, "gg": 242, "pe": 258, "dior": 273};
 function renderRailCards(rail, animate){
   const track=$('colRailTrack');
   track.querySelectorAll('.col-bag').forEach(el=>el.remove());
