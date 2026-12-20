@@ -640,7 +640,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .stage{
     position:relative;min-height:100svh;display:grid;
     grid-template-columns:minmax(0,1fr);
-    grid-template-rows:auto auto calc(470*var(--u)) auto auto auto;
+    grid-template-rows:auto calc(500*var(--u)) auto auto auto auto;
     padding:calc(20*var(--u)) calc(20*var(--u)) calc(26*var(--u));gap:calc(10*var(--u));
   }
   .stage>*{position:relative;left:auto;top:auto;right:auto;bottom:auto;transform:none}
@@ -651,17 +651,17 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .hdrRight{gap:calc(10*var(--u))}
   .savedBtn{width:max(44px,calc(40*var(--u)));height:max(44px,calc(40*var(--u)));margin:calc((40*var(--u) - max(44px,calc(40*var(--u))))/2)} /* P2-5: same 44px floor as the base rule, for the 40u mobile size */
   .savedBtn svg{width:26px;height:26px}
-  .prod{order:2;align-items:stretch;text-align:left}
+  .prod{order:3;align-items:stretch;text-align:left}
   .prod .handbagsLabel{font-size:calc(20*var(--u))}
   .prod .plist{margin-top:calc(12*var(--u));width:100%}
   .prod .headRow{justify-content:flex-start}
   .featList{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(4*var(--u)) calc(12*var(--u));margin-top:calc(8*var(--u))} /* #2: was 1fr 1fr — 3 children made a 2+1 orphan row on phones. 3-across here (tablets); phones drop to 1 column in the ≤600px rule below. */
   .featRow{margin-left:0;padding:calc(4*var(--u)) 0}
-  .hero{order:3;position:relative;height:calc(470*var(--u));overflow:hidden}
+  .hero{order:2;position:relative;height:calc(500*var(--u));overflow:hidden}
   /* giant: BOTH lines stacked at the top of the hero, clear of the bag below */
   .hero .giant{left:50%;top:calc(12*var(--u));transform:translateX(-50%);font-size:calc(44*var(--u)*var(--gk,1))}
   .hero .shadow{left:50%;top:97%;transform:translate(-50%,-50%);width:calc(300*var(--u));height:calc(24*var(--u))}
-  .hero .bagWrap{left:50%;top:calc(270*var(--u));transform:translate(-50%,-50%);--sw:calc(280*var(--u))}
+  .hero .bagWrap{left:50%;top:calc(282*var(--u));transform:translate(-50%,-50%);--sw:calc(300*var(--u))}
   .stage>.sel{order:4;justify-content:center;margin-top:calc(36*var(--u));margin-bottom:calc(36*var(--u))} /* bottom margin clears the pill's "Select" label hanging below the rail */
   .rail{width:calc(298*var(--u));padding:calc(36*var(--u)) calc(18*var(--u)) calc(44*var(--u));margin:calc(-36*var(--u)) calc(-18*var(--u)) calc(-44*var(--u))}
   .track{gap:calc(8*var(--u))}
