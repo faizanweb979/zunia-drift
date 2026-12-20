@@ -857,10 +857,6 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
     </div>
     <div class="col-foot">
       <div class="col-hint"><span class="col-hint-rule"></span><span class="col-hint-text"><span class="col-hint-hover">Hover a bag &middot; click to order</span><span class="col-hint-touch">Tap a bag to order</span></span></div>
-      <div class="col-foot-right">
-        <p class="col-copy">Handcrafted in small batches.<br>Ordered on WhatsApp. Made to be carried.</p>
-        <button type="button" class="col-shop-link" id="colShopLink">Shop the Collection <svg width="15" height="10" viewBox="0 0 15 10" aria-hidden="true"><path d="M0 5 H13 M9 1 L13 5 L9 9" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></button>
-      </div>
     </div>
   </div>
 </section>
@@ -1814,7 +1810,6 @@ function syncColSel(i){
   if (!colBuilt) return;
   $('collection').querySelectorAll('.col-bag').forEach(c=>c.classList.toggle('col-sel', c.dataset.key==='b'+i));
 }
-$('colShopLink').addEventListener('click', ()=>{ ensureCollection(); ($('rail-totes')||$('collection')).scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'nearest'}); });
 /* per-rail scroll / wheel / drag wiring — vertical wheel over a rail scrolls
    it sideways; mouse drag scrolls it; a press without a real drag (>4px)
    is still a click, so rail hearts and bag clicks keep working */
