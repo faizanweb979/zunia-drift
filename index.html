@@ -336,6 +336,24 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   font-size:calc(11*var(--u));font-weight:800;display:flex;align-items:center;justify-content:center;
 }
 .bagBtn .count[hidden]{display:none}
+/* 21 Dec 01:42 on Faizan's order — the "Bag" label is hidden by default (icon-only
+   button); on hover (or keyboard focus) it drops below the icon as a tooltip pill,
+   with a transition. */
+.bagBtn{position:relative}
+.bagBtn .bagLbl{
+  position:absolute;top:calc(100% + 6px);left:50%;
+  transform:translate(-50%,-4px);
+  opacity:0;visibility:hidden;pointer-events:none;
+  background:var(--esp);color:var(--gold);
+  font-size:12px;font-weight:700;letter-spacing:.04em;line-height:1;
+  padding:7px 11px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 4px 14px rgba(42,27,22,.25);
+  transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s;
+}
+.bagBtn:hover .bagLbl,.bagBtn:focus-visible .bagLbl{
+  opacity:1;visibility:visible;transform:translate(-50%,0);
+  transition:opacity .25s ease,transform .25s ease,visibility 0s;
+}
 
 /* ============ HAMBURGER + MENU (fixed header chrome; re-themes with the bag) ============ */
 /* P2-4 (bug-hunt fix): hit area >=44px while the visible circle stays --as —
@@ -740,6 +758,11 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
     font-size:16px;font-weight:900;letter-spacing:.04em;
   }
   .stickyCta button:active{transform:translateY(1px)}
+  /* 21 Dec 01:42 on Faizan's order — the fixed ADD TO BAG bar hides while the
+     collection is on screen (it belongs to the hero bag, not the rail);
+     it fades back in when the user scrolls back to the hero. */
+  .stickyCta{transition:opacity .3s ease,transform .3s ease}
+  .stickyCta.is-hidden{opacity:0;transform:translateY(100%);pointer-events:none}
   /* clearance so the fixed bar never covers the collection foot / page end.
      NOTE: margin-bottom does NOT work here — it collapses through body/html
      and is dropped at the viewport edge (scrollHeight unchanged in testing),
@@ -822,7 +845,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
     </nav>
     <div class="hdrRight">
       <button type="button" class="savedBtn" id="savedBtn" aria-label="Saved bags"><svg><use href="#ic-heart"/></svg><span class="savedCount" id="savedCount" hidden>0</span></button>
-      <button class="bagBtn" id="bagBtn" aria-label="Open bag and checkout"><span class="key"><svg><use href="#ic-bag"/></svg><span class="count" id="bagCount" hidden>0</span></span><span>Bag</span></button>
+      <button class="bagBtn" id="bagBtn" aria-label="Open bag and checkout"><span class="key"><svg><use href="#ic-bag"/></svg><span class="count" id="bagCount" hidden>0</span></span><span class="bagLbl" aria-hidden="true">Bag</span></button>
       <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
   </header>
@@ -1599,6 +1622,13 @@ $('prevBtn').addEventListener('click',()=>{ userInteract(); go(current-1); });
 $('nextBtn').addEventListener('click',()=>{ userInteract(); go(current+1); });
 $('addBtn').addEventListener('click',()=>{ addToBag(); });
 $('stickyAddBtn').addEventListener('click',()=>{ addToBag(); }); /* #3: sticky CTA bar (≤900px) adds the same bag */
+/* 21 Dec 01:42 — hide the fixed ADD TO BAG bar while the collection is on
+   screen (it belongs to the hero bag, not the rail); it fades back when the
+   user scrolls back to the hero. */
+if ('IntersectionObserver' in window) {
+  const stickyCtaEl = $('stickyCta');
+  new IntersectionObserver(([e]) => stickyCtaEl.classList.toggle('is-hidden', e.isIntersecting), { threshold: 0.05 }).observe($('collection'));
+}
 addEventListener('keydown',e=>{
   const tg=(e.target&&e.target.tagName)||'';
   if (tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA'){
