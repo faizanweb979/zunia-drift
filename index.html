@@ -133,6 +133,11 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 
 /* ============ 2. PRODUCT PANEL ============ */
 .prod{display:flex;flex-direction:column;align-items:flex-end;z-index:4;text-align:right}
+/* 21 Dec 01:09 on Faizan's order ("ya fazool lg rha haa") — the whole product panel
+   (TOTES label + model number/name + feature list) is hidden on ALL devices,
+   small and large. The spans stay in the DOM so the JS text updates keep working;
+   revert = delete this one line. */
+.prod{display:none}
 .prod .handbagsLabel{font-size:calc(38*var(--u));font-weight:900;letter-spacing:-.005em;color:var(--label);line-height:1} /* P2-2 (bug-hunt fix): was var(--pale) — near-white on light themes, contrast ~1.2-1.7. --label is the per-bag theme ink darkened to L10 on light bags / white on dark bags, so the label clears WCAG AA 4.5 against both --bgA and --bgB on all 11 themes at the same size/place. */
 .prod .plist{margin-top:calc(26*var(--u));width:calc(320*var(--u))}
 .prod .headRow{display:flex;align-items:center;justify-content:flex-end;gap:calc(12*var(--u))}
