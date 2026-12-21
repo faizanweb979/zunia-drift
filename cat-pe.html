@@ -98,10 +98,12 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
    dark ink (#3E3A3C) throughout — the bar is always white, so no theme vars
    here (on dark bags --ink is cream and would vanish on white). */
 .hdrBar{
-  position:absolute;top:0;left:0;right:0;z-index:5;height:calc(72*var(--u));
+  position:fixed;top:0;left:0;right:0;z-index:70;height:calc(72*var(--u));
   background:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
   padding:0 calc(46*var(--u));box-shadow:0 1px 0 rgba(62,47,47,.08);
+  transition:transform .35s cubic-bezier(.4,0,.2,1);will-change:transform;
 }
+.hdrBar.hdr-hidden{transform:translateY(-102%)}
 .brand{justify-self:start;display:flex;align-items:center;min-height:44px;margin-block:-1px;width:calc(160*var(--u));flex:none} /* P2-5 (bug-hunt fix): hit height >=44px (was 42px on phones, 37px on short desktop); the -1px vertical margins keep the layout footprint at the old 42px so the in-flow mobile header does not grow and push the hero down 2px — the 42px lockup stays centred in its 44px box at the same spot */
 .brand img{display:block;width:100%;height:auto}
 .brand:focus-visible{outline:calc(2*var(--u)) solid #B08D57;outline-offset:calc(3*var(--u))}
@@ -637,7 +639,8 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   }
   .stage>*{position:relative;left:auto;top:auto;right:auto;bottom:auto;transform:none}
   /* white header bar, full-bleed (bleeds past the stage's 20u padding); nav hides, links live in the burger menu */
-  .hdrBar{order:1;position:relative;height:auto;grid-template-columns:1fr auto;padding:calc(10*var(--u)) calc(20*var(--u)) calc(9*var(--u));margin:calc(-20*var(--u)) calc(-20*var(--u)) 0}
+  .hdrBar{order:1;position:fixed;top:0;left:0;right:0;height:auto;grid-template-columns:1fr auto;padding:calc(10*var(--u)) calc(20*var(--u)) calc(9*var(--u));margin:0}
+  body{padding-top:calc(42px + 19*var(--u))}
   .brand{width:120px}
   .hdrNav{display:none}
   .hdrRight{gap:calc(10*var(--u))}
@@ -2438,6 +2441,29 @@ addEventListener('resize',()=>{
   clearTimeout(rzT);
   rzT=setTimeout(()=>{ computeGk(BAGS[current].giant); slideRail(current,true); slidePill(current,true); if (colBuilt) layoutRail(); updateColProgress(); },150);
 });
+</script>
+<script>
+/* Sticky header (fineur-style): hide on scroll down, reveal on scroll up. */
+(function(){
+  var hdr=document.getElementById('hdrBar');
+  if(!hdr) return;
+  var lastY=window.scrollY, hidden=false, ticking=false;
+  function update(){
+    ticking=false;
+    var y=window.scrollY;
+    if(y>120 && y>lastY+4 && !hidden){
+      hdr.classList.add('hdr-hidden'); document.body.classList.add('hdr-hidden'); hidden=true;
+      var b=document.getElementById('burger');
+      if(b && b.getAttribute('aria-expanded')==='true') b.click();
+    } else if((y<lastY-4 || y<=120) && hidden){
+      hdr.classList.remove('hdr-hidden'); document.body.classList.remove('hdr-hidden'); hidden=false;
+    }
+    lastY=y;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(update); }
+  }, {passive:true});
+})();
 </script>
 </body>
 </html>

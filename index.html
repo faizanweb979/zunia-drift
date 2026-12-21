@@ -98,10 +98,12 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
    dark ink (#3E3A3C) throughout — the bar is always white, so no theme vars
    here (on dark bags --ink is cream and would vanish on white). */
 .hdrBar{
-  position:absolute;top:0;left:0;right:0;z-index:5;height:calc(72*var(--u));
+  position:fixed;top:0;left:0;right:0;z-index:70;height:calc(72*var(--u));
   background:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
   padding:0 calc(46*var(--u));box-shadow:0 1px 0 rgba(62,47,47,.08);
+  transition:transform .35s cubic-bezier(.4,0,.2,1);will-change:transform;
 }
+.hdrBar.hdr-hidden{transform:translateY(-102%)}
 .brand{justify-self:start;display:flex;align-items:center;min-height:44px;margin-block:-1px;width:calc(160*var(--u));flex:none} /* P2-5 (bug-hunt fix): hit height >=44px (was 42px on phones, 37px on short desktop); the -1px vertical margins keep the layout footprint at the old 42px so the in-flow mobile header does not grow and push the hero down 2px — the 42px lockup stays centred in its 44px box at the same spot */
 .brand img{display:block;width:100%;height:auto}
 .brand:focus-visible{outline:calc(2*var(--u)) solid #B08D57;outline-offset:calc(3*var(--u))}
@@ -550,7 +552,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   position:relative;z-index:2;
   background:#F9F2E9;color:#3E2F2F;
   padding:calc(72*var(--u)) calc(46*var(--u)) calc(64*var(--u));
-  overflow:hidden;
+  overflow:clip;
 }
 .col-inner{max-width:1320px;margin:0 auto}
 .col-headline{
@@ -568,6 +570,43 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .col-catbtn:hover,.col-catbtn:focus-visible{background:#B08D57;color:#F9F2E9;outline:none}
 .col-catbtn[aria-pressed="true"]{background:#3E2F2F;border-color:#3E2F2F;color:#F9F2E9}
 .col-catbtn-short{display:none}
+/* ============ FILTER + SORT TOOLBAR (fineur-style, adapted to ZUNIA) ============
+   Sticky toolbar under the header (top:0 once the header hides); Filter opens
+   a left drawer, Sort opens a bottom sheet on phones / a dropdown on desktop.
+   Filtering + sorting are client-side and instant — no page reload. */
+.col-tools{position:sticky;top:calc(72*var(--u));z-index:40;display:flex;align-items:center;justify-content:space-between;gap:calc(12*var(--u));background:#F9F2E9;padding:calc(12*var(--u)) 0;border-bottom:1px solid rgba(62,47,47,.14);margin-top:calc(20*var(--u));transition:top .3s ease}
+body.hdr-hidden .col-tools{top:0}
+.col-toolbtn{display:inline-flex;align-items:center;gap:calc(8*var(--u));border:1.5px solid #B08D57;border-radius:999px;background:transparent;color:#3E2F2F;font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;padding:calc(10*var(--u)) calc(18*var(--u));min-height:44px;cursor:pointer;transition:background .25s ease,color .25s ease}
+.col-toolbtn:hover,.col-toolbtn:focus-visible{background:#B08D57;color:#F9F2E9;outline:none}
+.col-toolbtn[aria-expanded="true"]{background:#3E2F2F;border-color:#3E2F2F;color:#F9F2E9}
+.col-tool-ic{width:calc(18*var(--u));height:calc(18*var(--u));flex:none}
+.col-tool-n{display:inline-flex;align-items:center;justify-content:center;min-width:calc(20*var(--u));height:calc(20*var(--u));border-radius:999px;background:#B08D57;color:#F9F2E9;font-size:calc(11*var(--u));padding:0 calc(5*var(--u))}
+.col-tool-res{font-size:calc(13*var(--u));letter-spacing:.12em;text-transform:uppercase;color:#A79B8E;white-space:nowrap}
+.col-pills{display:flex;flex-wrap:wrap;gap:calc(8*var(--u));margin-top:calc(12*var(--u))}
+.col-pill{display:inline-flex;align-items:center;gap:calc(6*var(--u));border:1px solid #B08D57;border-radius:999px;background:#fff;color:#3E2F2F;font-size:calc(13*var(--u));padding:calc(6*var(--u)) calc(12*var(--u));cursor:pointer}
+.col-pill:hover{background:#F9F2E9}
+.col-pill-x{font-size:calc(16*var(--u));line-height:1;color:#B08D57}
+.col-pills-clear{background:none;border:0;color:#B08D57;font-size:calc(13*var(--u));text-decoration:underline;cursor:pointer;padding:calc(6*var(--u)) calc(4*var(--u))}
+.col-sortpanel{position:absolute;top:calc(100% + 8px);right:0;min-width:260px;background:#fff;border:1px solid rgba(62,47,47,.15);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);z-index:45;padding:6px}
+.col-sortpanel button{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 14px;font-size:15px;color:#3E2F2F;cursor:pointer;border-radius:8px}
+.col-sortpanel button:hover{background:#F9F2E9}
+.col-sortpanel button[aria-selected="true"]{font-weight:700;color:#B08D57}
+.col-overlay{position:fixed;inset:0;background:rgba(24,10,4,.45);z-index:90;opacity:0;transition:opacity .3s ease}
+.col-overlay.show{opacity:1}
+.col-drawer{position:fixed;top:0;left:0;bottom:0;width:min(380px,88vw);background:#F9F2E9;color:#3E2F2F;z-index:100;transform:translateX(-102%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.25)}
+.col-drawer.show{transform:translateX(0)}
+.col-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:calc(18*var(--u)) calc(20*var(--u));border-bottom:1px solid rgba(62,47,47,.14)}
+.col-drawer-head h3{margin:0;font-size:calc(18*var(--u));letter-spacing:.14em;text-transform:uppercase;color:#3E2F2F}
+.col-drawer-x{background:none;border:0;font-size:calc(28*var(--u));line-height:1;color:#3E2F2F;cursor:pointer;padding:0 calc(4*var(--u))}
+.col-drawer-body{flex:1;overflow-y:auto;padding:calc(8*var(--u)) calc(20*var(--u))}
+.col-fgroup{border:0;border-bottom:1px solid rgba(62,47,47,.12);margin:0;padding:calc(16*var(--u)) 0}
+.col-fgroup legend{font-size:calc(13*var(--u));font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#B08D57;padding:0}
+.col-fopt{display:flex;align-items:center;gap:calc(10*var(--u));padding:calc(8*var(--u)) 0;font-size:calc(16*var(--u));cursor:pointer}
+.col-fopt input{width:18px;height:18px;accent-color:#B08D57;flex:none}
+.col-fopt em{margin-left:auto;font-style:normal;color:#A79B8E;font-size:calc(13*var(--u))}
+.col-drawer-foot{display:flex;gap:calc(10*var(--u));padding:calc(16*var(--u)) calc(20*var(--u)) calc(18*var(--u));border-top:1px solid rgba(62,47,47,.14)}
+.col-clear{flex:1;background:none;border:1.5px solid #B08D57;border-radius:999px;color:#3E2F2F;font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:calc(12*var(--u));cursor:pointer;min-height:44px}
+.col-apply{flex:2;background:#3E2F2F;border:1.5px solid #3E2F2F;border-radius:999px;color:#F9F2E9;font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:calc(12*var(--u));cursor:pointer;min-height:44px}
 /* ARTWORK-equal rails (19 Dec): --imgh used to be the IMAGE height, but the
    artwork inside each cutout fills a different fraction of its canvas, so
    equal images still showed mixed bag sizes (Gold Chloé f 0.78, Blush Pink
@@ -668,7 +707,8 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   }
   .stage>*{position:relative;left:auto;top:auto;right:auto;bottom:auto;transform:none}
   /* white header bar, full-bleed (bleeds past the stage's 20u padding); nav hides, links live in the burger menu */
-  .hdrBar{order:1;position:relative;height:auto;grid-template-columns:1fr auto;padding:calc(10*var(--u)) calc(20*var(--u)) calc(9*var(--u));margin:calc(-20*var(--u)) calc(-20*var(--u)) 0}
+  .hdrBar{order:1;position:fixed;top:0;left:0;right:0;height:auto;grid-template-columns:1fr auto;padding:calc(10*var(--u)) calc(20*var(--u)) calc(9*var(--u));margin:0}
+  body{padding-top:calc(42px + 19*var(--u))}
   .brand{width:120px}
   .hdrNav{display:none}
   .hdrRight{gap:calc(10*var(--u))}
@@ -710,6 +750,9 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .stage>.menu{position:fixed;top:calc(56*var(--u));right:calc(14*var(--u));width:min(280px,calc(100vw - 28px))}
   /* collection on small screens */
   .collection{padding:calc(40*var(--u)) calc(20*var(--u)) calc(44*var(--u))}
+  .col-tools{top:calc(42px + 19*var(--u))}
+  .col-sortpanel{position:fixed;left:0;right:0;bottom:0;top:auto;min-width:0;border-radius:16px 16px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));transform:translateY(102%);transition:transform .35s cubic-bezier(.4,0,.2,1);z-index:100}
+  .col-sortpanel.show{transform:translateY(0)}
   .col-headline{font-size:calc(30*var(--u))}
   .col-railhead{font-size:calc(19*var(--u))}
   .col-catbtn-full{display:none}
@@ -983,6 +1026,25 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
       <button type="button" class="col-catbtn" data-rail="middle" aria-pressed="false"><span class="col-catbtn-full">Middle Handbags &mdash; 10 styles</span><span class="col-catbtn-short">Middle &mdash; 10</span></button>
       <button type="button" class="col-catbtn" data-rail="smallest" aria-pressed="false"><span class="col-catbtn-full">Smallest Handbags &mdash; 4 styles</span><span class="col-catbtn-short">Smallest &mdash; 4</span></button>
     </div>
+    <div class="col-tools" id="colTools">
+      <button type="button" class="col-toolbtn" id="colFilterBtn" aria-expanded="false" aria-controls="colFilterDrawer">
+        <svg class="col-tool-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v5.5l-4 2.5v-8L3 5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        Filter <span class="col-tool-n" id="colFilterN" hidden>0</span>
+      </button>
+      <span class="col-tool-res" id="colToolRes" aria-live="polite">7 styles</span>
+      <button type="button" class="col-toolbtn" id="colSortBtn" aria-expanded="false" aria-controls="colSortPanel">
+        Sort: <span id="colSortLabel">Featured</span>
+        <svg class="col-tool-ic col-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="col-sortpanel" id="colSortPanel" role="listbox" aria-label="Sort bags" hidden>
+        <button type="button" role="option" data-sort="featured" aria-selected="true">Featured</button>
+        <button type="button" role="option" data-sort="name-asc" aria-selected="false">Name, A to Z</button>
+        <button type="button" role="option" data-sort="name-desc" aria-selected="false">Name, Z to A</button>
+        <button type="button" role="option" data-sort="num-asc" aria-selected="false">Model No., low to high</button>
+        <button type="button" role="option" data-sort="num-desc" aria-selected="false">Model No., high to low</button>
+      </div>
+    </div>
+    <div class="col-pills" id="colPills" hidden></div>
     <div class="col-railsec" data-rail="totes" id="rail-main">
       <h3 class="col-railhead" id="colRailHead">Totes <span>&mdash; 7 styles</span></h3>
       <div class="col-railzone" id="colRail" tabindex="0" role="region" aria-label="Totes rail — scroll sideways to browse the bags">
@@ -1842,7 +1904,7 @@ function railYc(x, Wc, g){
    while the gold cord spans the full container width (cordWc). The cards
    hang on that full-width cord, so their tops use cordWc too. */
 function railLayout(rail){
-  const g=railGeom(), u=uPx(), n=rail.items.length;
+  const g=railGeom(), u=uPx(), n=(document.querySelectorAll('#colRailTrack .col-bag').length)||rail.items.length;
   const zone=$('colRail');
   const Wc=g.start + Math.max(0,n-1)*g.gap + g.bagW + 60; /* natural content width */
   const availWc=zone.clientWidth/u;
@@ -1899,12 +1961,84 @@ function initCollectionLazy(){
    the single rail for that size group; the rail's --imgh (set via the
    section's data-rail) keeps every visible image exactly equal. */
 let colFilter='totes';
-const RAIL_HEAD={
-  totes:'Totes <span>&mdash; 7 styles</span>',
-  biggest:'Biggest Handbags <span>&mdash; 6 styles</span>',
-  middle:'Middle Handbags <span>&mdash; 10 styles</span>',
-  smallest:'Smallest Handbags <span>&mdash; 4 styles</span>'
-};
+let colSort='featured'; /* featured | name-asc | name-desc | num-asc | num-desc */
+let colFilt={sig:false, evd:false, saved:false}; /* collection + saved filters */
+const RAIL_NAME={totes:'Totes',biggest:'Biggest Handbags',middle:'Middle Handbags',smallest:'Smallest Handbags'};
+/* Filter + sort (fineur-style toolbar, client-side and instant — no page reload). */
+function colBagOf(d){
+  if(d.rep){ const c=CAT_COLOURS.find(x=>x.code===CATS[d.rep].code && x.colour===REP_COLOUR[d.rep]); return c; }
+  return BAGS[d.idx];
+}
+function applyColView(list){
+  let out=list.slice();
+  if(colFilt.sig || colFilt.evd){
+    out=out.filter(d=>{
+      const b=colBagOf(d);
+      const sig=(b.catShort||b.cat||'').toUpperCase().includes('SIGNATURE');
+      return (colFilt.sig && sig) || (colFilt.evd && !sig);
+    });
+  }
+  if(colFilt.saved){ out=out.filter(d=>wishlist.has(d.itemKey)); }
+  if(colSort==='name-asc') out.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(colSort==='name-desc') out.sort((a,b)=>b.name.localeCompare(a.name));
+  else if(colSort==='num-asc') out.sort((a,b)=>parseInt(a.num,10)-parseInt(b.num,10));
+  else if(colSort==='num-desc') out.sort((a,b)=>parseInt(b.num,10)-parseInt(a.num,10));
+  return out;
+}
+function updateColHead(){
+  const n=document.querySelectorAll('#colRailTrack .col-bag').length;
+  $('colRailHead').innerHTML=RAIL_NAME[colFilter]+' <span>&mdash; '+n+' style'+(n===1?'':'s')+'</span>';
+}
+function updateColTools(){
+  const res=$('colToolRes'); if(!res) return;
+  const n=document.querySelectorAll('#colRailTrack .col-bag').length;
+  const total=(RAILS.find(r=>r.id===colFilter)||RAILS[0]).items.length;
+  const filtered=colFilt.sig||colFilt.evd||colFilt.saved;
+  res.textContent=filtered?(n+' of '+total+' styles'):(total+' styles');
+  const applyN=$('colApplyN'); if(applyN) applyN.textContent=n;
+  const badge=$('colFilterN');
+  const items=[];
+  if(colFilt.sig) items.push({key:'sig',label:'Signature'});
+  if(colFilt.evd) items.push({key:'evd',label:'Everyday'});
+  if(colFilt.saved) items.push({key:'saved',label:'Saved only'});
+  if(badge){ badge.hidden=items.length===0; badge.textContent=items.length; }
+  const pills=$('colPills'); if(!pills) return;
+  if(!items.length){ pills.hidden=true; pills.innerHTML=''; return; }
+  pills.hidden=false; pills.innerHTML='';
+  items.forEach(function(it){
+    const b=document.createElement('button');
+    b.type='button'; b.className='col-pill';
+    b.setAttribute('aria-label','Remove filter '+it.label);
+    b.innerHTML='<span></span><span class="col-pill-x" aria-hidden="true">&times;</span>';
+    b.querySelector('span').textContent=it.label;
+    b.addEventListener('click',function(){
+      if(it.key==='sig') colFilt.sig=false;
+      if(it.key==='evd') colFilt.evd=false;
+      if(it.key==='saved') colFilt.saved=false;
+      syncColDrawer(); refreshColRail();
+    });
+    pills.appendChild(b);
+  });
+  const clear=document.createElement('button');
+  clear.type='button'; clear.className='col-pills-clear'; clear.textContent='Clear all';
+  clear.addEventListener('click',function(){ colFilt={sig:false,evd:false,saved:false}; syncColDrawer(); refreshColRail(); });
+  pills.appendChild(clear);
+}
+function syncColDrawer(){
+  document.querySelectorAll('input[name="col-size"]').forEach(function(r){ r.checked=(r.value===colFilter); });
+  const s=$('colFiltSig'), e=$('colFiltEvd'), v=$('colFiltSaved');
+  if(s) s.checked=colFilt.sig; if(e) e.checked=colFilt.evd; if(v) v.checked=colFilt.saved;
+}
+function refreshColRail(){
+  const rail=RAILS.find(r=>r.id===colFilter)||RAILS[0];
+  renderRailCards(rail,false);
+  updateColHead();
+  layoutRail();
+  $('colRail').scrollTo({left:0,behavior:'auto'});
+  updateColProgress();
+  syncColFav();
+  updateColTools();
+}
 const RAIL_ARIA={
   totes:'Totes rail — scroll sideways to browse the bags',
   biggest:'Biggest handbags rail — scroll sideways to browse the bags',
@@ -1928,7 +2062,7 @@ function renderRailCards(rail, animate){
   const track=$('colRailTrack');
   track.querySelectorAll('.col-bag').forEach(el=>el.remove());
   const frag=document.createDocumentFragment();
-  railData(rail).forEach((d,k)=>{
+  applyColView(railData(rail)).forEach((d,k)=>{
     const bag=d;
     const g=document.createElement('div');
     g.className=animate?'col-bag col-in':'col-bag'; g.dataset.key=d.key; g.dataset.code=d.code;
@@ -1973,12 +2107,13 @@ function setRailFilter(id){
   colFilter=rail.id;
   const sec=$('rail-main');
   sec.dataset.rail=rail.id; /* --imgh/--zh follow the active rail */
-  $('colRailHead').innerHTML=RAIL_HEAD[rail.id];
   $('colRail').setAttribute('aria-label', RAIL_ARIA[rail.id]);
   document.querySelectorAll('.col-catbtn').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.rail===rail.id)));
   /* no entrance stagger on switch — cards appear at once (the old
      setColFilter fix: the drop-in replay left the rail empty up to 2.3s) */
   renderRailCards(rail, false);
+  updateColHead();
+  updateColTools();
   layoutRail();
   $('colRail').scrollTo({left:0, behavior: reducedMotion?'auto':'smooth'});
   updateColProgress();
@@ -1988,6 +2123,8 @@ document.querySelectorAll('.col-catbtn').forEach(b=>b.addEventListener('click', 
 function buildCollection(){
   const rail=RAILS.find(r=>r.id===colFilter)||RAILS[0];
   renderRailCards(rail, true);
+  updateColHead();
+  updateColTools();
   bindRailZone();
   layoutRail();
   syncColSel(START); syncColFav();
@@ -2548,6 +2685,143 @@ addEventListener('resize',()=>{
   clearTimeout(rzT);
   rzT=setTimeout(()=>{ computeGk(BAGS[current].giant); slideRail(current,true); slidePill(current,true); if (colBuilt) layoutRail(); updateColProgress(); },150);
 });
+</script>
+<script>
+/* Sticky header (fineur-style): hide on scroll down, reveal on scroll up. */
+(function(){
+  var hdr=document.getElementById('hdrBar');
+  if(!hdr) return;
+  var lastY=window.scrollY, hidden=false, ticking=false;
+  function update(){
+    ticking=false;
+    var y=window.scrollY;
+    if(y>120 && y>lastY+4 && !hidden){
+      hdr.classList.add('hdr-hidden'); document.body.classList.add('hdr-hidden'); hidden=true;
+      var b=document.getElementById('burger');
+      if(b && b.getAttribute('aria-expanded')==='true') b.click();
+    } else if((y<lastY-4 || y<=120) && hidden){
+      hdr.classList.remove('hdr-hidden'); document.body.classList.remove('hdr-hidden'); hidden=false;
+    }
+    lastY=y;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(update); }
+  }, {passive:true});
+})();
+</script>
+<div class="col-overlay" id="colOverlay" hidden></div>
+<aside class="col-drawer" id="colFilterDrawer" role="dialog" aria-modal="true" aria-labelledby="colFilterTitle" hidden>
+  <div class="col-drawer-head">
+    <h3 id="colFilterTitle">Filter</h3>
+    <button type="button" class="col-drawer-x" id="colFilterX" aria-label="Close filters">&times;</button>
+  </div>
+  <div class="col-drawer-body">
+    <fieldset class="col-fgroup">
+      <legend>Size</legend>
+      <label class="col-fopt"><input type="radio" name="col-size" value="totes"> <span>Totes</span> <em>7</em></label>
+      <label class="col-fopt"><input type="radio" name="col-size" value="biggest"> <span>Biggest</span> <em>6</em></label>
+      <label class="col-fopt"><input type="radio" name="col-size" value="middle"> <span>Middle</span> <em>10</em></label>
+      <label class="col-fopt"><input type="radio" name="col-size" value="smallest"> <span>Smallest</span> <em>4</em></label>
+    </fieldset>
+    <fieldset class="col-fgroup">
+      <legend>Collection</legend>
+      <label class="col-fopt"><input type="checkbox" id="colFiltSig"> <span>Signature</span></label>
+      <label class="col-fopt"><input type="checkbox" id="colFiltEvd"> <span>Everyday</span></label>
+    </fieldset>
+    <fieldset class="col-fgroup">
+      <legend>Saved</legend>
+      <label class="col-fopt"><input type="checkbox" id="colFiltSaved"> <span>Saved bags only</span></label>
+    </fieldset>
+  </div>
+  <div class="col-drawer-foot">
+    <button type="button" class="col-clear" id="colClearFilters">Clear all</button>
+    <button type="button" class="col-apply" id="colApplyFilters">Show <span id="colApplyN">7</span> results</button>
+  </div>
+</aside>
+<script>
+/* Filter + sort toolbar wiring (client-side, instant). */
+(function(){
+  var overlay=document.getElementById('colOverlay'),
+      drawer=document.getElementById('colFilterDrawer'),
+      sortPanel=document.getElementById('colSortPanel'),
+      filterBtn=document.getElementById('colFilterBtn'),
+      sortBtn=document.getElementById('colSortBtn');
+  if(!drawer||!sortPanel) return;
+  var isMobile=function(){ return window.matchMedia('(max-width:820px)').matches; };
+  function lockScroll(on){ document.body.style.overflow=on?'hidden':''; }
+  function showOverlay(){ overlay.hidden=false; requestAnimationFrame(function(){ overlay.classList.add('show'); }); }
+  function hideOverlay(){ overlay.classList.remove('show'); setTimeout(function(){ overlay.hidden=true; },300); }
+  function openDrawer(){
+    if(!sortPanel.hidden) closeSort();
+    syncColDrawer();
+    drawer.hidden=false; showOverlay(); lockScroll(true);
+    requestAnimationFrame(function(){ drawer.classList.add('show'); });
+    filterBtn.setAttribute('aria-expanded','true');
+  }
+  function closeDrawer(){
+    drawer.classList.remove('show'); hideOverlay(); lockScroll(false);
+    setTimeout(function(){ drawer.hidden=true; },350);
+    filterBtn.setAttribute('aria-expanded','false');
+  }
+  function openSort(){
+    if(!drawer.hidden) closeDrawer();
+    sortPanel.hidden=false;
+    if(isMobile()){ lockScroll(true); }
+    requestAnimationFrame(function(){ sortPanel.classList.add('show'); });
+    sortBtn.setAttribute('aria-expanded','true');
+  }
+  function closeSort(){
+    sortPanel.classList.remove('show');
+    if(isMobile()){ lockScroll(false); setTimeout(function(){ sortPanel.hidden=true; },350); }
+    else { sortPanel.hidden=true; }
+    sortBtn.setAttribute('aria-expanded','false');
+  }
+  filterBtn.addEventListener('click', function(){ if(drawer.hidden) openDrawer(); else closeDrawer(); });
+  sortBtn.addEventListener('click', function(){ if(sortPanel.hidden) openSort(); else closeSort(); });
+  document.getElementById('colFilterX').addEventListener('click', closeDrawer);
+  document.getElementById('colApplyFilters').addEventListener('click', closeDrawer);
+  document.getElementById('colClearFilters').addEventListener('click', function(){
+    colFilt={sig:false,evd:false,saved:false}; syncColDrawer(); refreshColRail();
+  });
+  document.querySelectorAll('input[name="col-size"]').forEach(function(r){
+    r.addEventListener('change', function(){
+      if(!r.checked) return;
+      setRailFilter(r.value);
+      closeDrawer();
+    });
+  });
+  ['colFiltSig','colFiltEvd','colFiltSaved'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(!el) return;
+    el.addEventListener('change', function(){
+      colFilt.sig=document.getElementById('colFiltSig').checked;
+      colFilt.evd=document.getElementById('colFiltEvd').checked;
+      colFilt.saved=document.getElementById('colFiltSaved').checked;
+      refreshColRail();
+    });
+  });
+  sortPanel.querySelectorAll('[data-sort]').forEach(function(b){
+    b.addEventListener('click', function(){
+      colSort=b.getAttribute('data-sort');
+      document.getElementById('colSortLabel').textContent=b.textContent;
+      sortPanel.querySelectorAll('[data-sort]').forEach(function(x){ x.setAttribute('aria-selected', String(x===b)); });
+      refreshColRail();
+      closeSort();
+    });
+  });
+  overlay.addEventListener('click', function(){ if(!drawer.hidden) closeDrawer(); if(!sortPanel.hidden) closeSort(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key!=='Escape') return;
+    if(!drawer.hidden) closeDrawer();
+    if(!sortPanel.hidden) closeSort();
+  });
+  document.addEventListener('click', function(e){
+    if(sortPanel.hidden) return;
+    if(!sortPanel.contains(e.target) && !sortBtn.contains(e.target)) closeSort();
+  });
+  syncColDrawer();
+  updateColTools();
+})();
 </script>
 </body>
 </html>
