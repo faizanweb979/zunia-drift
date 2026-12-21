@@ -779,9 +779,10 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
    no pages yet) — terms, destinations and content need Faizan's data.
    Brand block + base bar removed 21 Dec ~23:20 on his order.
    Column order: Support, Policies, Our Company.
-   Mobile: accordion, sections stacked full-width in rows (Support open by
-   default; + icon rotates 90° into − on open, smooth .35s; divider line
-   under each section; content text larger); desktop stays 3 columns. */
+   Mobile: accordion, sections stacked full-width in rows (Support always
+   open, no icon, not toggleable; Policies + Our Company collapse with a
+   + icon that rotates 90° into − on open, smooth .35s; divider line under
+   each section; content text larger); desktop stays 3 columns. */
 .siteFoot{background:var(--esp);color:#F9F2E9;border-top:calc(2*var(--u)) solid var(--gold);padding:calc(48*var(--u)) calc(46*var(--u)) calc(28*var(--u))}
 .sf-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:calc(40*var(--u));max-width:1200px;margin:0 auto}
 .sf-col{text-align:center}
@@ -796,17 +797,19 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   .siteFoot{padding:calc(24*var(--u)) calc(20*var(--u)) calc(28*var(--u) + env(safe-area-inset-bottom,0px))}
   .sf-grid{grid-template-columns:1fr;row-gap:calc(10*var(--u))}
   .sf-col{text-align:left;border-bottom:1px solid rgba(249,242,233,.18)}
-  .sf-col h3{margin:0;font-size:calc(15*var(--u))}
-  .sf-note,.sf-col a{font-size:calc(17*var(--u))}
+  .sf-col h3{margin:0;font-size:calc(17*var(--u))}
+  .sf-note,.sf-col a{font-size:calc(19*var(--u))}
   .sf-acc-btn{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;padding:calc(14*var(--u)) 0;cursor:pointer;font:inherit;color:inherit;text-align:left}
-  .sf-acc-ic{display:block;position:relative;flex:none;width:calc(18*var(--u));height:calc(18*var(--u))}
+  .sf-acc-ic{display:block;position:relative;flex:none;width:calc(22*var(--u));height:calc(22*var(--u))}
   .sf-acc-ic::before,.sf-acc-ic::after{content:"";position:absolute;left:50%;top:50%;background:var(--gold)}
-  .sf-acc-ic::before{width:100%;height:calc(2*var(--u));transform:translate(-50%,-50%)}
-  .sf-acc-ic::after{width:calc(2*var(--u));height:100%;transform:translate(-50%,-50%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+  .sf-acc-ic::before{width:100%;height:calc(2.5*var(--u));transform:translate(-50%,-50%)}
+  .sf-acc-ic::after{width:calc(2.5*var(--u));height:100%;transform:translate(-50%,-50%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
   .sf-col.open .sf-acc-ic::after{transform:translate(-50%,-50%) rotate(90deg)}
   .sf-acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
   .sf-acc-in{padding-top:calc(2*var(--u));padding-bottom:calc(12*var(--u))}
   .sf-col.open .sf-acc-body{max-height:340px}
+  .sf-col.sf-static .sf-acc-body{max-height:none}
+  .sf-col.sf-static h3{padding:calc(14*var(--u)) 0}
   .sf-wa-num{display:block}
 }
 /* Short landscape phones only: the sticky bar CAN appear over the footer
@@ -1011,8 +1014,8 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
      hours / email / social: none confirmed, nothing invented. -->
 <footer class="siteFoot">
   <div class="sf-grid">
-    <div class="sf-col open" aria-label="Support">
-      <h3><button class="sf-acc-btn" type="button" aria-expanded="true"><span>Support</span><span class="sf-acc-ic" aria-hidden="true"></span></button></h3>
+    <div class="sf-col sf-static" aria-label="Support">
+      <h3>Support</h3>
       <div class="sf-acc-body"><div class="sf-acc-in">
       <a class="sf-wa" href="https://wa.me/923431979484" target="_blank" rel="noopener">WhatsApp &mdash; <span class="sf-wa-num">0343 1979484</span></a>
       <a href="tel:+923431979484">Phone &mdash; 0343 1979484</a>
@@ -1044,8 +1047,9 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   </div>
 </footer>
 <script>
-/* Footer accordion (mobile only): Support open by default; Policies + Our Company collapsed.
-   Tapping a heading toggles that section; the + icon becomes − when open. */
+/* Footer accordion (mobile only): Support is always open (plain heading, no button);
+   Policies + Our Company start collapsed. Tapping a heading toggles that section;
+   the + icon rotates into − when open. */
 (function(){
   document.querySelectorAll('.sf-acc-btn').forEach(function(btn){
     btn.addEventListener('click', function(){
