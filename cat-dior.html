@@ -740,10 +740,14 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
    nothing invented. Policies + Our Company list NAMES only (plain text,
    no pages yet) — terms, destinations and content need Faizan's data.
    Brand block + base bar removed 21 Dec ~23:20 on his order.
-   Column order: Support, Policies, Our Company. */
+   Column order: Support, Policies, Our Company.
+   Mobile: accordion (Support open by default; + icon turns to − on open;
+   divider line under each section); desktop stays 3 centered columns. */
 .siteFoot{background:var(--esp);color:#F9F2E9;border-top:calc(2*var(--u)) solid var(--gold);padding:calc(48*var(--u)) calc(46*var(--u)) calc(28*var(--u))}
 .sf-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:calc(40*var(--u));max-width:1200px;margin:0 auto}
 .sf-col{text-align:center}
+.sf-acc-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:default;text-align:left;display:block;width:100%}
+.sf-acc-ic{display:none}
 .sf-col h3{font-size:calc(13*var(--u));letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 calc(14*var(--u))}
 .sf-col a{display:block;font-size:calc(15*var(--u));color:#F9F2E9;text-decoration:none;padding:calc(5*var(--u)) 0;opacity:.9;transition:color .2s}
 .sf-col a:hover{color:var(--gold);opacity:1}
@@ -751,9 +755,19 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .sf-note{display:block;font-size:calc(15*var(--u));color:#F9F2E9;opacity:.85;padding:calc(5*var(--u)) 0}
 @media (max-width:820px){
   .siteFoot{padding:calc(24*var(--u)) calc(20*var(--u)) calc(28*var(--u) + env(safe-area-inset-bottom,0px))}
-  .sf-grid{grid-template-columns:1fr 1fr;gap:calc(20*var(--u))}
-  .sf-col{text-align:center}
+  .sf-grid{grid-template-columns:1fr 1fr;row-gap:calc(10*var(--u));column-gap:calc(20*var(--u))}
+  .sf-col{text-align:left;border-bottom:1px solid rgba(249,242,233,.18)}
   .sf-wide{grid-column:1 / -1}
+  .sf-col h3{margin:0}
+  .sf-acc-btn{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;padding:calc(14*var(--u)) 0;cursor:pointer;font:inherit;color:inherit;text-align:left}
+  .sf-acc-ic{display:block;position:relative;flex:none;width:calc(18*var(--u));height:calc(18*var(--u))}
+  .sf-acc-ic::before,.sf-acc-ic::after{content:"";position:absolute;left:50%;top:50%;background:var(--gold)}
+  .sf-acc-ic::before{width:100%;height:calc(2*var(--u));transform:translate(-50%,-50%)}
+  .sf-acc-ic::after{width:calc(2*var(--u));height:100%;transform:translate(-50%,-50%);transition:transform .25s ease,opacity .25s ease}
+  .sf-col.open .sf-acc-ic::after{transform:translate(-50%,-50%) scaleY(0);opacity:0}
+  .sf-acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .sf-acc-in{padding-top:calc(2*var(--u));padding-bottom:calc(12*var(--u))}
+  .sf-col.open .sf-acc-body{max-height:260px}
   .sf-wa-num{display:block}
 }
 /* Short landscape phones only: the sticky bar CAN appear over the footer
@@ -893,32 +907,52 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
      hours / email / social: none confirmed, nothing invented. -->
 <footer class="siteFoot">
   <div class="sf-grid">
-    <div class="sf-col" aria-label="Support">
-      <h3>Support</h3>
+    <div class="sf-col open" aria-label="Support">
+      <h3><button class="sf-acc-btn" type="button" aria-expanded="true"><span>Support</span><span class="sf-acc-ic" aria-hidden="true"></span></button></h3>
+      <div class="sf-acc-body"><div class="sf-acc-in">
       <a class="sf-wa" href="https://wa.me/923431979484" target="_blank" rel="noopener">WhatsApp &mdash; <span class="sf-wa-num">0343 1979484</span></a>
       <a href="tel:+923431979484">Phone &mdash; 0343 1979484</a>
       <span class="sf-note">Lahore, Pakistan</span>
       <span class="sf-note">Cash on Delivery</span>
+      </div></div>
     </div>
     <div class="sf-col" aria-label="Policies">
-      <h3>Policies</h3>
+      <h3><button class="sf-acc-btn" type="button" aria-expanded="false"><span>Policies</span><span class="sf-acc-ic" aria-hidden="true"></span></button></h3>
+      <div class="sf-acc-body"><div class="sf-acc-in">
       <span class="sf-note">Return/Exchange Policy</span>
       <span class="sf-note">Advance Payment &amp; Order Policy</span>
       <span class="sf-note">Refund Policy</span>
       <span class="sf-note">Shipping Policy</span>
       <span class="sf-note">Privacy Policy</span>
       <span class="sf-note">Terms of Service</span>
+      </div></div>
     </div>
     <div class="sf-col sf-wide" aria-label="Our Company">
-      <h3>Our Company</h3>
+      <h3><button class="sf-acc-btn" type="button" aria-expanded="false"><span>Our Company</span><span class="sf-acc-ic" aria-hidden="true"></span></button></h3>
+      <div class="sf-acc-body"><div class="sf-acc-in">
       <span class="sf-note">Happy Customers</span>
       <span class="sf-note">Contact Us</span>
       <span class="sf-note">Blogs</span>
       <span class="sf-note">Become an Affiliate</span>
       <span class="sf-note">FAQs</span>
+      </div></div>
     </div>
   </div>
 </footer>
+<script>
+/* Footer accordion (mobile only): Support open by default; Policies + Our Company collapsed.
+   Tapping a heading toggles that section; the + icon becomes − when open. */
+(function(){
+  document.querySelectorAll('.sf-acc-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(!window.matchMedia('(max-width:820px)').matches) return;
+      var col = btn.closest('.sf-col');
+      var open = col.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+})();
+</script>
 
 <div class="flyer" id="flyer" hidden><div class="fit" id="flyerFit"><picture id="flyerPic"><img id="flyerImg" alt=""></picture></div></div>
 
