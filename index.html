@@ -552,7 +552,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   position:relative;z-index:2;
   background:#F9F2E9;color:#3E2F2F;
   padding:calc(72*var(--u)) calc(46*var(--u)) calc(64*var(--u));
-  overflow:clip;
+  overflow:visible;
 }
 .col-inner{max-width:1320px;margin:0 auto}
 .col-headline{
@@ -751,6 +751,7 @@ body.hdr-hidden .col-tools{top:0}
   /* collection on small screens */
   .collection{padding:calc(40*var(--u)) calc(20*var(--u)) calc(44*var(--u))}
   .col-tools{top:calc(42px + 19*var(--u))}
+  .col-tool-res{display:none} /* mobile: Filter left + Sort right only (fineur mobile); the count lives in the rail head */
   .col-sortpanel{position:fixed;left:0;right:0;bottom:0;top:auto;min-width:0;border-radius:16px 16px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));transform:translateY(102%);transition:transform .35s cubic-bezier(.4,0,.2,1);z-index:100}
   .col-sortpanel.show{transform:translateY(0)}
   .col-headline{font-size:calc(30*var(--u))}
