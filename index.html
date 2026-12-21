@@ -788,9 +788,14 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .sf-note{display:block;font-size:calc(15*var(--u));color:#F9F2E9;opacity:.85;padding:calc(5*var(--u)) 0}
 .sf-base{display:flex;justify-content:space-between;gap:calc(16*var(--u));flex-wrap:wrap;max-width:1200px;margin:calc(36*var(--u)) auto 0;padding-top:calc(18*var(--u));border-top:1px solid rgba(249,242,233,.18);font-size:calc(13*var(--u));color:#F9F2E9;opacity:.7}
 @media (max-width:820px){
-  .siteFoot{padding:calc(36*var(--u)) calc(20*var(--u)) calc(28*var(--u) + 68px + env(safe-area-inset-bottom,0px))}
-  .sf-grid{grid-template-columns:1fr;gap:calc(28*var(--u))}
-  .sf-base{flex-direction:column;gap:calc(6*var(--u))}
+  .siteFoot{padding:calc(24*var(--u)) calc(20*var(--u)) calc(28*var(--u) + env(safe-area-inset-bottom,0px))}
+  .sf-grid{grid-template-columns:1fr;gap:calc(20*var(--u))}
+  .sf-base{flex-direction:column;gap:calc(6*var(--u));margin-top:calc(24*var(--u))}
+}
+/* Short landscape phones only: the sticky bar CAN appear over the footer
+   here (the collection leaves the viewport), so keep its 68px clearance. */
+@media (max-width:820px) and (orientation:landscape){
+  .siteFoot{padding-bottom:calc(28*var(--u) + 68px + env(safe-area-inset-bottom,0px))}
 }
 
 /* ============ ADDED ✓ TOAST (bughunt3 #8) ============
@@ -992,7 +997,6 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
       <div class="sf-logo">ZUNIA</div>
       <div class="sf-tag">Style Your Everyday</div>
       <p class="sf-line">Carried in gold light.</p>
-      <p class="sf-line">27 handbags &mdash; ordered on WhatsApp, delivered cash on delivery.</p>
     </div>
     <nav class="sf-col" aria-label="Shop">
       <h3>Shop</h3>
