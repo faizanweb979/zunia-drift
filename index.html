@@ -587,10 +587,12 @@ body.hdr-hidden .col-tools{top:0}
 .col-pill:hover{background:#F9F2E9}
 .col-pill-x{font-size:calc(16*var(--u));line-height:1;color:#B08D57}
 .col-pills-clear{background:none;border:0;color:#B08D57;font-size:calc(13*var(--u));text-decoration:underline;cursor:pointer;padding:calc(6*var(--u)) calc(4*var(--u))}
-.col-sortpanel{position:absolute;top:calc(100% + 8px);right:0;min-width:260px;background:#fff;border:1px solid rgba(62,47,47,.15);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);z-index:45;padding:6px}
+.col-sortpanel{position:absolute;top:calc(100% + 8px);right:0;min-width:260px;max-height:min(70vh,560px);overflow-y:auto;background:#fff;border:1px solid rgba(62,47,47,.15);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);z-index:45;padding:6px}
 .col-sortpanel button{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 14px;font-size:15px;color:#3E2F2F;cursor:pointer;border-radius:8px}
 .col-sortpanel button:hover{background:#F9F2E9}
 .col-sortpanel button[aria-selected="true"]{font-weight:700;color:#B08D57}
+.col-sortpanel .col-sorthead{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 6px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#B08D57}
+.col-sortpanel .col-sort-x{background:none;border:0;font-size:22px;line-height:1;color:#3E2F2F;cursor:pointer;padding:0 2px;width:auto}
 .col-overlay{position:fixed;inset:0;background:rgba(24,10,4,.45);z-index:90;opacity:0;transition:opacity .3s ease}
 .col-overlay.show{opacity:1}
 .col-drawer{position:fixed;top:0;left:0;bottom:0;width:min(380px,88vw);background:#F9F2E9;color:#3E2F2F;z-index:100;transform:translateX(-102%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.25)}
@@ -604,6 +606,21 @@ body.hdr-hidden .col-tools{top:0}
 .col-fopt{display:flex;align-items:center;gap:calc(10*var(--u));padding:calc(8*var(--u)) 0;font-size:calc(16*var(--u));cursor:pointer}
 .col-fopt input{width:18px;height:18px;accent-color:#B08D57;flex:none}
 .col-fopt em{margin-left:auto;font-style:normal;color:#A79B8E;font-size:calc(13*var(--u))}
+.col-price{padding:calc(8*var(--u)) 0}
+.col-price-track{position:relative;height:24px;margin:calc(10*var(--u)) 0 calc(14*var(--u))}
+.col-price-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;transform:translateY(-50%);background:rgba(62,47,47,.18);border-radius:2px}
+.col-price-fill{position:absolute;top:50%;height:3px;transform:translateY(-50%);background:#3E2F2F;border-radius:2px;z-index:1}
+.col-price-track input[type="range"]{position:absolute;left:0;top:0;width:100%;height:24px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;pointer-events:none}
+.col-price-track input[type="range"]::-webkit-slider-runnable-track{background:transparent}
+.col-price-track input[type="range"]::-moz-range-track{background:transparent}
+.col-price-track input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;pointer-events:auto;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #3E2F2F;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.col-price-track input[type="range"]::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #3E2F2F;cursor:pointer}
+.col-price-inputs{display:flex;align-items:center;gap:calc(10*var(--u));margin-bottom:calc(14*var(--u))}
+.col-price-inputs label{display:flex;align-items:center;gap:calc(6*var(--u));flex:1;border:1px solid rgba(62,47,47,.3);border-radius:8px;padding:calc(8*var(--u)) calc(10*var(--u));font-size:calc(14*var(--u))}
+.col-price-inputs input{width:100%;border:0;outline:none;background:none;font-size:calc(15*var(--u));color:#3E2F2F;text-align:right}
+.col-price-inputs span{color:#A79B8E;font-size:calc(14*var(--u))}
+.col-price-apply{display:block;width:100%;background:#3E2F2F;border:1.5px solid #3E2F2F;border-radius:999px;color:#F9F2E9;font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.14em;padding:calc(12*var(--u));cursor:pointer;min-height:44px}
+.col-rail-empty{text-align:center;color:#A79B8E;font-size:calc(15*var(--u));padding:calc(28*var(--u)) calc(16*var(--u))}
 .col-drawer-foot{display:flex;gap:calc(10*var(--u));padding:calc(16*var(--u)) calc(20*var(--u)) calc(18*var(--u));border-top:1px solid rgba(62,47,47,.14)}
 .col-clear{flex:1;background:none;border:1.5px solid #B08D57;border-radius:999px;color:#3E2F2F;font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:calc(12*var(--u));cursor:pointer;min-height:44px}
 .col-apply{flex:2;background:#3E2F2F;border:1.5px solid #3E2F2F;border-radius:999px;color:#F9F2E9;font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:calc(12*var(--u));cursor:pointer;min-height:44px}
@@ -752,6 +769,7 @@ body.hdr-hidden .col-tools{top:0}
   .collection{padding:calc(40*var(--u)) calc(20*var(--u)) calc(44*var(--u))}
   .col-tools{top:calc(42px + 19*var(--u))}
   .col-tool-res{display:none} /* mobile: Filter left + Sort right only (fineur mobile); the count lives in the rail head */
+  .col-sort-sep{display:none} /* mobile: Sort button shows just "Sort" — long fineur labels would overflow */
   .col-sortpanel{position:fixed;left:0;right:0;bottom:0;top:auto;min-width:0;border-radius:16px 16px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));transform:translateY(102%);transition:transform .35s cubic-bezier(.4,0,.2,1);z-index:100}
   .col-sortpanel.show{transform:translateY(0)}
   .col-headline{font-size:calc(30*var(--u))}
@@ -1034,15 +1052,20 @@ body.hdr-hidden .col-tools{top:0}
       </button>
       <span class="col-tool-res" id="colToolRes" aria-live="polite">7 styles</span>
       <button type="button" class="col-toolbtn" id="colSortBtn" aria-expanded="false" aria-controls="colSortPanel">
-        Sort: <span id="colSortLabel">Featured</span>
+        Sort<span class="col-sort-sep">: <span id="colSortLabel">Featured</span></span>
         <svg class="col-tool-ic col-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="col-sortpanel" id="colSortPanel" role="listbox" aria-label="Sort bags" hidden>
+        <div class="col-sorthead"><span>Sort by</span><button type="button" class="col-sort-x" id="colSortX" aria-label="Close sort">&times;</button></div>
         <button type="button" role="option" data-sort="featured" aria-selected="true">Featured</button>
-        <button type="button" role="option" data-sort="name-asc" aria-selected="false">Name, A to Z</button>
-        <button type="button" role="option" data-sort="name-desc" aria-selected="false">Name, Z to A</button>
-        <button type="button" role="option" data-sort="num-asc" aria-selected="false">Model No., low to high</button>
-        <button type="button" role="option" data-sort="num-desc" aria-selected="false">Model No., high to low</button>
+        <button type="button" role="option" data-sort="relevant" aria-selected="false">Most relevant</button>
+        <button type="button" role="option" data-sort="bestselling" aria-selected="false">Best selling</button>
+        <button type="button" role="option" data-sort="name-asc" aria-selected="false">Alphabetically, A–Z</button>
+        <button type="button" role="option" data-sort="name-desc" aria-selected="false">Alphabetically, Z–A</button>
+        <button type="button" role="option" data-sort="price-asc" aria-selected="false">Price, low to high</button>
+        <button type="button" role="option" data-sort="price-desc" aria-selected="false">Price, high to low</button>
+        <button type="button" role="option" data-sort="date-asc" aria-selected="false">Date, old to new</button>
+        <button type="button" role="option" data-sort="date-desc" aria-selected="false">Date, new to old</button>
       </div>
     </div>
     <div class="col-pills" id="colPills" hidden></div>
@@ -1065,6 +1088,7 @@ body.hdr-hidden .col-tools{top:0}
           <!-- bags injected by JS -->
         </div>
       </div>
+      <div class="col-rail-empty" id="colRailEmpty" hidden>No bags match these filters &mdash; try clearing them.</div>
       <div class="col-progress" aria-hidden="true"><div class="col-track"><div class="col-thumb" id="colProgThumb"></div></div></div>
     </div>
     <div class="col-foot">
@@ -1962,8 +1986,10 @@ function initCollectionLazy(){
    the single rail for that size group; the rail's --imgh (set via the
    section's data-rail) keeps every visible image exactly equal. */
 let colFilter='totes';
-let colSort='featured'; /* featured | name-asc | name-desc | num-asc | num-desc */
-let colFilt={sig:false, evd:false, saved:false}; /* collection + saved filters */
+let colSort='featured'; /* featured | relevant | bestselling | name-asc | name-desc | price-asc | price-desc | date-asc | date-desc */
+const COL_PRICE=1500; /* every ZUNIA bag is Rs 1,500 — the price filter/sort use this real price */
+let colFilt={inStock:false, outStock:false, priceMin:0, priceMax:COL_PRICE}; /* availability + price filters (fineur-style) */
+function fmtRs(v){ return v.toLocaleString('en-US'); }
 const RAIL_NAME={totes:'Totes',biggest:'Biggest Handbags',middle:'Middle Handbags',smallest:'Smallest Handbags'};
 /* Filter + sort (fineur-style toolbar, client-side and instant — no page reload). */
 function colBagOf(d){
@@ -1972,36 +1998,36 @@ function colBagOf(d){
 }
 function applyColView(list){
   let out=list.slice();
-  if(colFilt.sig || colFilt.evd){
-    out=out.filter(d=>{
-      const b=colBagOf(d);
-      const sig=(b.catShort||b.cat||'').toUpperCase().includes('SIGNATURE');
-      return (colFilt.sig && sig) || (colFilt.evd && !sig);
-    });
-  }
-  if(colFilt.saved){ out=out.filter(d=>wishlist.has(d.itemKey)); }
+  /* availability — every bag is in stock, so Out Of Stock alone matches nothing */
+  if(colFilt.outStock && !colFilt.inStock) out=[];
+  /* price — every bag is Rs 1,500; the range must include it */
+  if(!(colFilt.priceMin<=COL_PRICE && COL_PRICE<=colFilt.priceMax)) out=[];
   if(colSort==='name-asc') out.sort((a,b)=>a.name.localeCompare(b.name));
   else if(colSort==='name-desc') out.sort((a,b)=>b.name.localeCompare(a.name));
-  else if(colSort==='num-asc') out.sort((a,b)=>parseInt(a.num,10)-parseInt(b.num,10));
-  else if(colSort==='num-desc') out.sort((a,b)=>parseInt(b.num,10)-parseInt(a.num,10));
+  else if(colSort==='date-asc') out.sort((a,b)=>parseInt(a.num,10)-parseInt(b.num,10));
+  else if(colSort==='date-desc') out.sort((a,b)=>parseInt(b.num,10)-parseInt(a.num,10));
+  /* price-asc / price-desc: every bag is Rs 1,500, so the order never changes.
+     featured / relevant / bestselling: keep the rail order. */
   return out;
 }
 function updateColHead(){
   const n=document.querySelectorAll('#colRailTrack .col-bag').length;
   $('colRailHead').innerHTML=RAIL_NAME[colFilter]+' <span>&mdash; '+n+' style'+(n===1?'':'s')+'</span>';
+  const empty=$('colRailEmpty'); if(empty) empty.hidden=(n>0);
 }
 function updateColTools(){
   const res=$('colToolRes'); if(!res) return;
   const n=document.querySelectorAll('#colRailTrack .col-bag').length;
   const total=(RAILS.find(r=>r.id===colFilter)||RAILS[0]).items.length;
-  const filtered=colFilt.sig||colFilt.evd||colFilt.saved;
+  const priceNarrow=(colFilt.priceMin>0 || colFilt.priceMax<COL_PRICE);
+  const filtered=colFilt.inStock||colFilt.outStock||priceNarrow;
   res.textContent=filtered?(n+' of '+total+' styles'):(total+' styles');
   const applyN=$('colApplyN'); if(applyN) applyN.textContent=n;
   const badge=$('colFilterN');
   const items=[];
-  if(colFilt.sig) items.push({key:'sig',label:'Signature'});
-  if(colFilt.evd) items.push({key:'evd',label:'Everyday'});
-  if(colFilt.saved) items.push({key:'saved',label:'Saved only'});
+  if(colFilt.inStock) items.push({key:'inStock',label:'In Stock'});
+  if(colFilt.outStock) items.push({key:'outStock',label:'Out Of Stock'});
+  if(priceNarrow) items.push({key:'price',label:'Rs '+fmtRs(colFilt.priceMin)+' \u2013 Rs '+fmtRs(colFilt.priceMax)});
   if(badge){ badge.hidden=items.length===0; badge.textContent=items.length; }
   const pills=$('colPills'); if(!pills) return;
   if(!items.length){ pills.hidden=true; pills.innerHTML=''; return; }
@@ -2013,22 +2039,34 @@ function updateColTools(){
     b.innerHTML='<span></span><span class="col-pill-x" aria-hidden="true">&times;</span>';
     b.querySelector('span').textContent=it.label;
     b.addEventListener('click',function(){
-      if(it.key==='sig') colFilt.sig=false;
-      if(it.key==='evd') colFilt.evd=false;
-      if(it.key==='saved') colFilt.saved=false;
+      if(it.key==='inStock') colFilt.inStock=false;
+      if(it.key==='outStock') colFilt.outStock=false;
+      if(it.key==='price'){ colFilt.priceMin=0; colFilt.priceMax=COL_PRICE; }
       syncColDrawer(); refreshColRail();
     });
     pills.appendChild(b);
   });
   const clear=document.createElement('button');
   clear.type='button'; clear.className='col-pills-clear'; clear.textContent='Clear all';
-  clear.addEventListener('click',function(){ colFilt={sig:false,evd:false,saved:false}; syncColDrawer(); refreshColRail(); });
+  clear.addEventListener('click',function(){ colFilt={inStock:false,outStock:false,priceMin:0,priceMax:COL_PRICE}; syncColDrawer(); refreshColRail(); });
   pills.appendChild(clear);
 }
 function syncColDrawer(){
-  document.querySelectorAll('input[name="col-size"]').forEach(function(r){ r.checked=(r.value===colFilter); });
-  const s=$('colFiltSig'), e=$('colFiltEvd'), v=$('colFiltSaved');
-  if(s) s.checked=colFilt.sig; if(e) e.checked=colFilt.evd; if(v) v.checked=colFilt.saved;
+  const total=(RAILS.find(r=>r.id===colFilter)||RAILS[0]).items.length;
+  const inN=$('colAvailInN'), outN=$('colAvailOutN');
+  if(inN) inN.textContent='('+total+')';
+  if(outN) outN.textContent='(0)';
+  const i=$('colFiltIn'), o=$('colFiltOut');
+  if(i) i.checked=colFilt.inStock; if(o) o.checked=colFilt.outStock;
+  syncColPrice();
+}
+function syncColPrice(){
+  const mn=$('colPriceMinR'), mx=$('colPriceMaxR'), mi=$('colPriceMin'), ma=$('colPriceMax'), fill=$('colPriceFill');
+  if(mn) mn.value=colFilt.priceMin;
+  if(mx) mx.value=colFilt.priceMax;
+  if(mi) mi.value=colFilt.priceMin;
+  if(ma) ma.value=colFilt.priceMax;
+  if(fill){ fill.style.left=(colFilt.priceMin/COL_PRICE*100)+'%'; fill.style.right=(100-colFilt.priceMax/COL_PRICE*100)+'%'; }
 }
 function refreshColRail(){
   const rail=RAILS.find(r=>r.id===colFilter)||RAILS[0];
@@ -2115,6 +2153,7 @@ function setRailFilter(id){
   renderRailCards(rail, false);
   updateColHead();
   updateColTools();
+  syncColDrawer();
   layoutRail();
   $('colRail').scrollTo({left:0, behavior: reducedMotion?'auto':'smooth'});
   updateColProgress();
@@ -2126,6 +2165,7 @@ function buildCollection(){
   renderRailCards(rail, true);
   updateColHead();
   updateColTools();
+  syncColDrawer();
   bindRailZone();
   layoutRail();
   syncColSel(START); syncColFav();
@@ -2718,20 +2758,25 @@ addEventListener('resize',()=>{
   </div>
   <div class="col-drawer-body">
     <fieldset class="col-fgroup">
-      <legend>Size</legend>
-      <label class="col-fopt"><input type="radio" name="col-size" value="totes"> <span>Totes</span> <em>7</em></label>
-      <label class="col-fopt"><input type="radio" name="col-size" value="biggest"> <span>Biggest</span> <em>6</em></label>
-      <label class="col-fopt"><input type="radio" name="col-size" value="middle"> <span>Middle</span> <em>10</em></label>
-      <label class="col-fopt"><input type="radio" name="col-size" value="smallest"> <span>Smallest</span> <em>4</em></label>
+      <legend>Availability</legend>
+      <label class="col-fopt"><input type="checkbox" id="colFiltIn"> <span>In Stock</span> <em id="colAvailInN">(7)</em></label>
+      <label class="col-fopt"><input type="checkbox" id="colFiltOut"> <span>Out Of Stock</span> <em id="colAvailOutN">(0)</em></label>
     </fieldset>
     <fieldset class="col-fgroup">
-      <legend>Collection</legend>
-      <label class="col-fopt"><input type="checkbox" id="colFiltSig"> <span>Signature</span></label>
-      <label class="col-fopt"><input type="checkbox" id="colFiltEvd"> <span>Everyday</span></label>
-    </fieldset>
-    <fieldset class="col-fgroup">
-      <legend>Saved</legend>
-      <label class="col-fopt"><input type="checkbox" id="colFiltSaved"> <span>Saved bags only</span></label>
+      <legend>Price</legend>
+      <div class="col-price">
+        <div class="col-price-track">
+          <div class="col-price-fill" id="colPriceFill"></div>
+          <input type="range" id="colPriceMinR" min="0" max="1500" step="50" value="0" aria-label="Minimum price">
+          <input type="range" id="colPriceMaxR" min="0" max="1500" step="50" value="1500" aria-label="Maximum price">
+        </div>
+        <div class="col-price-inputs">
+          <label>Rs <input type="number" id="colPriceMin" min="0" max="1500" step="50" value="0"></label>
+          <span>to</span>
+          <label>Rs <input type="number" id="colPriceMax" min="0" max="1500" step="50" value="1500"></label>
+        </div>
+        <button type="button" class="col-price-apply" id="colPriceApply">Apply</button>
+      </div>
     </fieldset>
   </div>
   <div class="col-drawer-foot">
@@ -2780,27 +2825,45 @@ addEventListener('resize',()=>{
   filterBtn.addEventListener('click', function(){ if(drawer.hidden) openDrawer(); else closeDrawer(); });
   sortBtn.addEventListener('click', function(){ if(sortPanel.hidden) openSort(); else closeSort(); });
   document.getElementById('colFilterX').addEventListener('click', closeDrawer);
+  document.getElementById('colSortX').addEventListener('click', closeSort);
   document.getElementById('colApplyFilters').addEventListener('click', closeDrawer);
   document.getElementById('colClearFilters').addEventListener('click', function(){
-    colFilt={sig:false,evd:false,saved:false}; syncColDrawer(); refreshColRail();
+    colFilt={inStock:false,outStock:false,priceMin:0,priceMax:COL_PRICE}; syncColDrawer(); refreshColRail();
   });
-  document.querySelectorAll('input[name="col-size"]').forEach(function(r){
-    r.addEventListener('change', function(){
-      if(!r.checked) return;
-      setRailFilter(r.value);
-      closeDrawer();
-    });
-  });
-  ['colFiltSig','colFiltEvd','colFiltSaved'].forEach(function(id){
+  ['colFiltIn','colFiltOut'].forEach(function(id){
     var el=document.getElementById(id);
     if(!el) return;
     el.addEventListener('change', function(){
-      colFilt.sig=document.getElementById('colFiltSig').checked;
-      colFilt.evd=document.getElementById('colFiltEvd').checked;
-      colFilt.saved=document.getElementById('colFiltSaved').checked;
+      colFilt.inStock=document.getElementById('colFiltIn').checked;
+      colFilt.outStock=document.getElementById('colFiltOut').checked;
       refreshColRail();
     });
   });
+  var priceMinR=document.getElementById('colPriceMinR'),
+      priceMaxR=document.getElementById('colPriceMaxR'),
+      priceMinI=document.getElementById('colPriceMin'),
+      priceMaxI=document.getElementById('colPriceMax');
+  function setPrice(min,max){
+    colFilt.priceMin=Math.max(0,Math.min(min,max));
+    colFilt.priceMax=Math.min(COL_PRICE,Math.max(max,colFilt.priceMin));
+    syncColPrice();
+    refreshColRail();
+  }
+  if(priceMinR) priceMinR.addEventListener('input',function(){
+    setPrice(parseInt(priceMinR.value,10)||0, colFilt.priceMax);
+    priceMaxR.style.zIndex=2; priceMinR.style.zIndex=3;
+  });
+  if(priceMaxR) priceMaxR.addEventListener('input',function(){
+    setPrice(colFilt.priceMin, parseInt(priceMaxR.value,10)||0);
+    priceMinR.style.zIndex=2; priceMaxR.style.zIndex=3;
+  });
+  if(priceMinI) priceMinI.addEventListener('change',function(){
+    setPrice(parseInt(priceMinI.value,10)||0, colFilt.priceMax);
+  });
+  if(priceMaxI) priceMaxI.addEventListener('change',function(){
+    setPrice(colFilt.priceMin, parseInt(priceMaxI.value,10)||0);
+  });
+  document.getElementById('colPriceApply').addEventListener('click', closeDrawer);
   sortPanel.querySelectorAll('[data-sort]').forEach(function(b){
     b.addEventListener('click', function(){
       colSort=b.getAttribute('data-sort');
