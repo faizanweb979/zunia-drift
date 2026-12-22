@@ -719,7 +719,7 @@ body.hdr-hidden .col-tools{top:0}
   .stage{
     position:relative;min-height:100svh;display:grid;
     grid-template-columns:minmax(0,1fr);
-    grid-template-rows:auto calc(500*var(--u)) auto auto auto auto;
+    grid-template-rows:calc(500*var(--u)) auto auto auto; /* 23 Dec fix: the leading auto row was for the header, but the header is fixed (out of flow) — .desc was landing in the 500u row and stretching to 453px, ~400px of empty space on phones */
     padding:calc(20*var(--u)) calc(20*var(--u)) calc(26*var(--u));gap:calc(10*var(--u));
   }
   .stage>*{position:relative;left:auto;top:auto;right:auto;bottom:auto;transform:none}
@@ -831,7 +831,7 @@ body.hdr-hidden .col-tools{top:0}
      and body padding-bottom is swallowed by html,body{height:100%}. Padding
      on the last in-flow section DOES extend the scrollable area (verified:
      +68px on scrollHeight). 64u keeps the desktop bottom padding as the base. */
-  .collection{padding-bottom:calc(64*var(--u) + 68px + env(safe-area-inset-bottom,0px))}
+  .collection{padding-bottom:calc(28*var(--u) + 16px + env(safe-area-inset-bottom,0px))} /* 23 Dec fix: was 64u+68px (126px at 390) — a 174px dead gap below the rail. The sticky bar hides in the collection, so the 68px clearance is not needed here */
 }
 
 /* ============ SITE FOOTER (21 Dec 01:57 on Faizan's order) ============
