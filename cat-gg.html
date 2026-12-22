@@ -374,6 +374,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   padding:var(--mp) calc(14*var(--u));border-radius:calc(10*var(--u));
   margin-block:calc(12*var(--u) - var(--mp));min-height:44px;
 }
+.menu button[hidden]{display:none} /* cat pages mark Totes/Handbags hidden — display:block above defeated it */
 .menu button:hover,.menu button:focus-visible{background:color-mix(in srgb,var(--bgB) 55%,#fff);outline:none}
 .menu .mName{display:block;font-size:calc(16*var(--u));font-weight:800;color:var(--ink)}
 .menu .mSub{display:block;font-size:calc(12*var(--u));font-weight:600;color:var(--sub);margin-top:calc(2*var(--u))}
@@ -828,11 +829,13 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .col-bag:focus-within{outline:none}
 .col-hit:focus-visible{outline:2px solid #B08D57;outline-offset:2px}
 
-/* CAT PAGE — rail only (18 Dec fix): the hero stage is gone, so the header
-   (absolute inside the old stage) goes back into normal flow, its mobile
-   negative margins (which bled past the stage padding) are reset, and the
-   collection's top padding is tightened so the rail sits near the top. */
-.hdrBar{position:relative;top:auto;margin:0}
+/* CAT PAGE — rail only (18 Dec fix): the hero stage is gone, so the
+   collection's top padding is tightened so the rail sits near the top.
+   (22 Dec bug-hunt fix: the header below was position:relative, which
+   overrode the sticky fixed header and left a dead band on phones — it is
+   fixed again like index; the desktop body padding keeps the rail clear.) */
+.hdrBar{position:fixed;top:0;left:0;right:0;margin:0}
+@media (min-width:821px){ body{padding-top:calc(72*var(--u))} }
 .collection{padding-top:calc(28*var(--u))}
 </style>
 </head>
