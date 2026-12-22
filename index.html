@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#D4AD9E">
 <meta name="description" content="ZUNIA — handcrafted handbags and embroidered totes. Price on request, cash on delivery across Pakistan.">
 <title>ZUNIA — Handbags</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" type="image/avif" href="images/pr8-hires.avif">
 <link rel="preload" as="image" href="images/zunia-lockup.jpg">
 <style>
@@ -63,6 +66,14 @@ body{
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
   background:var(--bgA);
+}
+/* ============ DISPLAY SERIF (Bodoni Moda, 23 Dec — award-font pick) ============
+   Top display serif on award-winning sites is PP Editorial New (paid);
+   Bodoni Moda (Google Fonts, free) is its honest free look-alike — same
+   high-contrast Didone character. Display lines get the serif; all readable
+   text stays in Schibsted Grotesk (a Didone at 13-15px is unreadable). */
+.giant,.col-headline,.col-railhead,.sf-col h3,.co-head h2,.prod .handbagsLabel{
+  font-family:'Bodoni Moda',Didot,'Playfair Display',serif;
 }
 button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit}
 
@@ -140,7 +151,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
    small and large. The spans stay in the DOM so the JS text updates keep working;
    revert = delete this one line. */
 .prod{display:none}
-.prod .handbagsLabel{font-size:calc(38*var(--u));font-weight:900;letter-spacing:-.005em;color:var(--label);line-height:1} /* P2-2 (bug-hunt fix): was var(--pale) — near-white on light themes, contrast ~1.2-1.7. --label is the per-bag theme ink darkened to L10 on light bags / white on dark bags, so the label clears WCAG AA 4.5 against both --bgA and --bgB on all 11 themes at the same size/place. */
+.prod .handbagsLabel{font-size:calc(38*var(--u));font-weight:700;letter-spacing:-.005em;color:var(--label);line-height:1} /* P2-2 (bug-hunt fix): was var(--pale) — near-white on light themes, contrast ~1.2-1.7. --label is the per-bag theme ink darkened to L10 on light bags / white on dark bags, so the label clears WCAG AA 4.5 against both --bgA and --bgB on all 11 themes at the same size/place. */
 .prod .plist{margin-top:calc(26*var(--u));width:calc(320*var(--u))}
 .prod .headRow{display:flex;align-items:center;justify-content:flex-end;gap:calc(12*var(--u))}
 .prod .headRow .hexWrap{width:calc(64*var(--u));height:calc(71*var(--u))}
@@ -166,7 +177,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
    the per-bag shrink factor instead of colliding with the bar. */
 .giant{
   display:flex;flex-direction:column;align-items:center;white-space:nowrap;z-index:1;pointer-events:none;
-  font-size:calc(140*var(--u)*var(--gk,1));font-weight:900;letter-spacing:-.05em;line-height:.94;color:var(--giant);
+  font-size:calc(140*var(--u)*var(--gk,1));font-weight:700;letter-spacing:-.01em;line-height:.94;color:var(--giant);
 }
 .giant .gline{display:flex;overflow:hidden;padding:0 .02em .12em;margin-bottom:-.12em} /* #1: clip plane was 1.00em (.94 lh + .06 pad) — the "g" tail (29px ink descent at 140px) was cut ~5px. .12em moves the plane to 1.06em; the -.12em margin keeps the block height/layout pixel-identical, and the .ch 105% entrance still hides fully (cap-top clears the clip by ~7px at 140px). overflow:hidden is load-bearing for the entrance — kept. */
 .giant .ch{display:inline-block;will-change:transform}
@@ -424,7 +435,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .co-drawer .co-copied{color:var(--sub)}
 .co-drawer.open{transform:translateX(0)}
 .co-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}
-.co-head h2{font-size:22px;font-weight:900;letter-spacing:-.01em}
+.co-head h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .co-head h2 span{color:var(--burnt)}
 /* P2-5 (bug-hunt fix): hit area 44x44 (was 38x38) while the visible white
    disc stays 38px — same pattern as .arrow: the button box grows, the
@@ -556,7 +567,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 }
 .col-inner{max-width:1320px;margin:0 auto}
 .col-headline{
-  font-size:calc(48*var(--u));font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1.1;color:#3E2F2F;
+  font-size:calc(48*var(--u));font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.1;color:#3E2F2F;
 }
 /* size-filter buttons (18 Dec fix — restored from the old 5-filter pattern):
    one rail visible at a time; the pressed button is the active rail. */
@@ -637,7 +648,7 @@ body.hdr-hidden .col-tools{top:0}
    computed from them. */
 .col-railsec{margin-top:calc(40*var(--u))}
 .col-railsec:first-of-type{margin-top:calc(24*var(--u))}
-.col-railhead{font-size:calc(24*var(--u));font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;color:#3E2F2F}
+.col-railhead{font-size:calc(24*var(--u));font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;color:#3E2F2F}
 .col-railhead span{color:#6E6258;font-weight:700}
 .col-railsec{--bagW:210;--zslack:195;--zh:calc(var(--ch)*var(--bagW) + var(--zslack))}
 .col-railsec[data-rail="totes"]{--ch:1.2095;--imgh:254}
@@ -742,7 +753,7 @@ body.hdr-hidden .col-tools{top:0}
   .hero .giant{left:50%;top:calc(12*var(--u));transform:translateX(-50%);font-size:calc(44*var(--u)*var(--gk,1))}
   .hero .shadow{left:50%;top:97%;transform:translate(-50%,-50%);width:calc(300*var(--u));height:calc(24*var(--u))}
   .hero .bagWrap{left:50%;top:calc(282*var(--u));transform:translate(-50%,-50%);--sw:calc(300*var(--u))}
-  .stage>.sel{order:4;justify-content:center;margin-top:calc(36*var(--u));margin-bottom:calc(36*var(--u))} /* bottom margin clears the pill's "Select" label hanging below the rail */
+  .stage>.sel{order:4;justify-content:center;margin-top:calc(36*var(--u));margin-bottom:calc(64*var(--u))} /* 23 Dec fix: was 36u — at 367x642 the 'Select' label sat only 22px above ADD TO BAG (the rail's -44u bottom margin eats the clearance). 64u gives ~37px there. */
   .rail{width:calc(298*var(--u));padding:calc(36*var(--u)) calc(18*var(--u)) calc(44*var(--u));margin:calc(-36*var(--u)) calc(-18*var(--u)) calc(-44*var(--u))}
   .track{gap:calc(8*var(--u))}
   .thumb{width:max(44px,calc(46*var(--u)));height:max(44px,calc(46*var(--u)));margin:calc((46*var(--u) - max(44px,calc(46*var(--u))))/2)} /* P2-5: same 44px floor as the base rule, for the 46u mobile size */
@@ -1413,7 +1424,7 @@ function makePicture(bag, kind, lazy){
 
 /* ================= GIANT NAME (two lines) + --gk ================= */
 const measureSpan=document.createElement('span');
-measureSpan.style.cssText='position:absolute;left:-9999px;top:-9999px;visibility:hidden;font-weight:900;letter-spacing:-.05em;white-space:nowrap;font-size:100px';
+measureSpan.style.cssText="position:absolute;left:-9999px;top:-9999px;visibility:hidden;font-family:'Bodoni Moda',serif;font-weight:700;letter-spacing:-.01em;white-space:nowrap;font-size:100px";
 document.body.appendChild(measureSpan);
 function measureEm(text){ measureSpan.textContent=text; return measureSpan.offsetWidth/100; }
 function computeGk(lines){
