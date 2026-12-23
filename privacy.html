@@ -963,6 +963,7 @@ body.hdr-hidden .col-tools{top:0}
 
 /* ============ INFO PAGES (footer policy/company pages, 23 Dec) ============ */
 body{background:#F6E9E3} /* light ivory; overrides the per-bag --bgA */
+@media (min-width:821px){ body{padding-top:calc(72*var(--u))} } /* B1: desktop body offset for the fixed header — without it the top BACK TO SHOP button sits under the header and is unclickable */
 .info{max-width:760px;margin:0 auto;padding:calc(24*var(--u)) calc(20*var(--u)) calc(64*var(--u));color:#000}
 .info-back{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#FFF;background:#000;border:1.5px solid #000;border-radius:999px;padding:11px 20px;text-decoration:none;margin-bottom:24px} /* 23 Dec: real button, not a plain text link (Faizan) */
 .info-back-bottom{margin-top:36px}

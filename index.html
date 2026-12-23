@@ -2466,6 +2466,7 @@ coItems.addEventListener('click',e=>{
 function openCheckout(){
   userInteract();
   if (menuOpen) setMenu(false);
+  if (savedOpen) closeSaved(); /* A1: never stack the two drawers (mirror of openSaved's closeCheckout guard) — both open ping-pongs the focusin backstop into a stack overflow */
   lastOpener=document.activeElement; /* P2-5: focus returns here on close */
   if (coCloseTimer){ clearTimeout(coCloseTimer); coCloseTimer=null; } /* P2-5 (C1): a pending hide from a fast close must not fire after this reopen */
   checkoutOpen=true;
