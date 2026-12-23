@@ -603,7 +603,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
 .col-railzone.dragging{cursor:grabbing;user-select:none} /* P2-3: mouse-drag state */
 .col-railtrack{position:relative;height:100%}
 .col-railsvg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.col-bag{position:absolute;left:0;top:0;width:calc(var(--bagW,210)*var(--u));transform:translateX(-50%);z-index:1}
+.col-bag{position:absolute;left:0;top:0;width:calc(var(--bagW,210)*var(--u));transform:translateX(-50%);transform-origin:50% 0;z-index:1} /* pendulum pivot: the hook at the top (rail sway, 23 Dec) */
 .col-bag[hidden]{display:none}
 .col-bag.col-sel{z-index:4}
 .col-lift{position:relative;transition:transform .42s cubic-bezier(.22,1,.36,1);transform-origin:50% 0}
@@ -2522,6 +2522,100 @@ addEventListener('resize',()=>{
   window.addEventListener('scroll', function(){
     if(!ticking){ ticking=true; requestAnimationFrame(update); }
   }, {passive:true});
+})();
+</script>
+<script>
+/* Rail sway + slide sound (23 Dec, Faizan's order): the bags hang from the
+   rail on hooks and swing like a pendulum (wavy motion, like a ball on a
+   rope) when the rail scrolls; a soft metallic rail-slide sound plays
+   while scrolling. Subtle by design (max ~4deg, settles in <1s),
+   reduced-motion safe, sound has a mute toggle (toolbar, index only). */
+(function(){
+  var zones = document.querySelectorAll('.col-railzone');
+  if(!zones.length) return;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var AC = null, muted = false;
+  try{ muted = localStorage.getItem('zunia:rail-sound') === 'off'; }catch(e){}
+  function ac(){
+    if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } }
+    if(AC.state === 'suspended') AC.resume();
+    return AC;
+  }
+  function railSlide(){
+    if(muted || reduced) return;
+    var ctx = ac(); if(!ctx) return;
+    var t = ctx.currentTime, dur = 0.14;
+    var len = Math.floor(ctx.sampleRate * dur);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = buf.getChannelData(0);
+    for(var i=0;i<len;i++){ d[i] = (Math.random()*2-1) * (1 - i/len); }
+    var src = ctx.createBufferSource(); src.buffer = buf;
+    var bp = ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=2800; bp.Q.value=2.5;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.08, t+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+    src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+    src.start(t); src.stop(t+dur);
+    var o = ctx.createOscillator(); o.type='sine'; o.frequency.value=5200;
+    var og = ctx.createGain();
+    og.gain.setValueAtTime(0.015, t);
+    og.gain.exponentialRampToValueAtTime(0.0001, t+0.08);
+    o.connect(og); og.connect(ctx.destination);
+    o.start(t); o.stop(t+0.09);
+  }
+  document.addEventListener('pointerdown', function once(){ ac(); document.removeEventListener('pointerdown', once); }, {once:true});
+  var rafId = null;
+  function step(){
+    var moving = false;
+    zones.forEach(function(zone){
+      zone.querySelectorAll('.col-bag').forEach(function(el){
+        var s = el._sway || (el._sway = {ang:0, vel:0});
+        el.style.transformOrigin = '50% 0';
+        s.vel += (-0.08*s.ang - 0.12*s.vel);
+        s.ang += s.vel;
+        if(s.ang > 4) s.ang = 4; if(s.ang < -4) s.ang = -4;
+        if(Math.abs(s.ang) < 0.02 && Math.abs(s.vel) < 0.02){ s.ang = 0; s.vel = 0; }
+        else moving = true;
+        el.style.transform = 'translateX(-50%) rotate(' + s.ang.toFixed(2) + 'deg)';
+      });
+    });
+    rafId = moving ? requestAnimationFrame(step) : null;
+  }
+  function kick(){ if(!rafId) rafId = requestAnimationFrame(step); }
+  zones.forEach(function(zone){
+    var last = zone.scrollLeft, lastSound = 0;
+    zone.addEventListener('scroll', function(){
+      var now = performance.now();
+      var d = zone.scrollLeft - last; last = zone.scrollLeft;
+      if(!d) return;
+      if(!reduced){
+        zone.querySelectorAll('.col-bag').forEach(function(el){
+          var s = el._sway || (el._sway = {ang:0, vel:0});
+          s.vel += -d * 0.02;
+          if(s.vel > 1.2) s.vel = 1.2; if(s.vel < -1.2) s.vel = -1.2;
+        });
+        kick();
+      }
+      if(Math.abs(d) > 2 && now - lastSound > 220){ lastSound = now; railSlide(); }
+    }, {passive:true});
+  });
+  var btn = document.getElementById('colSoundBtn');
+  function syncBtn(){
+    if(!btn) return;
+    btn.classList.toggle('muted', muted);
+    btn.setAttribute('aria-pressed', String(!muted));
+    btn.setAttribute('aria-label', muted ? 'Rail sound off — tap to turn on' : 'Rail sound on — tap to mute');
+  }
+  if(btn){
+    btn.addEventListener('click', function(){
+      muted = !muted;
+      try{ localStorage.setItem('zunia:rail-sound', muted ? 'off' : 'on'); }catch(e){}
+      syncBtn();
+      if(!muted) railSlide();
+    });
+    syncBtn();
+  }
 })();
 </script>
 </body>
