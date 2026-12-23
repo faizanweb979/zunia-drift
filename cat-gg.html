@@ -275,6 +275,12 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 
 /* ============ 7. DESCRIPTION ============ */
 .desc{font-size:calc(16.5*var(--u));line-height:1.36;color:var(--ink);z-index:4;max-width:calc(420*var(--u))}
+/* Desktop desc (23 Dec): laptop pe intro 16.5px me chhota lagta tha — 22u + display
+   serif (Bodoni Moda, giant name jaisa) taake editorial lage. Mobile grotesk hi
+   rehta hai (Didone 15px pe parhne layak nahi). */
+@media (min-width:821px){
+  .desc{font-family:'Bodoni Moda',Didot,'Playfair Display',serif;font-size:calc(20*var(--u));max-width:calc(520*var(--u))}
+}
 
 /* ============ 8. BUY BAR (replaces the shipping bar — NO prices anywhere) ============ */
 .buybar{display:flex;align-items:center;gap:calc(14*var(--u));z-index:4;min-height:max(44px,calc(46*var(--u)))} /* #7: the 44px-min buttons' negative margins shrank the bar to 46u, so the 44px buttons poked 3.6–9.2px below the bar on short viewports. min-height (not height) contains them at every size while the wrapped mobile bar can still grow. */
