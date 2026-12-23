@@ -2367,7 +2367,7 @@ function addToBag(){
   if(window.revealHeader) revealHeader(); /* M1: header may be hidden (scrolled down) — reveal it so the Bag icon is on screen for the flight */
   const wr=bagWrap.getBoundingClientRect();
   const key=$('bagBtn').getBoundingClientRect(); /* 23 Dec: fly to the HEADER Bag icon, not the ADD TO BAG button (Faizan) */
-  const sx=wr.left+wr.width/2, sy=wr.top+wr.height/2, ex=key.left+key.width/2, ey=key.top+key.height/2; /* centres: flyer centre starts at the bag centre, lands on the header icon centre */
+  const sx=wr.left+wr.width/2, sy=wr.top+wr.height/2, ex=key.left+key.width/2, ey=Math.max(key.top+key.height/2,28); /* centres: flyer centre starts at the bag centre, lands on the header icon centre; the max(28) is a race guard — if the header is mid-transition and the icon still reads off-screen, land on-screen near it instead of above the viewport */
   const cx=(sx+ex)/2+(ex-sx)*0.10, cy=Math.max(24,Math.min(sy,ey)-160); /* clamp: header is near the top, old cy went off-screen */
   const bag=BAGS[current];
   const flyer=$('flyer'), ffit=$('flyerFit'), fimg=$('flyerImg'), fpic=$('flyerPic');
