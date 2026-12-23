@@ -2068,12 +2068,12 @@ function addToBag(){
   showAddedToast(BAGS[current]); /* BUGHUNT3 #8 */
   if (checkoutOpen) renderCart(); // drawer open mid-tap refreshes at once
   const wr=bagWrap.getBoundingClientRect();
-  const key=$('addBtn').getBoundingClientRect();
-  const sx=wr.left, sy=wr.top, ex=key.left+key.width/2, ey=key.top+key.height/2;
-  const cx=(sx+ex)/2+(ex-sx)*0.10, cy=Math.min(sy,ey)-160;
+  const key=$('bagBtn').getBoundingClientRect(); /* 23 Dec: fly to the HEADER Bag icon, not the ADD TO BAG button (Faizan) */
+  const sx=wr.left+wr.width/2, sy=wr.top+wr.height/2, ex=key.left+key.width/2, ey=key.top+key.height/2; /* centres: flyer centre starts at the bag centre, lands on the header icon centre */
+  const cx=(sx+ex)/2+(ex-sx)*0.10, cy=Math.max(24,Math.min(sy,ey)-160); /* clamp: header is near the top, old cy went off-screen */
   const bag=BAGS[current];
   const flyer=$('flyer'), ffit=$('flyerFit'), fimg=$('flyerImg'), fpic=$('flyerPic');
-  Object.assign(flyer.style,{left:sx+'px',top:sy+'px',width:wr.width+'px',height:wr.height+'px'});
+  Object.assign(flyer.style,{left:(sx-wr.width/2)+'px',top:(sy-wr.height/2)+'px',width:wr.width+'px',height:wr.height+'px'});
   Object.assign(ffit.style, boxStyle(bag));
   fpic.querySelectorAll('source').forEach(s=>s.remove());
   if (bag.png){ fimg.src='images/'+bag.file+'.png'; }
@@ -2104,11 +2104,12 @@ function landBag(){
      order confirmation and strand the user (found by QA, GG order flow).
      Only re-render while the confirmation is not showing. */
   if (checkoutOpen && $('coConfirmView').hidden) renderCart();
-  /* the old actB badge is gone with the duplicate buttons — pop the header
-     Bag count and squash the main ADD TO BAG button instead */
+  /* 23 Dec: the bag now lands on the HEADER Bag icon — pop the header Bag
+     count and bounce the header Bag icon itself (the ADD TO BAG press
+     feedback already exists via CSS :active). */
   const pop=bagCountEl.animate([{scale:0},{scale:1.35,offset:.55},{scale:1}],{duration:480,fill:'forwards'});
   pop.onfinish=()=>{ bagCountEl.style.scale='1'; pop.cancel(); };
-  $('addBtn').animate(
+  $('bagBtn').animate(
     [{scale:'1 1'},{scale:'1.28 .8',offset:.4},{scale:'.9 1.1',offset:.7},{scale:'1 1'}],
     {duration:520,easing:'ease-out'});
 }
