@@ -2064,6 +2064,7 @@ function addToBag(){
   syncBagUI(); saveCart(); /* BUGHUNT3-T1b */
   showAddedToast(BAGS[current]); /* BUGHUNT3 #8 */
   if (checkoutOpen) renderCart(); // drawer open mid-tap refreshes at once
+  if(window.revealHeader) revealHeader(); /* M1: header may be hidden (scrolled down) — reveal it so the Bag icon is on screen for the flight */
   const wr=bagWrap.getBoundingClientRect();
   const key=$('bagBtn').getBoundingClientRect(); /* 23 Dec: fly to the HEADER Bag icon, not the ADD TO BAG button (Faizan) */
   const sx=wr.left+wr.width/2, sy=wr.top+wr.height/2, ex=key.left+key.width/2, ey=key.top+key.height/2; /* centres: flyer centre starts at the bag centre, lands on the header icon centre */
@@ -2520,6 +2521,17 @@ addEventListener('resize',()=>{
   window.addEventListener('scroll', function(){
     if(!ticking){ ticking=true; requestAnimationFrame(update); }
   }, {passive:true});
+  /* M1 (23 Dec): reveal the header for the fly-to-cart flight. Resets the
+     closure state (hidden=false, lastY=current) so the next scroll-down
+     still hides it. Snaps visible instantly (transition off + reflow) so
+     the Bag icon's rect reads on-screen, not mid-slide. */
+  window.revealHeader=function(){
+    hdr.style.transition='none';
+    hdr.classList.remove('hdr-hidden'); document.body.classList.remove('hdr-hidden'); hidden=false;
+    void hdr.offsetHeight;
+    hdr.style.transition='';
+    lastY=window.scrollY;
+  };
 })();
 </script>
 <script>
