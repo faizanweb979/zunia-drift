@@ -1122,13 +1122,8 @@ body.hdr-hidden .col-tools{top:0}
       <div class="col-sortpanel" id="colSortPanel" role="listbox" aria-label="Sort bags" hidden>
         <div class="col-sorthead"><span>Sort by</span><button type="button" class="col-sort-x" id="colSortX" aria-label="Close sort">&times;</button></div>
         <button type="button" role="option" data-sort="featured" aria-selected="true">Featured</button>
-        <button type="button" role="option" data-sort="relevant" aria-selected="false">Most relevant</button>
-        <button type="button" role="option" data-sort="bestselling" aria-selected="false">Best selling</button>
         <button type="button" role="option" data-sort="name-asc" aria-selected="false">Alphabetically, A–Z</button>
         <button type="button" role="option" data-sort="name-desc" aria-selected="false">Alphabetically, Z–A</button>
-        <button type="button" role="option" data-sort="price-asc" aria-selected="false">Price, low to high</button>
-        <button type="button" role="option" data-sort="price-desc" aria-selected="false">Price, high to low</button>
-        <button type="button" role="option" data-sort="date-asc" aria-selected="false">Date, old to new</button>
         <button type="button" role="option" data-sort="date-desc" aria-selected="false">Date, new to old</button>
       </div>
     </div>
@@ -2052,7 +2047,7 @@ function initCollectionLazy(){
    the single rail for that size group; the rail's --imgh (set via the
    section's data-rail) keeps every visible image exactly equal. */
 let colFilter='totes';
-let colSort='featured'; /* featured | relevant | bestselling | name-asc | name-desc | price-asc | price-desc | date-asc | date-desc */
+let colSort='featured'; /* featured | name-asc | name-desc | date-desc — only these four change the order (the other five showed the identical rail order) */
 const COL_PRICE=1500; /* every ZUNIA bag is Rs 1,500 — the price filter/sort use this real price */
 let colFilt={inStock:false, outStock:false, priceMin:0, priceMax:COL_PRICE}; /* availability + price filters (fineur-style) */
 function fmtRs(v){ return v.toLocaleString('en-US'); }
@@ -2070,10 +2065,8 @@ function applyColView(list){
   if(!(colFilt.priceMin<=COL_PRICE && COL_PRICE<=colFilt.priceMax)) out=[];
   if(colSort==='name-asc') out.sort((a,b)=>a.name.localeCompare(b.name));
   else if(colSort==='name-desc') out.sort((a,b)=>b.name.localeCompare(a.name));
-  else if(colSort==='date-asc') out.sort((a,b)=>parseInt(a.num,10)-parseInt(b.num,10));
   else if(colSort==='date-desc') out.sort((a,b)=>parseInt(b.num,10)-parseInt(a.num,10));
-  /* price-asc / price-desc: every bag is Rs 1,500, so the order never changes.
-     featured / relevant / bestselling: keep the rail order. */
+  /* featured: keep the rail order (the curated order). */
   return out;
 }
 function updateColHead(){
