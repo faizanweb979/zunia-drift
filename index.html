@@ -288,7 +288,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 }
 
 /* ============ 8. BUY BAR (replaces the shipping bar — NO prices anywhere) ============ */
-.buybar{display:flex;align-items:center;gap:calc(14*var(--u));z-index:4;min-height:max(44px,calc(46*var(--u)))} /* #7: the 44px-min buttons' negative margins shrank the bar to 46u, so the 44px buttons poked 3.6–9.2px below the bar on short viewports. min-height (not height) contains them at every size while the wrapped mobile bar can still grow. */
+.buybar{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:calc(8*var(--u));z-index:4;min-height:max(44px,calc(46*var(--u)))} /* #7: the 44px-min buttons' negative margins shrank the bar to 46u, so the 44px buttons poked 3.6–9.2px below the bar on short viewports. min-height (not height) contains them at every size while the wrapped mobile bar can still grow. */
 /* P2-5 (bug-hunt fix): hit area >=44px at any --u (41.7px at 390, 30.4px at
    320) while the visible white circle stays 46u — same pattern as .arrow:
    the button box grows to 44px (symmetric negative margin keeps its layout
@@ -311,6 +311,10 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .addBtn:hover{transform:scale(1.04)}
 .addBtn:active{transform:scale(.97);filter:brightness(1.12);transition-duration:.12s}
 .addBtn:active::before{box-shadow:none}
+/* #5 COD trust badge (24 Dec): sits under ADD TO BAG — reassures payment at the tap moment.
+   flex-basis:100% puts it on its own line below the button; --ink flips per bag so it reads on any colour. */
+.codTrust{flex-basis:100%;text-align:right;font-size:calc(13*var(--u));font-weight:700;color:var(--ink);letter-spacing:.02em;white-space:nowrap}
+.codTrust b{color:var(--gold)}
 
 /* ============ 9. ACTIONS — REMOVED 2026-12-12 (duplicate Wishlist / Add to bag
    buttons at the right; the buy bar below is the only set) ============ */
@@ -792,6 +796,7 @@ body.hdr-hidden .col-tools{top:0}
   .desc{order:3;max-width:calc(340*var(--u));margin:0 auto;text-align:center}
   .buybar{order:6;flex-wrap:wrap;gap:calc(8*var(--u))}
   .buybar .addBtn{flex:1;padding:0 calc(14*var(--u))}
+  .codTrust{text-align:center}
   /* Bag + burger live inside the white header bar now (no fixed overlay) */
   .bagBtn{--kb:calc(34*var(--u));font-size:calc(14*var(--u));gap:calc(6*var(--u))}
   .bagBtn .key{width:calc(34*var(--u));height:calc(34*var(--u))}
@@ -848,16 +853,17 @@ body.hdr-hidden .col-tools{top:0}
 .stickyCta{display:none}
 @media (max-width:900px){
   .stickyCta{
-    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;
+    display:flex;flex-direction:column;align-items:stretch;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:55;
     padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
     background:#fff;box-shadow:0 -1px 14px rgba(42,27,22,.16);
   }
   .stickyCta button{
-    flex:1;min-height:48px;border-radius:999px;background:var(--esp);color:var(--gold);
+    flex:none;min-height:48px;border-radius:999px;background:var(--esp);color:var(--gold);
     font-size:16px;font-weight:900;letter-spacing:.04em;
     transition:transform .12s ease-out,filter .12s ease-out;
   }
   .stickyCta button:active{transform:scale(.97);filter:brightness(1.12)}
+  .stickyCod{text-align:center;font-size:12px;font-weight:700;color:#000}
   /* 21 Dec 01:42 on Faizan's order — the fixed ADD TO BAG bar hides while the
      collection is on screen (it belongs to the hero bag, not the rail);
      it fades back in when the user scrolls back to the hero. */
@@ -1075,13 +1081,14 @@ body.hdr-hidden .col-tools{top:0}
   <!-- 8. BUY BAR (ADD TO BAG only) -->
   <div class="buybar br px" style="--x:1388;--y:836" data-d="6">
     <button class="addBtn" id="addBtn" type="button">ADD TO BAG</button>
+    <span class="codTrust"><b>&#10003;</b> Cash on Delivery &mdash; pay when it arrives</span>
   </div>
 
 </div>
 
 <!-- STICKY CTA (#3): fixed ADD TO BAG bar on ≤900px — the in-flow buy bar
      sits below the fold at 390×844 / 320×640 -->
-<div class="stickyCta" id="stickyCta"><button type="button" id="stickyAddBtn">ADD TO BAG</button></div>
+<div class="stickyCta" id="stickyCta"><button type="button" id="stickyAddBtn">ADD TO BAG</button><span class="stickyCod">&#10003; Cash on Delivery &mdash; pay when it arrives</span></div>
 
 <!-- BUGHUNT3 #8: "Added ✓" toast — filled by JS on every add to bag -->
 <div class="bagToast" id="bagToast" role="status" hidden><span id="bagToastMsg"></span><button type="button" id="bagToastView">View Bag</button></div>
