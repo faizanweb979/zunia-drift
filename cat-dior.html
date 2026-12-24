@@ -566,7 +566,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
   font-size:calc(48*var(--u));font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.1;color:#000;
 }
 /* back arrow to the main shop (18 Dec fix): prominent pill, top-left above the rail */
-.col-back{display:inline-flex;align-items:center;gap:calc(10*var(--u));margin-top:calc(18*var(--u));min-height:44px;padding:calc(10*var(--u)) calc(18*var(--u));border:1.5px solid #B08D57;border-radius:999px;background:transparent;color:#000;font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;transition:background .25s ease,color .25s ease}
+.col-back{display:inline-flex;align-items:center;gap:calc(10*var(--u));margin-top:calc(18*var(--u));min-height:44px;padding:calc(10*var(--u)) calc(18*var(--u));border:1.5px solid #B08D57;border-radius:999px;background:transparent;color:#000;font-size:max(calc(13*var(--u)),14px);font-weight:700;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;transition:background .25s ease,color .25s ease}
 .col-back:hover,.col-back:focus-visible{background:#B08D57;color:#FFF;outline:none}
 .col-back svg{width:calc(16*var(--u));height:calc(16*var(--u))}
 /* ARTWORK-equal rails (19 Dec): --imgh used to be the IMAGE height, but the
@@ -618,7 +618,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
 }
 .col-bagname{margin-top:calc(8*var(--u));text-align:center;line-height:1.35;pointer-events:none}
 .col-bagname-n{display:block;font-size:calc(13*var(--u));font-weight:700;letter-spacing:.05em;color:#000;white-space:nowrap}
-.col-bagname-c{display:block;font-size:calc(11*var(--u));font-weight:600;letter-spacing:.14em;color:#000;margin-top:calc(2*var(--u))}
+.col-bagname-c{display:block;font-size:max(calc(11*var(--u)),12px);font-weight:600;letter-spacing:.14em;color:#000;margin-top:calc(2*var(--u))}
 .col-fav{
   position:absolute;left:calc(6*var(--u));top:calc(14*var(--u));z-index:2;
   width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -701,7 +701,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
   .buybar{order:6;flex-wrap:wrap;gap:calc(8*var(--u))}
   .buybar .addBtn{flex:1;padding:0 calc(14*var(--u))}
   /* Bag + burger live inside the white header bar now (no fixed overlay) */
-  .bagBtn{--kb:calc(34*var(--u));font-size:calc(14*var(--u));gap:calc(6*var(--u))}
+  .bagBtn{--kb:calc(34*var(--u));font-size:max(calc(14*var(--u)),14px);gap:calc(6*var(--u))}
   .bagBtn .key{width:calc(34*var(--u));height:calc(34*var(--u))}
   /* stage grows with content on small screens (desktop height:100svh must not clip it) */
   .stage{height:auto}
@@ -714,7 +714,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
   .collection{padding:calc(40*var(--u)) calc(20*var(--u)) calc(44*var(--u))}
   .col-headline{font-size:calc(30*var(--u))}
   .col-railhead{font-size:calc(19*var(--u))}
-  .col-railsec{--bagW:150;--zslack:164}
+  .col-railsec{--bagW:150;--zslack:190} /* 24 Dec: +26u for the 14px 2-line rail names (mobile font fix) */
   .col-railsec[data-rail="totes"]{--imgh:181}
   .col-railsec[data-rail="biggest"]{--imgh:205}
   .col-railsec[data-rail="middle"]{--imgh:170}
@@ -728,10 +728,10 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
      and 14.0px at 320. 11.5u here + the 150u mobile gap in railGeom() clears
      every adjacent pair at every phone width (worst clearance ~5px at 320);
      desktop is untouched. */
-  .col-bagname-n{font-size:calc(11.5*var(--u))}
+  .col-bagname-n{font-size:max(calc(15*var(--u)),14px);white-space:normal;line-height:1.25}
   .col-foot{flex-direction:column;align-items:flex-start}
   .col-foot-right{text-align:left}
-  .col-hint{font-size:calc(14*var(--u))}
+  .col-hint{font-size:max(calc(14*var(--u)),14px)}
 }
 
 /* #2 (phones): one column — never an orphan row. */
@@ -793,7 +793,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
   .siteFoot{padding:calc(24*var(--u)) calc(20*var(--u)) calc(28*var(--u) + env(safe-area-inset-bottom,0px))}
   .sf-grid{grid-template-columns:1fr;row-gap:calc(10*var(--u))}
   .sf-col{text-align:left;border-bottom:1px solid rgba(249,242,233,.18)}
-  .sf-col h3{margin:0;font-size:calc(17*var(--u))}
+  .sf-col h3{margin:0;font-size:max(calc(17*var(--u)),14px)}
   .sf-note,.sf-col a{font-size:calc(19*var(--u))}
   .sf-acc-btn{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;padding:calc(14*var(--u)) 0;cursor:pointer;font:inherit;color:inherit;text-align:left}
   .sf-acc-ic{display:block;position:relative;flex:none;width:calc(22*var(--u));height:calc(22*var(--u))}

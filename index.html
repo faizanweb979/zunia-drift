@@ -300,7 +300,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   margin-block:min(0px,calc((46*var(--u) - 44px)/2));
   padding:0 calc(26*var(--u));border-radius:calc(23*var(--u));
   color:var(--gold);
-  font-size:calc(16*var(--u));font-weight:900;letter-spacing:.04em;white-space:nowrap;
+  font-size:max(calc(16*var(--u)),15px);font-weight:900;letter-spacing:.04em;white-space:nowrap;
   transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .15s ease-out;
 }
 .addBtn::before{
@@ -313,7 +313,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .addBtn:active::before{box-shadow:none}
 /* #5 COD trust badge (24 Dec): sits under ADD TO BAG — reassures payment at the tap moment.
    flex-basis:100% puts it on its own line below the button; --ink flips per bag so it reads on any colour. */
-.codTrust{flex-basis:100%;text-align:right;font-size:calc(13*var(--u));font-weight:700;color:var(--ink);letter-spacing:.02em;white-space:nowrap}
+.codTrust{flex-basis:100%;text-align:right;font-size:max(calc(13*var(--u)),13px);font-weight:700;color:var(--ink);letter-spacing:.02em;white-space:nowrap}
 .codTrust b{color:var(--gold)}
 
 /* ============ 9. ACTIONS — REMOVED 2026-12-12 (duplicate Wishlist / Add to bag
@@ -596,7 +596,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
 .col-catbtns{display:flex;gap:calc(12*var(--u));margin-top:calc(20*var(--u));flex-wrap:wrap}
 .col-catbtn{
   border:1.5px solid #B08D57;border-radius:999px;background:transparent;color:#000;
-  font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;
+  font-size:max(calc(13*var(--u)),14px);font-weight:700;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;
   padding:calc(10*var(--u)) calc(18*var(--u));min-height:44px;cursor:pointer;
   transition:background .25s ease,color .25s ease;
 }
@@ -609,7 +609,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
    Filtering + sorting are client-side and instant — no page reload. */
 .col-tools{position:sticky;top:calc(72*var(--u));z-index:40;display:flex;align-items:center;justify-content:space-between;gap:calc(12*var(--u));background:#F9F2E9;padding:calc(12*var(--u)) 0;border-bottom:1px solid rgba(62,47,47,.14);margin-top:calc(20*var(--u));transition:top .3s ease}
 body.hdr-hidden .col-tools{top:0}
-.col-toolbtn{display:inline-flex;align-items:center;gap:calc(8*var(--u));border:1.5px solid #B08D57;border-radius:999px;background:transparent;color:#000;font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;padding:calc(10*var(--u)) calc(18*var(--u));min-height:44px;cursor:pointer;transition:background .25s ease,color .25s ease}
+.col-toolbtn{display:inline-flex;align-items:center;gap:calc(8*var(--u));border:1.5px solid #B08D57;border-radius:999px;background:transparent;color:#000;font-size:max(calc(13*var(--u)),14px);font-weight:700;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;padding:calc(10*var(--u)) calc(18*var(--u));min-height:44px;cursor:pointer;transition:background .25s ease,color .25s ease}
 .col-toolbtn:hover,.col-toolbtn:focus-visible{background:#B08D57;color:#FFF;outline:none}
 .col-toolbtn[aria-expanded="true"]{background:#3E2F2F;border-color:#000;color:#FFF}
 /* Rail sound toggle (23 Dec): groups with Sort on the right of the toolbar. */
@@ -621,7 +621,7 @@ body.hdr-hidden .col-tools{top:0}
 .col-soundbtn.muted .snd-off{display:block}
 .col-soundbtn.muted{opacity:.5}
 .col-tool-ic{width:calc(18*var(--u));height:calc(18*var(--u));flex:none}
-.col-tool-n{display:inline-flex;align-items:center;justify-content:center;min-width:calc(20*var(--u));height:calc(20*var(--u));border-radius:999px;background:#B08D57;color:#FFF;font-size:calc(11*var(--u));padding:0 calc(5*var(--u))}
+.col-tool-n{display:inline-flex;align-items:center;justify-content:center;min-width:calc(20*var(--u));height:calc(20*var(--u));border-radius:999px;background:#B08D57;color:#FFF;font-size:max(calc(11*var(--u)),12px);padding:0 calc(5*var(--u))}
 .col-tool-res{font-size:calc(13*var(--u));letter-spacing:.12em;text-transform:uppercase;color:#000;white-space:nowrap}
 .col-pills{display:flex;flex-wrap:wrap;gap:calc(8*var(--u));margin-top:calc(12*var(--u))}
 .col-pill{display:inline-flex;align-items:center;gap:calc(6*var(--u));border:1px solid #B08D57;border-radius:999px;background:#fff;color:#000;font-size:calc(13*var(--u));padding:calc(6*var(--u)) calc(12*var(--u));cursor:pointer}
@@ -639,14 +639,14 @@ body.hdr-hidden .col-tools{top:0}
 .col-drawer{position:fixed;top:0;left:0;bottom:0;width:min(380px,88vw);background:#F9F2E9;color:#000;z-index:100;transform:translateX(-102%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.25)}
 .col-drawer.show{transform:translateX(0)}
 .col-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:calc(18*var(--u)) calc(20*var(--u));border-bottom:1px solid rgba(62,47,47,.14)}
-.col-drawer-head h3{margin:0;font-size:calc(18*var(--u));letter-spacing:.14em;text-transform:uppercase;color:#000}
+.col-drawer-head h3{margin:0;font-size:max(calc(18*var(--u)),14px);letter-spacing:.14em;text-transform:uppercase;color:#000}
 .col-drawer-x{background:none;border:0;font-size:calc(28*var(--u));line-height:1;color:#000;cursor:pointer;padding:0 calc(4*var(--u))}
 .col-drawer-body{flex:1;overflow-y:auto;padding:calc(8*var(--u)) calc(20*var(--u))}
 .col-fgroup{border:0;border-bottom:1px solid rgba(62,47,47,.12);margin:0;padding:calc(16*var(--u)) 0}
-.col-fgroup legend{font-size:calc(13*var(--u));font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#000;padding:0}
-.col-fopt{display:flex;align-items:center;gap:calc(10*var(--u));padding:calc(8*var(--u)) 0;font-size:calc(16*var(--u));cursor:pointer}
+.col-fgroup legend{font-size:max(calc(13*var(--u)),14px);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#000;padding:0}
+.col-fopt{display:flex;align-items:center;gap:calc(10*var(--u));padding:calc(8*var(--u)) 0;font-size:max(calc(16*var(--u)),14px);cursor:pointer}
 .col-fopt input{width:18px;height:18px;accent-color:#000;flex:none}
-.col-fopt em{margin-left:auto;font-style:normal;color:#000;font-size:calc(13*var(--u))}
+.col-fopt em{margin-left:auto;font-style:normal;color:#000;font-size:max(calc(13*var(--u)),12px)}
 .col-price{padding:calc(8*var(--u)) 0}
 .col-price-track{position:relative;height:24px;margin:calc(10*var(--u)) 0 calc(14*var(--u))}
 .col-price-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;transform:translateY(-50%);background:rgba(62,47,47,.18);border-radius:2px}
@@ -656,15 +656,15 @@ body.hdr-hidden .col-tools{top:0}
 .col-price-track input[type="range"]::-moz-range-track{background:transparent}
 .col-price-track input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;pointer-events:auto;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #3E2F2F;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .col-price-track input[type="range"]::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #3E2F2F;cursor:pointer}
-.col-price-inputs{display:flex;align-items:center;gap:calc(10*var(--u));margin-bottom:calc(14*var(--u))}
+.col-price-inputs{display:flex;align-items:center;gap:calc(10*var(--u));font-size:max(calc(14*var(--u)),14px);margin-bottom:calc(14*var(--u))}
 .col-price-inputs label{display:flex;align-items:center;gap:calc(6*var(--u));flex:1;border:1px solid rgba(62,47,47,.3);border-radius:8px;padding:calc(8*var(--u)) calc(10*var(--u));font-size:calc(14*var(--u))}
-.col-price-inputs input{width:100%;border:0;outline:none;background:none;font-size:calc(15*var(--u));color:#000;text-align:right}
-.col-price-inputs span{color:#000;font-size:calc(14*var(--u))}
-.col-price-apply{display:block;width:100%;background:#3E2F2F;border:1.5px solid #3E2F2F;border-radius:999px;color:#FFF;font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.14em;padding:calc(12*var(--u));cursor:pointer;min-height:44px}
+.col-price-inputs input{width:100%;border:0;outline:none;background:none;font-size:max(calc(15*var(--u)),14px);color:#000;text-align:right}
+.col-price-inputs span{color:#000;font-size:max(calc(14*var(--u)),14px)}
+.col-price-apply{display:block;width:100%;background:#3E2F2F;border:1.5px solid #3E2F2F;border-radius:999px;color:#FFF;font-size:max(calc(13*var(--u)),14px);font-weight:700;text-transform:uppercase;letter-spacing:.14em;padding:calc(12*var(--u));cursor:pointer;min-height:44px}
 .col-rail-empty{text-align:center;color:#000;font-size:calc(15*var(--u));padding:calc(28*var(--u)) calc(16*var(--u))}
 .col-drawer-foot{display:flex;gap:calc(10*var(--u));padding:calc(16*var(--u)) calc(20*var(--u)) calc(18*var(--u));border-top:1px solid rgba(62,47,47,.14)}
-.col-clear{flex:1;background:none;border:1.5px solid #B08D57;border-radius:999px;color:#000;font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:calc(12*var(--u));cursor:pointer;min-height:44px}
-.col-apply{flex:2;background:#3E2F2F;border:1.5px solid #3E2F2F;border-radius:999px;color:#FFF;font-size:calc(13*var(--u));font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:calc(12*var(--u));cursor:pointer;min-height:44px}
+.col-clear{flex:1;background:none;border:1.5px solid #B08D57;border-radius:999px;color:#000;font-size:max(calc(13*var(--u)),14px);font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:calc(12*var(--u));cursor:pointer;min-height:44px}
+.col-apply{flex:2;background:#3E2F2F;border:1.5px solid #3E2F2F;border-radius:999px;color:#FFF;font-size:max(calc(13*var(--u)),14px);font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:calc(12*var(--u));cursor:pointer;min-height:44px}
 /* ARTWORK-equal rails (19 Dec): --imgh used to be the IMAGE height, but the
    artwork inside each cutout fills a different fraction of its canvas, so
    equal images still showed mixed bag sizes (Gold Chloé f 0.78, Blush Pink
@@ -714,7 +714,7 @@ body.hdr-hidden .col-tools{top:0}
 }
 .col-bagname{margin-top:calc(8*var(--u));text-align:center;line-height:1.35;pointer-events:none}
 .col-bagname-n{display:block;font-size:calc(13*var(--u));font-weight:700;letter-spacing:.05em;color:#000;white-space:nowrap}
-.col-bagname-c{display:block;font-size:calc(11*var(--u));font-weight:600;letter-spacing:.14em;color:#000;margin-top:calc(2*var(--u))}
+.col-bagname-c{display:block;font-size:max(calc(11*var(--u)),12px);font-weight:600;letter-spacing:.14em;color:#000;margin-top:calc(2*var(--u))}
 .col-fav{
   position:absolute;left:calc(6*var(--u));top:calc(14*var(--u));z-index:2;
   width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -792,13 +792,13 @@ body.hdr-hidden .col-tools{top:0}
   .pill{top:calc(36*var(--u) - 17*var(--u));width:calc(46*var(--u));height:calc(84*var(--u));border-radius:calc(23*var(--u))}
   .pill .glyph{bottom:calc(9*var(--u));width:calc(17*var(--u));height:calc(17*var(--u))}
   .pill .glyph::after{width:calc(7*var(--u));height:calc(7*var(--u));border-width:calc(2*var(--u))}
-  .pill .pillLabel{font-size:calc(10*var(--u));top:calc(100% + 4*var(--u))}
+  .pill .pillLabel{font-size:max(calc(15*var(--u)),13px);top:calc(100% + 4*var(--u))}
   .desc{order:3;max-width:calc(340*var(--u));margin:0 auto;text-align:center}
   .buybar{order:6;flex-wrap:wrap;gap:calc(8*var(--u))}
   .buybar .addBtn{flex:1;padding:0 calc(14*var(--u))}
   .codTrust{text-align:center}
   /* Bag + burger live inside the white header bar now (no fixed overlay) */
-  .bagBtn{--kb:calc(34*var(--u));font-size:calc(14*var(--u));gap:calc(6*var(--u))}
+  .bagBtn{--kb:calc(34*var(--u));font-size:max(calc(14*var(--u)),14px);gap:calc(6*var(--u))}
   .bagBtn .key{width:calc(34*var(--u));height:calc(34*var(--u))}
   /* stage grows with content on small screens (desktop height:100svh must not clip it) */
   .stage{height:auto}
@@ -818,7 +818,7 @@ body.hdr-hidden .col-tools{top:0}
   .col-railhead{font-size:calc(19*var(--u))}
   .col-catbtn-full{display:none}
   .col-catbtn-short{display:inline}
-  .col-railsec{--bagW:150;--zslack:164}
+  .col-railsec{--bagW:150;--zslack:190} /* 24 Dec: +26u for the 14px 2-line rail names (mobile font fix) */
   .col-railsec[data-rail="totes"]{--imgh:181}
   .col-railsec[data-rail="biggest"]{--imgh:206}
   .col-railsec[data-rail="middle"]{--imgh:170}
@@ -827,15 +827,14 @@ body.hdr-hidden .col-tools{top:0}
   .col-railsec[data-rail="pe"]{--imgh:184}
   .col-railsec[data-rail="dior"]{--imgh:195}
   .col-bag{width:calc(var(--bagW,150)*var(--u))}
-  /* P2-5 (bug-hunt fix): 13u rail names overrun the rail pitch on phones —
-     "White Leather Handbag" × "Taupe Bow Handbag" overlapped 19.2px at 390
-     and 14.0px at 320. 11.5u here + the 150u mobile gap in railGeom() clears
-     every adjacent pair at every phone width (worst clearance ~5px at 320);
-     desktop is untouched. */
-  .col-bagname-n{font-size:calc(11.5*var(--u))}
+  /* Mobile rail names (24 Dec): 11.5u made them 10.4px at 390 / 8.6px at 320 —
+     unreadable. Now a 14px floor (max 15u, 14px) + white-space:normal, so a long
+     name wraps to 2 lines instead of shrinking or overlapping its neighbour.
+     Card has no fixed height, so the wrap just makes the card taller. */
+  .col-bagname-n{font-size:max(calc(15*var(--u)),14px);white-space:normal;line-height:1.25}
   .col-foot{flex-direction:column;align-items:flex-start}
   .col-foot-right{text-align:left}
-  .col-hint{font-size:calc(14*var(--u))}
+  .col-hint{font-size:max(calc(14*var(--u)),14px)}
 }
 
 /* #2 (phones): one column — never an orphan row. */
@@ -863,7 +862,7 @@ body.hdr-hidden .col-tools{top:0}
     transition:transform .12s ease-out,filter .12s ease-out;
   }
   .stickyCta button:active{transform:scale(.97);filter:brightness(1.12)}
-  .stickyCod{text-align:center;font-size:12px;font-weight:700;color:#000}
+  .stickyCod{text-align:center;font-size:14px;font-weight:700;color:#000}
   /* 21 Dec 01:42 on Faizan's order — the fixed ADD TO BAG bar hides while the
      collection is on screen (it belongs to the hero bag, not the rail);
      it fades back in when the user scrolls back to the hero. */
@@ -903,7 +902,7 @@ body.hdr-hidden .col-tools{top:0}
   .siteFoot{padding:calc(24*var(--u)) calc(20*var(--u)) calc(28*var(--u) + env(safe-area-inset-bottom,0px))}
   .sf-grid{grid-template-columns:1fr;row-gap:calc(10*var(--u))}
   .sf-col{text-align:left;border-bottom:1px solid rgba(249,242,233,.18)}
-  .sf-col h3{margin:0;font-size:calc(17*var(--u))}
+  .sf-col h3{margin:0;font-size:max(calc(17*var(--u)),14px)}
   .sf-note,.sf-col a{font-size:calc(19*var(--u))}
   .sf-acc-btn{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;padding:calc(14*var(--u)) 0;cursor:pointer;font:inherit;color:inherit;text-align:left}
   .sf-acc-ic{display:block;position:relative;flex:none;width:calc(22*var(--u));height:calc(22*var(--u))}
