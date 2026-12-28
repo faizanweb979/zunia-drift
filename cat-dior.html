@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#D4AD9E">
-<meta name="description" content="ZUNIA — handcrafted handbags and embroidered totes. Price on request, cash on delivery across Pakistan.">
+<meta name="description" content="ZUNIA — handcrafted handbags and embroidered totes. Rs 1,500 per bag, cash on delivery across Pakistan.">
 <title>Dior Tote — 5 colours — ZUNIA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,7 +126,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 }
 .hdrNav a:hover,.hdrNav a.on{color:#000}
 .hdrRight{justify-self:end;display:flex;align-items:center;gap:calc(16*var(--u))}
-.savedBtn{
+.savedBtn,.searchBtn{
   position:relative;display:flex;align-items:center;justify-content:center;
   /* P2-5 (bug-hunt fix): hit area >=44px at any --u (36.3px at 390, 29.3px on
      short desktop); the symmetric negative margin keeps the layout footprint
@@ -135,7 +135,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   margin:calc((44*var(--u) - max(44px,calc(44*var(--u))))/2);
   color:#000;flex:none;
 }
-.savedBtn svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6}
+.savedBtn svg,.searchBtn svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6}
 .savedBtn.has-saved svg{fill:#d8a7a0;stroke:#b98179}
 .savedCount{
   position:absolute;top:2px;right:2px;min-width:17px;height:17px;padding:0 3px;
@@ -143,6 +143,20 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
   line-height:1;display:flex;align-items:center;justify-content:center;
 }
 .savedCount[hidden]{display:none}
+/* ============ SEARCH (28 Dec, competitor gap #7) ============ */
+.searchPanel{position:fixed;top:0;left:0;right:0;z-index:80;background:#fff;box-shadow:0 12px 32px rgba(42,27,22,.18);padding:calc(10*var(--u)) calc(20*var(--u)) calc(14*var(--u))}
+.searchPanel[hidden]{display:none}
+.searchBar{display:flex;align-items:center;gap:12px;max-width:720px;margin:0 auto}
+.searchBar>svg{width:24px;height:24px;flex:none;color:#000}
+.searchBar input{flex:1;min-width:0;border:none;outline:none;font-family:inherit;font-size:17px;font-weight:600;color:#000;background:transparent;padding:12px 0}
+.searchBar input::placeholder{color:#8a7d72;font-weight:500}
+#searchClose{width:44px;height:44px;flex:none;border:none;background:transparent;font-size:20px;line-height:1;color:#000;cursor:pointer}
+.searchResults{max-width:720px;margin:6px auto 0;max-height:min(60vh,420px);overflow-y:auto}
+.searchRow{display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:100%;text-align:left;background:transparent;border:none;border-top:1px solid rgba(62,47,47,.12);padding:13px 4px;cursor:pointer;font-family:inherit;color:#000}
+.searchRow:hover,.searchRow:focus-visible{background:#F9F2E9;outline:none}
+.searchName{font-weight:700;font-size:15px}
+.searchMeta{font-size:13px;font-weight:600;color:var(--sub);white-space:nowrap}
+.searchHint{padding:14px 4px;font-size:14px;color:var(--sub)}
 
 /* ============ 2. PRODUCT PANEL ============ */
 .prod{display:flex;flex-direction:column;align-items:flex-end;z-index:4;text-align:right}
@@ -481,6 +495,11 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
 }
 .co-qty .q{font-weight:800;font-size:14px;min-width:16px;text-align:center}
 .co-lineRight{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.co-linePrice{font-size:14px;font-weight:800;color:#000}
+.co-total{margin-top:12px;padding-top:12px;border-top:1px solid rgba(62,47,47,.14);font-size:14px;color:#000}
+.co-total .co-trow{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.co-total .co-trow b{font-weight:800}
+.co-total .co-trow.grand{font-size:15px;padding-top:6px}
 .co-remove{font-size:12px;font-weight:700;color:var(--sub);text-decoration:underline;padding-block:15px;margin-block:-15px} /* P2-5 (bug-hunt fix): hit height 44px (was 15px) — the padding grows the box and the negative margin takes the same amount back, so the "Remove" text stays pixel-identical */
 .co-sec{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--sub);margin:14px 0 10px;text-transform:uppercase}
 .co-field{margin-bottom:12px}
@@ -578,13 +597,13 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
    exactly --ch tall on every card, tops and bottoms aligned, names on one
    baseline. --ch = rail target T / 210 (bagW units); T is the largest artwork
    height whose widest card still fits its 210u card. --bagW = card width
-   (210 desktop / 150 phone); --zslack = zone slack (195 / 164); --zh is
+   (210 desktop / 150 phone); --zslack = zone slack (223 / 218); --zh is
    computed from them. */
 .col-railsec{margin-top:calc(40*var(--u))}
 .col-railsec:first-of-type{margin-top:calc(24*var(--u))}
 .col-railhead{font-size:calc(24*var(--u));font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;color:#000}
 .col-railhead span{color:#000;font-weight:700}
-.col-railsec{--bagW:210;--zslack:195;--zh:calc(var(--ch)*var(--bagW) + var(--zslack))}
+.col-railsec{--bagW:210;--zslack:223;--zh:calc(var(--ch)*var(--bagW) + var(--zslack))}
 .col-railsec[data-rail="totes"]{--ch:1.2095;--imgh:254}
 .col-railsec[data-rail="biggest"]{--ch:1.3667;--imgh:287}
 .col-railsec[data-rail="middle"]{--ch:1.1333;--imgh:238}
@@ -619,6 +638,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
 .col-bagname{margin-top:calc(8*var(--u));text-align:center;line-height:1.35;pointer-events:none}
 .col-bagname-n{display:block;font-size:calc(13*var(--u));font-weight:700;letter-spacing:.05em;color:#000;white-space:nowrap}
 .col-bagname-c{display:block;font-size:max(calc(11*var(--u)),12px);font-weight:600;letter-spacing:.14em;color:#000;margin-top:calc(2*var(--u))}
+.col-bagprice{display:block;font-size:calc(13*var(--u));font-weight:800;letter-spacing:.02em;color:#000;margin-top:calc(2*var(--u))}
 .col-fav{
   position:absolute;left:calc(6*var(--u));top:calc(14*var(--u));z-index:2;
   width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -674,8 +694,8 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
   .brand{width:120px}
   .hdrNav{display:none}
   .hdrRight{gap:calc(10*var(--u))}
-  .savedBtn{width:max(44px,calc(40*var(--u)));height:max(44px,calc(40*var(--u)));margin:calc((40*var(--u) - max(44px,calc(40*var(--u))))/2)} /* P2-5: same 44px floor as the base rule, for the 40u mobile size */
-  .savedBtn svg{width:26px;height:26px}
+  .savedBtn,.searchBtn{width:max(44px,calc(40*var(--u)));height:max(44px,calc(40*var(--u)));margin:calc((40*var(--u) - max(44px,calc(40*var(--u))))/2)} /* P2-5: same 44px floor as the base rule, for the 40u mobile size */
+  .savedBtn svg,.searchBtn svg{width:26px;height:26px}
   .prod{order:2;align-items:stretch;text-align:left}
   .prod .handbagsLabel{font-size:calc(20*var(--u))}
   .prod .plist{margin-top:calc(12*var(--u));width:100%}
@@ -702,6 +722,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
   .buybar .addBtn{flex:1;padding:0 calc(14*var(--u))}
   /* Bag + burger live inside the white header bar now (no fixed overlay) */
   .bagBtn{--kb:calc(34*var(--u));font-size:max(calc(14*var(--u)),14px);gap:calc(6*var(--u))}
+  .bagBtn>span:last-child{display:none} /* 28 Dec: header gains a search button — icon-only Bag on phones so all 4 buttons fit */
   .bagBtn .key{width:calc(34*var(--u));height:calc(34*var(--u))}
   /* stage grows with content on small screens (desktop height:100svh must not clip it) */
   .stage{height:auto}
@@ -714,7 +735,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
   .collection{padding:calc(40*var(--u)) calc(20*var(--u)) calc(44*var(--u))}
   .col-headline{font-size:calc(30*var(--u))}
   .col-railhead{font-size:calc(19*var(--u))}
-  .col-railsec{--bagW:150;--zslack:190} /* 24 Dec: +26u for the 14px 2-line rail names (mobile font fix) */
+  .col-railsec{--bagW:150;--zslack:218} /* 24 Dec: +26u for the 14px 2-line rail names (mobile font fix) */
   .col-railsec[data-rail="totes"]{--imgh:181}
   .col-railsec[data-rail="biggest"]{--imgh:205}
   .col-railsec[data-rail="middle"]{--imgh:170}
@@ -729,6 +750,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
      every adjacent pair at every phone width (worst clearance ~5px at 320);
      desktop is untouched. */
   .col-bagname-n{font-size:max(calc(15*var(--u)),14px);white-space:normal;line-height:1.25}
+  .col-bagprice{font-size:max(calc(14*var(--u)),14px)}
   .col-foot{flex-direction:column;align-items:flex-start}
   .col-foot-right{text-align:left}
   .col-hint{font-size:max(calc(14*var(--u)),14px)}
@@ -830,6 +852,17 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
 /* ============ ADDED ✓ TOAST (bughunt3 #8) ============
    Fixed pill above the sticky CTA on phones (bar is 68px tall), bottom-right
    on desktop. One toast at a time; a new add replaces/refreshes it. */
+
+/* Floating WhatsApp button (28 Dec, competitor gap #2) — green so shoppers
+   recognise it instantly; on phones it sits above the sticky ADD TO BAG bar
+   (89px) and the "Added" toast, never covering either. */
+.waFloat{position:fixed;right:20px;bottom:20px;z-index:65;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.28);text-decoration:none;transition:transform .15s ease-out}
+.waFloat:hover{transform:scale(1.06)}
+.waFloat svg{width:32px;height:32px}
+@media (max-width:900px){
+  .waFloat{right:16px;bottom:calc(144px + env(safe-area-inset-bottom,0px));width:52px;height:52px}
+  .waFloat svg{width:30px;height:30px}
+}
 .bagToast{
   position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(8px);z-index:70;
   display:flex;align-items:center;gap:14px;width:max-content;max-width:min(92vw,420px);
@@ -906,11 +939,21 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
       <a href="#collection" data-nav="all" class="on">The Collection</a>
     </nav>
     <div class="hdrRight">
+            <button type="button" class="searchBtn" id="searchBtn" aria-label="Search bags"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <button type="button" class="savedBtn" id="savedBtn" aria-label="Saved bags"><svg><use href="#ic-heart"/></svg><span class="savedCount" id="savedCount" hidden>0</span></button>
       <button class="bagBtn" id="bagBtn" aria-label="Open bag and checkout"><span class="key"><svg><use href="#ic-bag"/></svg><span class="count" id="bagCount" hidden>0</span></span><span>Bag</span></button>
       <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
   </header>
+    <!-- SEARCH (28 Dec, competitor gap #7) — header search over the bags on this page -->
+    <div class="searchPanel" id="searchPanel" hidden role="dialog" aria-label="Search bags">
+      <div class="searchBar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="searchInput" type="search" placeholder="Search bags — try &quot;tote&quot;, &quot;black&quot; or &quot;ZUNIA-10&quot;" autocomplete="off" aria-label="Search bags">
+        <button type="button" id="searchClose" aria-label="Close search">✕</button>
+      </div>
+      <div class="searchResults" id="searchResults"></div>
+    </div>
 
   <!-- HEADER MENU -->
   <nav class="menu" id="menu" aria-label="Site menu" hidden>
@@ -1020,6 +1063,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
   <div class="co-body">
     <div id="coCartView">
       <div id="coItems"></div>
+      <div class="co-total" id="coTotal" hidden></div>
       <div class="co-sec">Delivery details</div>
       <form id="coForm" novalidate>
         <div class="co-field"><label for="coName">Full name</label><input id="coName" type="text" autocomplete="name" placeholder="e.g. Faizan Niaz" maxlength="80"><div class="co-err"></div></div>
@@ -1027,7 +1071,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
         <div class="co-field"><label for="coCity">City</label><input id="coCity" type="text" autocomplete="address-level2" placeholder="e.g. Lahore" maxlength="80"><div class="co-err"></div></div>
         <div class="co-field"><label for="coAddress">Delivery address</label><textarea id="coAddress" rows="2" autocomplete="street-address" placeholder="House, street, area" maxlength="300"></textarea><div class="co-err"></div></div>
         <button type="submit" class="co-cta">PLACE ORDER</button>
-        <p class="co-note">Price on request — pay cash when your order arrives.<br>No online payment. Your order is sent to us on WhatsApp after you place it.</p>
+        <p class="co-note">Rs 1,500 per bag · Cash on Delivery — pay when your order arrives.<br>No online payment. Your order is sent to us on WhatsApp after you place it.</p>
       </form>
     </div>
     <div id="coConfirmView" hidden>
@@ -1035,7 +1079,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
         <div class="co-check">✓</div>
         <div class="co-done-title">Order placed!</div>
         <div class="co-orderno" id="coOrderNo">ZN-000000</div>
-        <p class="co-note">Price on request — pay cash on delivery.<br>Send the order on WhatsApp so we can confirm it.</p>
+        <p class="co-note">Rs 1,500 per bag · Cash on Delivery.<br>Send the order on WhatsApp so we can confirm it.</p>
       </div>
       <div class="co-card" id="coSummary"></div>
       <a class="co-wa" id="coWaBtn" href="#" target="_blank" rel="noopener"><svg><use href="#ic-wa"/></svg>Send order on WhatsApp</a>
@@ -1902,6 +1946,7 @@ function buildCollection(){
       const nm=document.createElement('div'); nm.className='col-bagname';
       const nn=document.createElement('span'); nn.className='col-bagname-n'; nn.textContent=bag.name; nm.appendChild(nn);
       const nc=document.createElement('span'); nc.className='col-bagname-c'; nc.textContent=d.sub; nm.appendChild(nc);
+      const np=document.createElement('span'); np.className='col-bagprice'; np.textContent='Rs 1,500'; nm.appendChild(np);
       lift.appendChild(nm);
       const fav=document.createElement('button');
       fav.type='button'; fav.className='col-fav';
@@ -2122,6 +2167,7 @@ const coDrawer=$('coDrawer'), coBackdrop=$('coBackdrop'), coCartView=$('coCartVi
   coConfirmView=$('coConfirmView'), coEmptyView=$('coEmptyView'), coItems=$('coItems'),
   coForm=$('coForm'), bagCountEl=$('bagCount');
 
+const PRICE_EACH=1500, DELIVERY_FEE=200; /* 28 Dec: flat Rs 1,500/bag; Rs 200 delivery (placeholder terms, 24 Dec) */
 function cartQty(){ let n=0; cart.forEach(l=>n+=l.qty); return n; }
 function syncBagUI(){
   const n=cartQty();
@@ -2137,7 +2183,7 @@ function lineHTML(key,line){
     +'<div class="co-thumb"><div class="fit" style="--ar:'+bag.ar+'">'+thumbHTML(bag)+'</div></div>'
     +'<div class="co-info"><div class="co-model">'+bag.name+(bag.isColour?' \u00b7 '+bag.colour:'')+'</div><div class="co-cw">'+bag.catShort+'</div>'
     +'<div class="co-qty"><button type="button" data-act="dec" aria-label="Decrease quantity">\u2212</button><span class="q">'+line.qty+'</span><button type="button" data-act="inc" aria-label="Increase quantity">+</button></div></div>'
-    +'<div class="co-lineRight"><button type="button" class="co-remove" data-act="rm">Remove</button></div>'
+    +'<div class="co-lineRight"><div class="co-linePrice">Rs '+(PRICE_EACH*line.qty).toLocaleString('en-US')+'</div><button type="button" class="co-remove" data-act="rm">Remove</button></div>'
     +'</div>';
 }
 function renderCart(){
@@ -2148,6 +2194,9 @@ function renderCart(){
   coEmptyView.hidden=true; coConfirmView.hidden=true; coCartView.hidden=false;
   let html=''; cart.forEach((line,key)=>{ html+=lineHTML(key,line); });
   coItems.innerHTML=html;
+  /* 28 Dec: prices now shown — bags subtotal + Rs 200 delivery + total */
+  var coSub=PRICE_EACH*cartQty(), coTot=coSub+DELIVERY_FEE, coTotalEl=$('coTotal');
+  if(coTotalEl){ coTotalEl.hidden=false; coTotalEl.innerHTML='<div class="co-trow"><span>Bags ('+cartQty()+' × Rs 1,500)</span><b>Rs '+coSub.toLocaleString('en-US')+'</b></div><div class="co-trow"><span>Delivery</span><b>Rs 200</b></div><div class="co-trow grand"><span>Total</span><b>Rs '+coTot.toLocaleString('en-US')+'</b></div>'; }
 }
 coItems.addEventListener('click',e=>{
   const btn=e.target.closest('button[data-act]'); if(!btn) return;
@@ -2235,7 +2284,8 @@ function orderMessage(o){
   /* one block per bag — Product + Colour + Code + absolute photo URL, so the
      order is unambiguous on WhatsApp (a category's colours share a name). */
   const lines=o.lines.map(l=>'Product: '+l.name+'\nColour: '+l.colour+'\nCode: '+l.code+'\nPhoto: '+l.photo+'\nQty: '+l.qty).join('\n');
-  return 'Hello ZUNIA! New order '+o.no+'\n'+lines+'\nPrice on request\nPayment: Cash on Delivery\nName: '+o.name+'\nPhone: '+o.phone+'\nCity: '+o.city+'\nAddress: '+o.address;
+  var omSub=o.lines.reduce(function(n,l){ return n+l.qty*PRICE_EACH; },0), omTot=omSub+DELIVERY_FEE;
+  return 'Hello ZUNIA! New order '+o.no+'\n'+lines+'\nBags: Rs '+omSub.toLocaleString('en-US')+'\nDelivery: Rs 200\nTotal: Rs '+omTot.toLocaleString('en-US')+'\nPayment: Cash on Delivery\nName: '+o.name+'\nPhone: '+o.phone+'\nCity: '+o.city+'\nAddress: '+o.address;
 }
 coForm.addEventListener('submit',e=>{
   e.preventDefault();
@@ -2258,9 +2308,12 @@ coForm.addEventListener('submit',e=>{
 });
 function showConfirmation(){
   const o=lastOrder;
+  const coSub=o.lines.reduce(function(n,l){ return n+l.qty*PRICE_EACH; },0), coTot=coSub+DELIVERY_FEE;
   $('coOrderNo').textContent=o.no;
   $('coSummary').innerHTML=o.lines.map(l=>'<div class="co-sumRow"><span>'+l.name+(l.isColour?' \u00b7 '+l.colour:'')+'</span><b>\u00d7 '+l.qty+'</b></div>').join('')
-    +'<div class="co-sumRow"><span>Price</span><b>Price on request</b></div>'
+    +'<div class="co-sumRow"><span>Bags</span><b>Rs '+coSub.toLocaleString('en-US')+'</b></div>'
+    +'<div class="co-sumRow"><span>Delivery</span><b>Rs 200</b></div>'
+    +'<div class="co-sumRow"><span>Total</span><b>Rs '+coTot.toLocaleString('en-US')+'</b></div>'
     +'<div class="co-sumRow"><span>Payment</span><b>Cash on Delivery</b></div>';
   const wa=$('coWaBtn');
   wa.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(orderMessage(o));
@@ -2315,7 +2368,7 @@ function renderSaved(){
       +'<div class="co-thumb"><div class="fit" style="--ar:'+bag.ar+'">'+thumbHTML(bag)+'</div></div>'
       +'<div class="co-info"><div class="co-model">'+bag.name+(bag.isColour?' \u00b7 '+bag.colour:'')+'</div><div class="co-cw">'+bag.code+'</div>'
       +'<button type="button" class="sv-order" data-act="order">Order</button></div>'
-      +'<div class="co-lineRight"><button type="button" class="sv-unsave" data-act="unsave" aria-label="Remove '+bag.name+' from saved bags" aria-pressed="true"><svg><use href="#ic-heart"/></svg></button></div>'
+      +'<div class="co-lineRight"><div class="co-linePrice">Rs 1,500</div><button type="button" class="sv-unsave" data-act="unsave" aria-label="Remove '+bag.name+' from saved bags" aria-pressed="true"><svg><use href="#ic-heart"/></svg></button></div>'
       +'</div>';
   }).join('');
 }
@@ -2628,6 +2681,52 @@ addEventListener('resize',()=>{
     });
     syncBtn();
   }
+})();
+</script>
+<!-- Floating WhatsApp button (28 Dec, competitor gap #2) -->
+<a class="waFloat" href="https://wa.me/923431979484?text=Hi%20ZUNIA!%20I%20want%20to%20order%20a%20bag." target="_blank" rel="noopener" aria-label="Chat with ZUNIA on WhatsApp"><svg><use href="#ic-wa"/></svg></a>
+<script>
+/* SEARCH (28 Dec, competitor gap #7) — header search over this page's bags.
+   Index: tap a result to show that bag in the hero. Colour pages (no hero):
+   tap scrolls the rail to the card and highlights it. */
+(function(){
+  var panel=document.getElementById('searchPanel'), input=document.getElementById('searchInput'),
+      res=document.getElementById('searchResults'), btn=document.getElementById('searchBtn'),
+      closeBtn=document.getElementById('searchClose');
+  if(!panel||!input||!btn) return;
+  function hay(b){ return (b.name+' '+b.colour+' '+b.code+' '+b.catShort+' '+b.num).toLowerCase(); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function render(q){
+    q=(q||'').trim().toLowerCase();
+    if(!q){ res.innerHTML='<div class="searchHint">Try "tote", "black", "pink" or a code like "ZUNIA-10".</div>'; return; }
+    var hits=BAGS.filter(function(b){ return hay(b).indexOf(q)!==-1; });
+    if(!hits.length){ res.innerHTML='<div class="searchHint">No bags match "'+esc(q)+'".</div>'; return; }
+    res.innerHTML=hits.map(function(b){
+      var idx=BAGS.indexOf(b);
+      var meta=esc(b.code)+(b.isColour?' · '+esc(b.colour):'')+' · Rs 1,500';
+      return '<button type="button" class="searchRow" data-idx="'+idx+'"><span class="searchName">'+esc(b.name)+'</span><span class="searchMeta">'+meta+'</span></button>';
+    }).join('');
+  }
+  function open(){ if(typeof menuOpen!=='undefined'&&menuOpen&&typeof setMenu==='function') setMenu(false); panel.hidden=false; input.value=''; render(''); setTimeout(function(){ input.focus(); },30); }
+  function close(){ panel.hidden=true; input.value=''; res.innerHTML=''; btn.focus(); }
+  btn.addEventListener('click',function(){ panel.hidden?open():close(); });
+  closeBtn.addEventListener('click',close);
+  input.addEventListener('input',function(){ render(input.value); });
+  input.addEventListener('keydown',function(e){
+    if(e.key==='Escape') close();
+    if(e.key==='Enter'){ var first=res.querySelector('.searchRow'); if(first) first.click(); }
+  });
+  res.addEventListener('click',function(e){
+    var row=e.target.closest('.searchRow'); if(!row) return;
+    var idx=+row.dataset.idx, b=BAGS[idx]; if(!b) return;
+    close();
+    if(typeof go==='function'&&document.getElementById('giant')){ go(idx); window.scrollTo({top:0,behavior:(typeof reducedMotion!=='undefined'&&reducedMotion)?'auto':'smooth'}); }
+    else{
+      var card=document.querySelector('.col-bag[data-key="b'+idx+'"]');
+      if(card){ card.scrollIntoView({behavior:(typeof reducedMotion!=='undefined'&&reducedMotion)?'auto':'smooth',inline:'center',block:'nearest'}); if(typeof syncColSel==='function') syncColSel(idx); }
+    }
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!panel.hidden) close(); });
 })();
 </script>
 </body>

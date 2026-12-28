@@ -918,6 +918,15 @@ body.hdr-hidden .col-tools{top:0}
 /* ============ ADDED ✓ TOAST (bughunt3 #8) ============
    Fixed pill above the sticky CTA on phones (bar is 68px tall), bottom-right
    on desktop. One toast at a time; a new add replaces/refreshes it. */
+
+/* Floating WhatsApp button (28 Dec, competitor gap #2) */
+.waFloat{position:fixed;right:20px;bottom:20px;z-index:65;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.28);text-decoration:none;transition:transform .15s ease-out}
+.waFloat:hover{transform:scale(1.06)}
+.waFloat svg{width:32px;height:32px}
+@media (max-width:900px){
+  .waFloat{right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:52px;height:52px}
+  .waFloat svg{width:30px;height:30px}
+}
 .bagToast{
   position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(8px);z-index:70;
   display:flex;align-items:center;gap:14px;width:max-content;max-width:min(92vw,420px);
@@ -1081,5 +1090,7 @@ body{background:#FFFFFF} /* pure white (28 Dec, Faizan: pink bg kharab lagta tha
   document.getElementById('savedBtn').addEventListener('click',function(){ window.location.href='index.html'; });
 })();
 </script>
+<!-- Floating WhatsApp button (28 Dec, competitor gap #2) -->
+<a class="waFloat" href="https://wa.me/923431979484?text=Hi%20ZUNIA!%20I%20want%20to%20order%20a%20bag." target="_blank" rel="noopener" aria-label="Chat with ZUNIA on WhatsApp"><svg><use href="#ic-wa"/></svg></a>
 </body>
 </html>
