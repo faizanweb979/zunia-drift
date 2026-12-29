@@ -500,6 +500,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
 .co-total .co-trow{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
 .co-total .co-trow b{font-weight:800}
 .co-total .co-trow.grand{font-size:15px;padding-top:6px}
+.co-total .co-trow.co-freeHint{color:#B08D57;font-size:12px;font-weight:700}
 .co-remove{font-size:12px;font-weight:700;color:var(--sub);text-decoration:underline;padding-block:15px;margin-block:-15px} /* P2-5 (bug-hunt fix): hit height 44px (was 15px) — the padding grows the box and the negative margin takes the same amount back, so the "Remove" text stays pixel-identical */
 .co-sec{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--sub);margin:14px 0 10px;text-transform:uppercase}
 .co-field{margin-bottom:12px}
@@ -2166,7 +2167,8 @@ const coDrawer=$('coDrawer'), coBackdrop=$('coBackdrop'), coCartView=$('coCartVi
   coConfirmView=$('coConfirmView'), coEmptyView=$('coEmptyView'), coItems=$('coItems'),
   coForm=$('coForm'), bagCountEl=$('bagCount');
 
-const PRICE_EACH=1500, DELIVERY_FEE=200; /* 28 Dec: flat Rs 1,500/bag; Rs 200 delivery (placeholder terms, 24 Dec) */
+const PRICE_EACH=1500, FREE_DELIVERY_MIN=3; /* 28 Dec: flat Rs 1,500/bag; 29 Dec: FREE delivery on 3+ bags (Faizan) — else Rs 200 (placeholder terms, 24 Dec) */
+function deliveryFee(q){ return q>=FREE_DELIVERY_MIN ? 0 : 200; }
 function cartQty(){ let n=0; cart.forEach(l=>n+=l.qty); return n; }
 function syncBagUI(){
   const n=cartQty();
@@ -2193,9 +2195,9 @@ function renderCart(){
   coEmptyView.hidden=true; coConfirmView.hidden=true; coCartView.hidden=false;
   let html=''; cart.forEach((line,key)=>{ html+=lineHTML(key,line); });
   coItems.innerHTML=html;
-  /* 28 Dec: prices now shown — bags subtotal + Rs 200 delivery + total */
-  var coSub=PRICE_EACH*cartQty(), coTot=coSub+DELIVERY_FEE, coTotalEl=$('coTotal');
-  if(coTotalEl){ coTotalEl.hidden=false; coTotalEl.innerHTML='<div class="co-trow"><span>Bags ('+cartQty()+' × Rs 1,500)</span><b>Rs '+coSub.toLocaleString('en-US')+'</b></div><div class="co-trow"><span>Delivery</span><b>Rs 200</b></div><div class="co-trow grand"><span>Total</span><b>Rs '+coTot.toLocaleString('en-US')+'</b></div>'; }
+  /* 28 Dec: prices now shown — bags subtotal + delivery + total; 29 Dec: delivery FREE on 3+ bags */
+  var coQty=cartQty(), coSub=PRICE_EACH*coQty, coFee=deliveryFee(coQty), coTot=coSub+coFee, coTotalEl=$('coTotal');
+  if(coTotalEl){ coTotalEl.hidden=false; coTotalEl.innerHTML='<div class="co-trow"><span>Bags ('+coQty+' × Rs 1,500)</span><b>Rs '+coSub.toLocaleString('en-US')+'</b></div><div class="co-trow"><span>Delivery</span><b>'+(coFee===0?'FREE ✓':'Rs 200')+'</b></div>'+(coQty<FREE_DELIVERY_MIN?'<div class="co-trow co-freeHint"><span>Add '+(FREE_DELIVERY_MIN-coQty)+' more bag'+(FREE_DELIVERY_MIN-coQty>1?'s':'')+' for FREE delivery</span></div>':'')+'<div class="co-trow grand"><span>Total</span><b>Rs '+coTot.toLocaleString('en-US')+'</b></div>'; }
 }
 coItems.addEventListener('click',e=>{
   const btn=e.target.closest('button[data-act]'); if(!btn) return;
@@ -2283,8 +2285,8 @@ function orderMessage(o){
   /* one block per bag — Product + Colour + Code + absolute photo URL, so the
      order is unambiguous on WhatsApp (a category's colours share a name). */
   const lines=o.lines.map(l=>'Product: '+l.name+'\nColour: '+l.colour+'\nCode: '+l.code+'\nPhoto: '+l.photo+'\nQty: '+l.qty).join('\n');
-  var omSub=o.lines.reduce(function(n,l){ return n+l.qty*PRICE_EACH; },0), omTot=omSub+DELIVERY_FEE;
-  return 'Hello ZUNIA! New order '+o.no+'\n'+lines+'\nBags: Rs '+omSub.toLocaleString('en-US')+'\nDelivery: Rs 200\nTotal: Rs '+omTot.toLocaleString('en-US')+'\nPayment: Cash on Delivery\nName: '+o.name+'\nPhone: '+o.phone+'\nCity: '+o.city+'\nAddress: '+o.address;
+  var omSub=o.lines.reduce(function(n,l){ return n+l.qty*PRICE_EACH; },0), omQty=o.lines.reduce(function(n,l){ return n+l.qty; },0), omFee=deliveryFee(omQty), omTot=omSub+omFee;
+  return 'Hello ZUNIA! New order '+o.no+'\n'+lines+'\nBags: Rs '+omSub.toLocaleString('en-US')+'\nDelivery: '+(omFee===0?'FREE':'Rs 200')+'\nTotal: Rs '+omTot.toLocaleString('en-US')+'\nPayment: Cash on Delivery\nName: '+o.name+'\nPhone: '+o.phone+'\nCity: '+o.city+'\nAddress: '+o.address;
 }
 coForm.addEventListener('submit',e=>{
   e.preventDefault();
@@ -2307,11 +2309,11 @@ coForm.addEventListener('submit',e=>{
 });
 function showConfirmation(){
   const o=lastOrder;
-  const coSub=o.lines.reduce(function(n,l){ return n+l.qty*PRICE_EACH; },0), coTot=coSub+DELIVERY_FEE;
+  const coSub=o.lines.reduce(function(n,l){ return n+l.qty*PRICE_EACH; },0), coQty=o.lines.reduce(function(n,l){ return n+l.qty; },0), coFee=deliveryFee(coQty), coTot=coSub+coFee;
   $('coOrderNo').textContent=o.no;
   $('coSummary').innerHTML=o.lines.map(l=>'<div class="co-sumRow"><span>'+l.name+(l.isColour?' \u00b7 '+l.colour:'')+'</span><b>\u00d7 '+l.qty+'</b></div>').join('')
     +'<div class="co-sumRow"><span>Bags</span><b>Rs '+coSub.toLocaleString('en-US')+'</b></div>'
-    +'<div class="co-sumRow"><span>Delivery</span><b>Rs 200</b></div>'
+    +'<div class="co-sumRow"><span>Delivery</span><b>'+(coFee===0?'FREE ✓':'Rs 200')+'</b></div>'
     +'<div class="co-sumRow"><span>Total</span><b>Rs '+coTot.toLocaleString('en-US')+'</b></div>'
     +'<div class="co-sumRow"><span>Payment</span><b>Cash on Delivery</b></div>';
   const wa=$('coWaBtn');
