@@ -1839,11 +1839,11 @@ function railData(rail){
   return rail.items.map(it=>{
     if (it.rep){
       const c=CAT_COLOURS.find(x=>x.code===CATS[it.rep].code && x.colour===REP_COLOUR[it.rep]);
-      return {key:'rep-'+it.rep, rep:it.rep, page:CATS[it.rep].page, code:c.code, name:c.name, num:c.num, file:c.file, png:true, ar:c.ar, sub:c.num+' / '+c.code, itemKey:itemKey(c)};
+      return {key:'rep-'+it.rep, rep:it.rep, page:CATS[it.rep].page, code:c.code, name:c.name, num:c.num, file:c.file, png:true, ar:c.ar, isColour:false, sub:c.num+' / '+c.code, itemKey:itemKey(c)};
     }
     const idx=it.idx!==undefined?it.idx:BAGS.findIndex(b=>b.num===it.num);
     const b=BAGS[idx];
-    return {key:'b'+idx, idx, code:b.code, name:b.name, num:b.num, file:b.file, png:!!b.png, ar:b.ar, itemKey:itemKey(b), sub:b.isColour?b.colour:b.num+' / '+b.code};
+    return {key:'b'+idx, idx, code:b.code, name:b.name, num:b.num, file:b.file, png:!!b.png, ar:b.ar, isColour:!!b.isColour, itemKey:itemKey(b), sub:b.isColour?b.colour:b.num+' / '+b.code};
   });
 }
 /* rail geometry in u units (desktop / mobile); each bag hangs at railY(x) on
@@ -1948,7 +1948,7 @@ function buildCollection(){
       const sh=document.createElement('div'); sh.className='col-bagshadow'; lift.appendChild(sh);
       const nm=document.createElement('div'); nm.className='col-bagname';
       const nn=document.createElement('span'); nn.className='col-bagname-n'; nn.textContent=bag.name; nm.appendChild(nn);
-      const nc=document.createElement('span'); nc.className='col-bagname-c'; nc.textContent=d.sub; nm.appendChild(nc);
+      if(d.isColour){ const nc=document.createElement('span'); nc.className='col-bagname-c'; nc.textContent=d.sub; nm.appendChild(nc); } /* 29 Dec: code line removed (Faizan) — only the colour name stays, on colour-variant cards */
       const np=document.createElement('span'); np.className='col-bagprice'; np.textContent='Rs 1,500'; nm.appendChild(np);
       lift.appendChild(nm);
       const fav=document.createElement('button');
