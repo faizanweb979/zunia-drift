@@ -329,7 +329,6 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
    flex-basis:100% puts it on its own line below the button; --ink flips per bag so it reads on any colour. */
 .codTrust{flex-basis:100%;text-align:right;font-size:max(calc(13*var(--u)),13px);font-weight:700;color:var(--ink);letter-spacing:.02em;white-space:nowrap}
 .codTrust b{color:var(--gold)}
-.freeDel{flex-basis:100%;text-align:right;font-size:max(calc(12*var(--u)),12px);font-weight:800;color:#2A1B16;background:#E8A85C;letter-spacing:.08em;white-space:nowrap;padding:calc(4*var(--u)) calc(10*var(--u));border-radius:999px} /* 31 Dec: 3-bag deal — free delivery on 3+ bags, marketed in the hero */
 
 /* ============ 9. ACTIONS — REMOVED 2026-12-12 (duplicate Wishlist / Add to bag
    buttons at the right; the buy bar below is the only set) ============ */
@@ -628,7 +627,7 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
    look; the deal bar is a slim gold strip directly above the rail. */
 .col-needbtns{display:flex;align-items:center;gap:calc(10*var(--u));margin-top:calc(20*var(--u));flex-wrap:wrap}
 .col-needlabel{font-size:max(calc(13*var(--u)),14px);font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#000}
-.col-dealbar{margin-top:calc(16*var(--u));background:#E8A85C;color:#2A1B16;text-align:center;font-size:max(calc(13*var(--u)),14px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:calc(8*var(--u)) calc(14*var(--u));border-radius:999px}
+.col-dealbar{margin-top:calc(16*var(--u));background:#E8A85C;color:#2A1B16;text-align:center;font-size:max(calc(13*var(--u)),14px);font-weight:800;letter-spacing:.08em;padding:calc(8*var(--u)) calc(14*var(--u));border-radius:999px}
 /* ============ FILTER + SORT TOOLBAR (fineur-style, adapted to ZUNIA) ============
    Sticky toolbar under the header (top:0 once the header hides); Filter opens
    a left drawer, Sort opens a bottom sheet on phones / a dropdown on desktop.
@@ -1131,7 +1130,6 @@ body.hdr-hidden .col-tools{top:0}
   <div class="buybar br px" style="--x:1388;--y:836" data-d="6">
     <button class="addBtn" id="addBtn" type="button">ADD TO BAG</button>
     <span class="codTrust"><b>&#10003;</b> Cash on Delivery &mdash; pay when it arrives</span>
-    <span class="freeDel">3 BAGS = FREE DELIVERY &middot; Rs 1,500 per bag</span>
   </div>
 
 </div>
@@ -1186,7 +1184,7 @@ body.hdr-hidden .col-tools{top:0}
       <button type="button" class="col-catbtn col-needbtn" data-need="Wedding" aria-pressed="false">Wedding</button>
       <button type="button" class="col-catbtn col-needbtn" data-need="Gifting" aria-pressed="false">Gifting</button>
     </div>
-    <div class="col-dealbar" role="note">3 BAGS = FREE DELIVERY &middot; Rs 1,500 per bag</div>
+    <div class="col-dealbar" role="note">Carry three &mdash; delivery is on us</div>
     <div class="col-railsec rv" data-rail="totes" id="rail-main">
       <h3 class="col-railhead" id="colRailHead">Totes <span>&mdash; 7 styles</span></h3>
       <div class="col-railzone" id="colRail" tabindex="0" role="region" aria-label="Totes rail — scroll sideways to browse the bags">
