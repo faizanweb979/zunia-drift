@@ -623,10 +623,10 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
 .col-catbtn:hover,.col-catbtn:focus-visible{background:#B08D57;color:#FFF;outline:none}
 .col-catbtn[aria-pressed="true"]{background:#3E2F2F;border-color:#000;color:#FFF}
 .col-catbtn-short{display:none}
-/* SHOP BY NEED (31 Dec) + 3-bag deal bar — need buttons reuse the size-button
-   look; the deal bar is a slim gold strip directly above the rail. */
-.col-needbtns{display:flex;align-items:center;gap:calc(10*var(--u));margin-top:calc(20*var(--u));flex-wrap:wrap}
-.col-needlabel{font-size:max(calc(13*var(--u)),14px);font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#000}
+/* SHOP BY NEED (31 Dec; moved inside the filter drawer 31 Dec on Faizan's
+   order) — need buttons reuse the size-button look; the deal bar is a slim
+   gold strip directly above the rail. */
+.col-needbtns{display:flex;gap:calc(8*var(--u));margin-top:calc(12*var(--u));flex-wrap:wrap}
 .col-dealbar{margin-top:calc(16*var(--u));background:#E8A85C;color:#2A1B16;text-align:center;font-size:max(calc(13*var(--u)),14px);font-weight:800;letter-spacing:.08em;padding:calc(8*var(--u)) calc(14*var(--u));border-radius:999px}
 /* ============ FILTER + SORT TOOLBAR (fineur-style, adapted to ZUNIA) ============
    Sticky toolbar under the header (top:0 once the header hides); Filter opens
@@ -1176,14 +1176,6 @@ body.hdr-hidden .col-tools{top:0}
       </div>
     </div>
     <div class="col-pills" id="colPills" hidden></div>
-    <div class="col-needbtns" role="group" aria-label="Shop by need">
-      <span class="col-needlabel">Shop by Need</span>
-      <button type="button" class="col-catbtn col-needbtn" data-need="all" aria-pressed="true">All</button>
-      <button type="button" class="col-catbtn col-needbtn" data-need="University" aria-pressed="false">University</button>
-      <button type="button" class="col-catbtn col-needbtn" data-need="Office" aria-pressed="false">Office</button>
-      <button type="button" class="col-catbtn col-needbtn" data-need="Wedding" aria-pressed="false">Wedding</button>
-      <button type="button" class="col-catbtn col-needbtn" data-need="Gifting" aria-pressed="false">Gifting</button>
-    </div>
     <div class="col-dealbar" role="note">Carry three &mdash; delivery is on us</div>
     <div class="col-railsec rv" data-rail="totes" id="rail-main">
       <h3 class="col-railhead" id="colRailHead">Totes <span>&mdash; 7 styles</span></h3>
@@ -2152,6 +2144,7 @@ function updateColTools(){
   if(colFilt.inStock) items.push({key:'inStock',label:'In Stock'});
   if(colFilt.outStock) items.push({key:'outStock',label:'Out Of Stock'});
   if(priceNarrow) items.push({key:'price',label:'Rs '+fmtRs(colFilt.priceMin)+' \u2013 Rs '+fmtRs(colFilt.priceMax)});
+  if(colNeed) items.push({key:'need',label:colNeed});
   if(badge){ badge.hidden=items.length===0; badge.textContent=items.length; }
   const pills=$('colPills'); if(!pills) return;
   if(!items.length){ pills.hidden=true; pills.innerHTML=''; return; }
@@ -2163,6 +2156,7 @@ function updateColTools(){
     b.innerHTML='<span></span><span class="col-pill-x" aria-hidden="true">&times;</span>';
     b.querySelector('span').textContent=it.label;
     b.addEventListener('click',function(){
+      if(it.key==='need'){ setNeedFilter(null); return; }
       if(it.key==='inStock') colFilt.inStock=false;
       if(it.key==='outStock') colFilt.outStock=false;
       if(it.key==='price'){ colFilt.priceMin=0; colFilt.priceMax=COL_PRICE; }
@@ -2172,7 +2166,7 @@ function updateColTools(){
   });
   const clear=document.createElement('button');
   clear.type='button'; clear.className='col-pills-clear'; clear.textContent='Clear all';
-  clear.addEventListener('click',function(){ colFilt={inStock:false,outStock:false,priceMin:0,priceMax:COL_PRICE}; syncColDrawer(); refreshColRail(); });
+  clear.addEventListener('click',function(){ colFilt={inStock:false,outStock:false,priceMin:0,priceMax:COL_PRICE}; if(colNeed) setNeedFilter(null); syncColDrawer(); refreshColRail(); });
   pills.appendChild(clear);
 }
 function syncColDrawer(){
@@ -2306,7 +2300,9 @@ function setNeedFilter(need){
   updateColProgress();
   syncColSel(current); syncColFav();
 }
-document.querySelectorAll('.col-needbtn').forEach(b=>b.addEventListener('click', ()=>setNeedFilter(b.dataset.need==='all'?null:b.dataset.need)));
+/* Delegated (31 Dec): the need buttons now live inside the filter drawer, which
+   is parsed AFTER this script — a direct binding here would find nothing. */
+document.addEventListener('click', function(e){ var b=e.target.closest?e.target.closest('.col-needbtn'):null; if(b) setNeedFilter(b.dataset.need==='all'?null:b.dataset.need); });
 function buildCollection(){
   const rail=RAILS.find(r=>r.id===colFilter)||RAILS[0];
   renderRailCards(rail, true);
@@ -2941,6 +2937,16 @@ addEventListener('resize',()=>{
       <label class="col-fopt"><input type="checkbox" id="colFiltOut"> <span>Out Of Stock</span> <em id="colAvailOutN">(0)</em></label>
     </fieldset>
     <fieldset class="col-fgroup">
+      <legend>Shop by Need</legend>
+      <div class="col-needbtns" role="group" aria-label="Shop by need">
+        <button type="button" class="col-catbtn col-needbtn" data-need="all" aria-pressed="true">All</button>
+        <button type="button" class="col-catbtn col-needbtn" data-need="University" aria-pressed="false">University</button>
+        <button type="button" class="col-catbtn col-needbtn" data-need="Office" aria-pressed="false">Office</button>
+        <button type="button" class="col-catbtn col-needbtn" data-need="Wedding" aria-pressed="false">Wedding</button>
+        <button type="button" class="col-catbtn col-needbtn" data-need="Gifting" aria-pressed="false">Gifting</button>
+      </div>
+    </fieldset>
+    <fieldset class="col-fgroup">
       <legend>Price</legend>
       <div class="col-price">
         <div class="col-price-track">
@@ -3006,7 +3012,9 @@ addEventListener('resize',()=>{
   document.getElementById('colSortX').addEventListener('click', closeSort);
   document.getElementById('colApplyFilters').addEventListener('click', closeDrawer);
   document.getElementById('colClearFilters').addEventListener('click', function(){
-    colFilt={inStock:false,outStock:false,priceMin:0,priceMax:COL_PRICE}; syncColDrawer(); refreshColRail();
+    colFilt={inStock:false,outStock:false,priceMin:0,priceMax:COL_PRICE};
+    if(colNeed) setNeedFilter(null);
+    syncColDrawer(); refreshColRail();
   });
   ['colFiltIn','colFiltOut'].forEach(function(id){
     var el=document.getElementById(id);
