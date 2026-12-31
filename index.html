@@ -707,8 +707,7 @@ body.hdr-hidden .col-tools{top:0}
 .col-railhead span{color:#000;font-weight:700}
 .col-railsec{--bagW:210;--zslack:223;--zh:calc(var(--ch)*var(--bagW) + var(--zslack))}
 .col-railsec[data-rail="totes"]{--ch:1.2095;--imgh:254}
-.col-railsec[data-rail="biggest"]{--ch:1.3714;--imgh:288}
-.col-railsec[data-rail="middle"]{--ch:1.1333;--imgh:238}
+.col-railsec[data-rail="handbags"]{--ch:1.1333;--imgh:238}
 .col-railsec[data-rail="smallest"]{--ch:1.1810;--imgh:248}
 .col-railsec[data-rail="gg"]{--ch:1.1524;--imgh:242}
 .col-railsec[data-rail="pe"]{--ch:1.2286;--imgh:258}
@@ -847,8 +846,7 @@ body.hdr-hidden .col-tools{top:0}
   .col-catbtn-short{display:inline}
   .col-railsec{--bagW:150;--zslack:218} /* 24 Dec: +26u for the 14px 2-line rail names (mobile font fix) */
   .col-railsec[data-rail="totes"]{--imgh:181}
-  .col-railsec[data-rail="biggest"]{--imgh:206}
-  .col-railsec[data-rail="middle"]{--imgh:170}
+  .col-railsec[data-rail="handbags"]{--imgh:170}
   .col-railsec[data-rail="smallest"]{--imgh:177}
   .col-railsec[data-rail="gg"]{--imgh:173}
   .col-railsec[data-rail="pe"]{--imgh:184}
@@ -1141,15 +1139,15 @@ body.hdr-hidden .col-tools{top:0}
 <!-- BUGHUNT3 #8: "Added ✓" toast — filled by JS on every add to bag -->
 <div class="bagToast" id="bagToast" role="status" hidden><span id="bagToastMsg"></span><button type="button" id="bagToastView">View Bag</button></div>
 
-<!-- OUR COLLECTION (one rail + 4 size buttons, 18 Dec fix) -->
+<!-- OUR COLLECTION (one rail + 3 size buttons; Biggest + Middle merged into
+     Handbags 31 Dec on Faizan's order — proper category names, not sizes) -->
 <section class="collection" id="collection" aria-label="Our Collection">
   <div class="col-inner">
     <h2 class="col-headline rv">Our Collection</h2>
     <div class="col-catbtns" role="group" aria-label="Filter by size">
-      <button type="button" class="col-catbtn" data-rail="totes" aria-pressed="true"><span class="col-catbtn-full">Shop Totes &mdash; 7 styles</span><span class="col-catbtn-short">Totes &mdash; 7</span></button>
-      <button type="button" class="col-catbtn" data-rail="biggest" aria-pressed="false"><span class="col-catbtn-full">Biggest Handbags &mdash; 6 styles</span><span class="col-catbtn-short">Biggest &mdash; 6</span></button>
-      <button type="button" class="col-catbtn" data-rail="middle" aria-pressed="false"><span class="col-catbtn-full">Middle Handbags &mdash; 10 styles</span><span class="col-catbtn-short">Middle &mdash; 10</span></button>
-      <button type="button" class="col-catbtn" data-rail="smallest" aria-pressed="false"><span class="col-catbtn-full">Smallest Handbags &mdash; 4 styles</span><span class="col-catbtn-short">Smallest &mdash; 4</span></button>
+      <button type="button" class="col-catbtn" data-rail="totes" aria-pressed="true"><span class="col-catbtn-full">Tote Bags &mdash; 7 styles</span><span class="col-catbtn-short">Totes &mdash; 7</span></button>
+      <button type="button" class="col-catbtn" data-rail="handbags" aria-pressed="false"><span class="col-catbtn-full">Handbags &mdash; 16 styles</span><span class="col-catbtn-short">Handbags &mdash; 16</span></button>
+      <button type="button" class="col-catbtn" data-rail="smallest" aria-pressed="false"><span class="col-catbtn-full">Mini Bags &mdash; 4 styles</span><span class="col-catbtn-short">Mini Bags &mdash; 4</span></button>
     </div>
     <div class="col-tools" id="colTools">
       <button type="button" class="col-toolbtn" id="colFilterBtn" aria-expanded="false" aria-controls="colFilterDrawer">
@@ -2006,13 +2004,13 @@ const REP_COLOUR={dior:'Cream Woven', gg:'Lavender', pe:'Yellow'};
 let colBuilt=false;
 /* Rail membership (18 Dec, Faizan-confirmed): Totes = the 7 original totes
    ONLY — new totes join only when he says so (standing rule: Totes rail
-   mein sirf tote, abhi bhi aur future mein bhi). The other rails group the
-   remaining products by display height; each rail's images are normalized
-   by CSS to that rail's smallest height (see --imgh). */
+   mein sirf tote, abhi bhi aur future mein bhi). Biggest + Middle merged
+   into one Handbags rail 31 Dec on his order (16 items, order kept);
+   the other rails group the remaining products by display height, each
+   rail's images normalized by CSS to that rail's smallest height (--imgh). */
 const RAILS=[
   {id:'totes', items:[{num:'01'},{num:'03'},{num:'05'},{num:'07'},{num:'09'},{num:'10'},{num:'11'}]},
-  {id:'biggest', items:[{num:'14'},{num:'16'},{num:'17'},{num:'22'},{num:'25'},{rep:'dior'}]},
-  {id:'middle', items:[{num:'24'},{num:'13'},{num:'18'},{num:'08'},{num:'02'},{num:'15'},{num:'23'},{num:'06'},{rep:'gg'},{num:'04'}]},
+  {id:'handbags', items:[{num:'14'},{num:'16'},{num:'17'},{num:'22'},{num:'25'},{rep:'dior'},{num:'24'},{num:'13'},{num:'18'},{num:'08'},{num:'02'},{num:'15'},{num:'23'},{num:'06'},{rep:'gg'},{num:'04'}]},
   {id:'smallest', items:[{num:'21'},{num:'27'},{num:'26'},{rep:'pe'}]}
 ];
 function railData(rail){
@@ -2107,7 +2105,7 @@ let colSort='featured'; /* featured | name-asc | name-desc | date-desc — only 
 const COL_PRICE=1500; /* every ZUNIA bag is Rs 1,500 — the price filter/sort use this real price */
 let colFilt={inStock:false, outStock:false, priceMin:0, priceMax:COL_PRICE}; /* availability + price filters (fineur-style) */
 function fmtRs(v){ return v.toLocaleString('en-US'); }
-const RAIL_NAME={totes:'Totes',biggest:'Biggest Handbags',middle:'Middle Handbags',smallest:'Smallest Handbags'};
+const RAIL_NAME={totes:'Tote Bags',handbags:'Handbags',smallest:'Mini Bags'};
 /* Filter + sort (fineur-style toolbar, client-side and instant — no page reload). */
 function colBagOf(d){
   if(d.rep){ const c=CAT_COLOURS.find(x=>x.code===CATS[d.rep].code && x.colour===REP_COLOUR[d.rep]); return c; }
@@ -2197,10 +2195,9 @@ function refreshColRail(){
   updateColTools();
 }
 const RAIL_ARIA={
-  totes:'Totes rail — scroll sideways to browse the bags',
-  biggest:'Biggest handbags rail — scroll sideways to browse the bags',
-  middle:'Middle handbags rail — scroll sideways to browse the bags',
-  smallest:'Smallest handbags rail — scroll sideways to browse the bags'
+  totes:'Tote Bags rail — scroll sideways to browse the bags',
+  handbags:'Handbags rail — scroll sideways to browse the bags',
+  smallest:'Mini Bags rail — scroll sideways to browse the bags'
 };
 /* ARTWORK-equal rails (19 Dec): measured opaque bbox (alpha>10) of every
    rail cutout — [f, tf]: f = artwork height / canvas height, tf = artwork
@@ -2209,12 +2206,12 @@ const RAIL_ARIA={
    the chain) and Blush Pink (f 0.875, tf 0.111 — 46px above the handle).
    RAIL_T is the rail's artwork target in desktop u: the largest height
    whose widest card still fits its 210u card (binding bag per rail:
-   totes pr3, biggest Dior Cream, middle pr8, smallest Pink D-Clasp, gg mint,
+   totes pr3, handbags pr8, smallest Pink D-Clasp, gg mint,
    pe red, dior black). The card builder sets --rh (image height) and
    --rs (up-shift) per card so the visible artwork is exactly RAIL_T
    tall, tops and bottoms aligned. No image files changed; hero untouched. */
 const ART={'cat-dior-black':[0.9749,0.0122],'cat-dior-brown':[0.9737,0.0131],'cat-dior-cream':[0.9649,0.0160],'cat-dior-cream-plain':[0.9793,0.0100],'cat-dior-red':[0.9798,0.0097],'cat-gg-black':[0.9684,0.0152],'cat-gg-cream':[0.9682,0.0178],'cat-gg-lavender':[0.9701,0.0143],'cat-gg-magenta':[0.9690,0.0167],'cat-gg-maroon':[0.9691,0.0160],'cat-gg-mint':[0.9674,0.0175],'cat-gg-tan':[0.9697,0.0140],'cat-pe-red':[0.9658,0.0185],'cat-pe-white':[0.9840,0.0080],'cat-pe-yellow':[0.9671,0.0151],'cat-s1-pink-dclasp':[0.9608,0.0196],'cat-s10-jimmy-choo':[0.9732,0.0151],'cat-s11-chloe-pom':[0.9690,0.0155],'cat-s12-chloe-gold':[0.7797,0.2129],'cat-s13-marc-tote':[0.9715,0.0147],'cat-s2-ar-tote':[0.9584,0.0195],'cat-s3-green-dclasp':[0.9720,0.0140],'cat-s4-chain-tote':[0.9701,0.0139],'cat-s5-purple-velvet':[0.9564,0.0218],'cat-s6-forever-young':[0.9630,0.0185],'cat-s7-ck-tote':[0.9658,0.0181],'cat-s8-blush-croc':[0.9701,0.0149],'cat-s9-pink-bow':[0.9651,0.0185],'pr1':[0.9629,0.0371],'pr10':[0.9647,0.0176],'pr11':[0.9691,0.0166],'pr2':[0.9718,0.0130],'pr3':[0.9676,0.0175],'pr4':[0.9663,0.0169],'pr5':[0.9707,0.0146],'pr66':[0.9857,0.0143],'pr7':[0.9839,0.0161],'pr8':[0.8750,0.1106],'pr9':[0.9589,0.0206]};
-const RAIL_T={"totes": 254, "biggest": 288, "middle": 238, "smallest": 248, "gg": 242, "pe": 258, "dior": 273};
+const RAIL_T={"totes": 254, "handbags": 238, "smallest": 248, "gg": 242, "pe": 258, "dior": 273};
 function renderRailCards(rail, animate){
   const track=$('colRailTrack');
   track.querySelectorAll('.col-bag').forEach(el=>el.remove());
