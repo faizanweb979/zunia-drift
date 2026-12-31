@@ -223,6 +223,14 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 .bag .fit{position:absolute;overflow:hidden}
 .bag .fit picture{position:absolute;inset:0;display:block}
 .bag .fit img{position:absolute;inset:0;width:100%;height:100%}
+/* BAG VIDEO (Flow clips, 31 Dec): rotating clip per bag. The hero play
+   button appears only on bags that have a clip (VIDEO map in JS); the
+   video fills the hero bag box height, centred, ivory on ivory. */
+#heroVideo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:100%;aspect-ratio:9/16;object-fit:contain;display:none;z-index:3}
+#heroVideo.on{display:block}
+.vidBtn{position:absolute;right:calc(6*var(--u));bottom:calc(6*var(--u));z-index:4;width:max(44px,calc(40*var(--u)));height:max(44px,calc(40*var(--u)));border-radius:50%;border:1px solid #B08D57;background:rgba(249,242,233,.94);color:#2A1B16;font-size:calc(15*var(--u));line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(42,27,22,.18)}
+.vidBtn.on{display:flex}
+.vidBtn[aria-pressed="true"]{background:#2A1B16;color:#F6E9E3;border-color:#2A1B16}
 
 /* ============ 6. SELECTOR ============ */
 .sel{display:flex;align-items:flex-start;gap:calc(26*var(--u));z-index:3}
@@ -746,6 +754,8 @@ body.hdr-hidden .col-tools{top:0}
   background:rgba(249,242,233,.88);border:1px solid #E6D9D2;color:#000;
 }
 .col-fav svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.4}
+/* VIDEO BADGE (31 Dec): marks rail cards whose bag has a rotating clip */
+.col-vidbadge{position:absolute;right:calc(6*var(--u));top:calc(14*var(--u));z-index:2;background:rgba(42,27,22,.88);color:#F6E9E3;font-size:max(calc(10*var(--u)),10px);font-weight:700;letter-spacing:.08em;padding:calc(4*var(--u)) calc(8*var(--u));border-radius:999px;pointer-events:none}
 .col-fav[aria-pressed="true"] svg{fill:#d8a7a0;stroke:#b98179}
 .col-hit{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;padding:0;cursor:pointer}
 .col-bag.col-in .col-lift{animation:col-drop .62s cubic-bezier(.2,.9,.3,1) backwards}
@@ -1105,6 +1115,8 @@ body.hdr-hidden .col-tools{top:0}
     <div class="shadow c" style="--x:695;--y:750" id="shadow"></div>
     <div class="bagWrap c" style="--x:695;--y:554" id="bagWrap">
       <div class="bagFloat" id="bagFloat"></div>
+      <video id="heroVideo" muted loop playsinline preload="none" aria-label="Bag video"></video>
+      <button type="button" class="vidBtn" id="vidBtn" aria-pressed="false" aria-label="Watch video">&#9654;</button>
     </div>
   </div>
 
@@ -1657,6 +1669,26 @@ const giantLetters=()=>[...giant.querySelectorAll('.ch')];
 
 /* ================= §6 SWITCHING go(i) ================= */
 let current=START, busy=false, queued=null, swapToken=0;
+/* BAG VIDEOS (Google Flow, 31 Dec): rotating clip per bag, 4s 720p. The
+   gallery grows as each day's batch lands — add the new num to VIDEO and
+   upload the clip to videos/ (device-browser web upload; push-files is
+   text-only). The hero play button + rail badge appear only for listed
+   bags; nothing else changes. */
+const VIDEO={'01':'videos/flow-01.mp4','02':'videos/flow-02.mp4','03':'videos/flow-03.mp4','04':'videos/flow-04.mp4'};
+let heroVideoPlaying=false;
+function stopHeroVideo(){
+  const v=$('heroVideo'); if(!v) return;
+  v.pause(); v.removeAttribute('src'); v.load(); v.classList.remove('on');
+  heroVideoPlaying=false;
+  const b=$('vidBtn'); if(b){ b.setAttribute('aria-pressed','false'); b.innerHTML='&#9654;'; b.setAttribute('aria-label','Watch video'); }
+}
+function syncHeroVideo(){
+  const bag=BAGS[current];
+  const b=$('vidBtn'); if(!b) return;
+  stopHeroVideo();
+  if(VIDEO[bag.num]){ b.classList.add('on'); b.setAttribute('aria-label','Watch the '+bag.name+' video'); }
+  else b.classList.remove('on');
+}
 let qty=1;
 const wishlist=new Set();
 /* P2-1 (bug-hunt fix): the wishlist was in-memory only, so a reload wiped
@@ -1806,7 +1838,7 @@ function go(i){
   const dir=i>current?1:-1, prev=current; current=i;
   const bag=BAGS[i];
   const liveEl=$('liveRegion'); if (liveEl) liveEl.textContent=bag.name+', '+String(i+1).padStart(2,'0')+' of '+BAGS.length; /* #6: announce the product change */
-  qty=1; syncBuyBar();
+  qty=1; syncBuyBar(); syncHeroVideo();
   ensureHero(i);
   setTheme(i);
   document.title=bag.name+' — Handbags for Women in Pakistan — Rs 1,500, Cash on Delivery — ZUNIA';
@@ -1910,6 +1942,23 @@ addEventListener('wheel',e=>{
 
 $('prevBtn').addEventListener('click',()=>{ userInteract(); go(current-1); });
 $('nextBtn').addEventListener('click',()=>{ userInteract(); go(current+1); });
+/* HERO VIDEO toggle (31 Dec): play the current bag's Flow clip, tap again
+   (or tap the video) to go back to the photo. Pauses itself when the hero
+   scrolls out of view. */
+$('vidBtn').addEventListener('click', e=>{
+  e.stopPropagation();
+  const src=VIDEO[BAGS[current].num]; if(!src) return;
+  const v=$('heroVideo');
+  if(heroVideoPlaying){ stopHeroVideo(); return; }
+  v.src=src; v.classList.add('on');
+  v.play().catch(()=>{});
+  heroVideoPlaying=true;
+  const b=$('vidBtn'); b.setAttribute('aria-pressed','true'); b.innerHTML='&times;'; b.setAttribute('aria-label','Close video — back to photo');
+});
+$('vidBtn').addEventListener('dblclick', e=>e.stopPropagation()); /* don't double-tap-save when tapping the play button */
+$('heroVideo').addEventListener('click', ()=>{ if(heroVideoPlaying) stopHeroVideo(); });
+$('heroVideo').addEventListener('dblclick', e=>e.stopPropagation());
+new IntersectionObserver(es=>{ if(!es[0].isIntersecting && heroVideoPlaying) stopHeroVideo(); },{threshold:0.05}).observe($('stage'));
 $('addBtn').addEventListener('click',()=>{ addToBag(); });
 $('stickyAddBtn').addEventListener('click',()=>{ addToBag(); }); /* #3: sticky CTA bar (≤900px) adds the same bag */
 /* 21 Dec 01:42 — hide the fixed ADD TO BAG bar while the collection is on
@@ -2241,6 +2290,7 @@ function renderRailCards(rail, animate){
     fav.innerHTML='<svg><use href="#ic-heart"/></svg>';
     fav.addEventListener('click', e=>{ e.stopPropagation(); toggleFav(d.itemKey, fav); if(!reducedMotion) fav.animate([{transform:'scale(1)'},{transform:'scale(1.28)',offset:.45},{transform:'scale(1)'}],{duration:180,easing:'ease-out'}); });
     lift.appendChild(fav);
+    if(VIDEO[d.num]){ const vb=document.createElement('span'); vb.className='col-vidbadge'; vb.textContent='▶ VIDEO'; lift.appendChild(vb); }
     const hit=document.createElement('button');
     hit.type='button'; hit.className='col-hit';
     if (d.rep){
@@ -2862,7 +2912,7 @@ function startIntro(){
 
 /* ================= BOOT ================= */
 buildLayers(); buildThumbs(); initCollectionLazy(); buildGiant(BAGS[START].giant,false);
-setTheme(START); syncBuyBar(); syncBagUI();
+setTheme(START); syncBuyBar(); syncBagUI(); syncHeroVideo();
 slideRail(START,true); slidePill(START,true);
 document.title=BAGS[START].name+' — Handbags for Women in Pakistan — Rs 1,500, Cash on Delivery — ZUNIA';
 $('liveRegion').textContent=BAGS[START].name+', '+String(START+1).padStart(2,'0')+' of '+BAGS.length;
