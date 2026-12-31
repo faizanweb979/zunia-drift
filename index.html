@@ -336,6 +336,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
 /* #5 COD trust badge (24 Dec): sits under ADD TO BAG — reassures payment at the tap moment.
    flex-basis:100% puts it on its own line below the button; --ink flips per bag so it reads on any colour. */
 .codTrust{flex-basis:100%;text-align:right;font-size:max(calc(13*var(--u)),13px);font-weight:700;color:var(--ink);letter-spacing:.02em;white-space:nowrap}
+.dealTrust{flex-basis:100%;text-align:right;font-size:max(calc(13*var(--u)),13px);font-weight:700;color:#B08D57;letter-spacing:.02em;white-space:nowrap} /* 31 Dec (Faizan): deal line moved here from the rail bar, under the COD line */
 .codTrust b{color:var(--gold)}
 
 /* ============ 9. ACTIONS — REMOVED 2026-12-12 (duplicate Wishlist / Add to bag
@@ -635,7 +636,6 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
    order) — need buttons reuse the size-button look; the deal bar is a slim
    gold strip directly above the rail. */
 .col-needbtns{display:flex;gap:calc(8*var(--u));margin-top:calc(12*var(--u));flex-wrap:wrap}
-.col-dealbar{margin-top:calc(16*var(--u));background:#E8A85C;color:#2A1B16;text-align:center;font-size:max(calc(13*var(--u)),14px);font-weight:800;letter-spacing:.08em;padding:calc(8*var(--u)) calc(14*var(--u));border-radius:999px}
 /* ============ FILTER + SORT TOOLBAR (fineur-style, adapted to ZUNIA) ============
    Sticky toolbar under the header (top:0 once the header hides); Filter opens
    a left drawer, Sort opens a bottom sheet on phones / a dropdown on desktop.
@@ -832,6 +832,7 @@ body.hdr-hidden .col-tools{top:0}
   .buybar{order:6;flex-wrap:wrap;gap:calc(8*var(--u))}
   .buybar .addBtn{flex:1;padding:0 calc(14*var(--u))}
   .codTrust{text-align:center}
+  .dealTrust{text-align:center}
   /* Bag + burger live inside the white header bar now (no fixed overlay) */
   .bagBtn{--kb:calc(34*var(--u));font-size:max(calc(14*var(--u)),14px);gap:calc(6*var(--u))}
   .bagBtn>span:last-child{display:none} /* 28 Dec: header gains a search button — icon-only Bag on phones so all 4 buttons fit */
@@ -1140,6 +1141,7 @@ body.hdr-hidden .col-tools{top:0}
   <div class="buybar br px" style="--x:1388;--y:836" data-d="6">
     <button class="addBtn" id="addBtn" type="button">ADD TO BAG</button>
     <span class="codTrust"><b>&#10003;</b> Cash on Delivery &mdash; pay when it arrives</span>
+    <span class="dealTrust">Carry three &mdash; delivery is on us</span>
   </div>
 
 </div>
@@ -1186,7 +1188,6 @@ body.hdr-hidden .col-tools{top:0}
       </div>
     </div>
     <div class="col-pills" id="colPills" hidden></div>
-    <div class="col-dealbar" role="note">Carry three &mdash; delivery is on us</div>
     <div class="col-railsec rv" data-rail="totes" id="rail-main">
       <h3 class="col-railhead" id="colRailHead">Totes <span>&mdash; 7 styles</span></h3>
       <div class="col-railzone" id="colRail" tabindex="0" role="region" aria-label="Totes rail — scroll sideways to browse the bags">
