@@ -986,6 +986,16 @@ body{background:#FFFFFF} /* pure white (28 Dec, Faizan: pink bg kharab lagta tha
 .info .info-wa svg{width:20px;height:20px}
 .info .info-wa:hover{background:#000}
 .info .info-note{font-size:15px;line-height:1.6;color:#000;margin-top:26px;padding-top:18px;border-top:1px solid rgba(0,0,0,.14)}
+
+/* Reviews (31 Dec) — card grid; empty state until real reviews arrive */
+.rev-grid{display:grid;grid-template-columns:1fr;gap:16px;margin:8px 0 6px}
+@media (min-width:640px){.rev-grid{grid-template-columns:1fr 1fr}}
+.rev-card{border:1px solid rgba(0,0,0,.16);border-radius:16px;padding:22px 20px}
+.rev-empty{grid-column:1 / -1;text-align:center;border-style:dashed;padding:34px 22px}
+.rev-empty svg{width:44px;height:44px;color:#B98179;margin-bottom:6px}
+.rev-empty-big{font-family:'Bodoni Moda',Didot,'Playfair Display',serif;font-weight:700;font-size:21px;line-height:1.3;color:#000;margin:0 0 10px}
+.rev-empty p{margin:0 0 10px}
+.rev-empty .info-wa{margin-top:12px}
 </style>
 </head>
 <body>
@@ -1026,11 +1036,18 @@ body{background:#FFFFFF} /* pure white (28 Dec, Faizan: pink bg kharab lagta tha
 <p class="info-sub">What our customers say.</p>
 <h2>Real bags, real people</h2>
 <p>ZUNIA — Carried in gold light. We make 27 real handbags — GG, Perry Ellis, Dior Tote and singles — at Rs 1,500 per bag, with Cash on Delivery, from Lahore, Pakistan.</p>
-<h2>Customer stories coming soon</h2>
-<p>We are collecting stories from our customers, and this page will share them soon.</p>
-<p>If you have bought a ZUNIA bag, message us on WhatsApp and tell us how you like it — we would love to hear from you.</p>
-<a class="info-wa" href="https://wa.me/923431979484" target="_blank" rel="noopener"><svg><use href="#ic-wa"/></svg>Message us on WhatsApp</a>
-
+<div class="rev-grid">
+<!-- To add a real review: copy the empty-state card below and replace it with
+     the customer's photo, one line in their own words, and their first name.
+     Only real reviews from real buyers go here — never invented ones. -->
+<div class="rev-card rev-empty">
+<svg aria-hidden="true"><use href="#ic-heart"/></svg>
+<p class="rev-empty-big">No reviews yet — be the first to share your ZUNIA bag</p>
+<p>Have you bought a ZUNIA bag? Send us your photo and one line about your bag on WhatsApp, and we will share it here.</p>
+<a class="info-wa" href="https://wa.me/923431979484?text=Hi%20ZUNIA%21%20I%20bought%20a%20bag%20and%20want%20to%20share%20my%20photo%20and%20one%20line%20about%20it." target="_blank" rel="noopener"><svg><use href="#ic-wa"/></svg>Share your photo</a>
+</div>
+</div>
+<p class="info-note">Every bag at ZUNIA is Rs 1,500, Cash on Delivery across Pakistan. Delivery is Rs 200 — FREE on orders of 3 or more bags. See <a href="index.html#collection">the collection</a>.</p>
 </main>
 <footer class="siteFoot">
   <div class="sf-grid">
@@ -1061,6 +1078,7 @@ body{background:#FFFFFF} /* pure white (28 Dec, Faizan: pink bg kharab lagta tha
       <a href="blog.html">Blogs</a>
       <a href="affiliate.html">Become an Affiliate</a>
       <a href="faq.html">FAQs</a>
+      <a href="size-guide.html">Size Guide</a>
       </div></div>
     </div>
   </div>

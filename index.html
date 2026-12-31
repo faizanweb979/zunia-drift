@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#D4AD9E">
-<meta name="description" content="ZUNIA — handcrafted handbags and embroidered totes. Rs 1,500 per bag, cash on delivery across Pakistan.">
-<title>ZUNIA — Handbags</title>
+<meta name="description" content="ZUNIA — handbags, tote bags & crossbody bags for women in Pakistan. Handcrafted, embroidered totes. Rs 1,500 per bag, cash on delivery across Pakistan.">
+<title>ZUNIA | Handbags, Tote Bags &amp; Crossbody Bags for Women in Pakistan — Rs 1,500, Cash on Delivery</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&display=swap" rel="stylesheet">
@@ -329,6 +329,7 @@ button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit
    flex-basis:100% puts it on its own line below the button; --ink flips per bag so it reads on any colour. */
 .codTrust{flex-basis:100%;text-align:right;font-size:max(calc(13*var(--u)),13px);font-weight:700;color:var(--ink);letter-spacing:.02em;white-space:nowrap}
 .codTrust b{color:var(--gold)}
+.freeDel{flex-basis:100%;text-align:right;font-size:max(calc(12*var(--u)),12px);font-weight:800;color:#2A1B16;background:#E8A85C;letter-spacing:.08em;white-space:nowrap;padding:calc(4*var(--u)) calc(10*var(--u));border-radius:999px} /* 31 Dec: 3-bag deal — free delivery on 3+ bags, marketed in the hero */
 
 /* ============ 9. ACTIONS — REMOVED 2026-12-12 (duplicate Wishlist / Add to bag
    buttons at the right; the buy bar below is the only set) ============ */
@@ -623,6 +624,11 @@ body.page-out{opacity:0;transition:opacity .2s ease-out}
 .col-catbtn:hover,.col-catbtn:focus-visible{background:#B08D57;color:#FFF;outline:none}
 .col-catbtn[aria-pressed="true"]{background:#3E2F2F;border-color:#000;color:#FFF}
 .col-catbtn-short{display:none}
+/* SHOP BY NEED (31 Dec) + 3-bag deal bar — need buttons reuse the size-button
+   look; the deal bar is a slim gold strip directly above the rail. */
+.col-needbtns{display:flex;align-items:center;gap:calc(10*var(--u));margin-top:calc(20*var(--u));flex-wrap:wrap}
+.col-needlabel{font-size:max(calc(13*var(--u)),14px);font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#000}
+.col-dealbar{margin-top:calc(16*var(--u));background:#E8A85C;color:#2A1B16;text-align:center;font-size:max(calc(13*var(--u)),14px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:calc(8*var(--u)) calc(14*var(--u));border-radius:999px}
 /* ============ FILTER + SORT TOOLBAR (fineur-style, adapted to ZUNIA) ============
    Sticky toolbar under the header (top:0 once the header hides); Filter opens
    a left drawer, Sort opens a bottom sheet on phones / a dropdown on desktop.
@@ -1125,6 +1131,7 @@ body.hdr-hidden .col-tools{top:0}
   <div class="buybar br px" style="--x:1388;--y:836" data-d="6">
     <button class="addBtn" id="addBtn" type="button">ADD TO BAG</button>
     <span class="codTrust"><b>&#10003;</b> Cash on Delivery &mdash; pay when it arrives</span>
+    <span class="freeDel">3 BAGS = FREE DELIVERY &middot; Rs 1,500 per bag</span>
   </div>
 
 </div>
@@ -1171,6 +1178,15 @@ body.hdr-hidden .col-tools{top:0}
       </div>
     </div>
     <div class="col-pills" id="colPills" hidden></div>
+    <div class="col-needbtns" role="group" aria-label="Shop by need">
+      <span class="col-needlabel">Shop by Need</span>
+      <button type="button" class="col-catbtn col-needbtn" data-need="all" aria-pressed="true">All</button>
+      <button type="button" class="col-catbtn col-needbtn" data-need="University" aria-pressed="false">University</button>
+      <button type="button" class="col-catbtn col-needbtn" data-need="Office" aria-pressed="false">Office</button>
+      <button type="button" class="col-catbtn col-needbtn" data-need="Wedding" aria-pressed="false">Wedding</button>
+      <button type="button" class="col-catbtn col-needbtn" data-need="Gifting" aria-pressed="false">Gifting</button>
+    </div>
+    <div class="col-dealbar" role="note">3 BAGS = FREE DELIVERY &middot; Rs 1,500 per bag</div>
     <div class="col-railsec rv" data-rail="totes" id="rail-main">
       <h3 class="col-railhead" id="colRailHead">Totes <span>&mdash; 7 styles</span></h3>
       <div class="col-railzone" id="colRail" tabindex="0" role="region" aria-label="Totes rail — scroll sideways to browse the bags">
@@ -1230,6 +1246,7 @@ body.hdr-hidden .col-tools{top:0}
       <a href="blog.html">Blogs</a>
       <a href="affiliate.html">Become an Affiliate</a>
       <a href="faq.html">FAQs</a>
+      <a href="size-guide.html">Size Guide</a>
       </div></div>
     </div>
   </div>
@@ -1387,30 +1404,30 @@ const THEME_KEYS=['bgA','bgB','bgDeep','glow','ink','sub','esp','gold','burnt','
    cutout with no AVIF/WebP variants; single = one-colour bag (rail click
    shows the no-more-colours toast instead of opening a category page). */
 const BAGS=[
-  {num:'02',code:'ZUNIA-02',colour:'Blush Pink',name:'Blush Pink Handbag',giant:['Blush Pink','Handbag'],cat:'Structured handbag · Everyday collection',catShort:'STRUCTURED · EVERYDAY',file:'pr8', ar:809/1052, avg:'#d4ad9e',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Soft blush leather, structured silhouette.<br>Soft to the touch, keeps its shape.'},
-  {num:'01',code:'ZUNIA-01',colour:'Cream',name:'Mirror Work Tote',giant:['Mirror Work','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr1', ar:943/1350, avg:'#b18c75',dark:false, feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Hand-embroidered mirror work, roomy tote.<br>Roomy fit for everyday carry.'},
-  {num:'03',code:'ZUNIA-03',colour:'Grey',name:'Grey Mirror Tote',giant:['Grey Mirror','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr2', ar:923/1331, avg:'#7d6757',dark:false, feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Cool grey with shimmering mirror embroidery.<br>Roomy tote, made for every day.'},
-  {num:'04',code:'ZUNIA-04',colour:'White',name:'White Leather Handbag',giant:['White Leather','Handbag'],cat:'Structured handbag · Signature collection',catShort:'STRUCTURED · SIGNATURE',file:'pr9', ar:758/921, avg:'#d7d2c8',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Crisp white leather, clean lines.<br>Structured shape, soft-touch finish.'},
-  {num:'05',code:'ZUNIA-05',colour:'Natural',name:'Daisy Jute Tote',giant:['Daisy Jute','Tote'],cat:'Embroidered tote · Everyday collection',catShort:'EMBROIDERED · EVERYDAY',file:'pr3', ar:982/1229, avg:'#87735c',dark:false, feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Natural jute, cheerful daisy embroidery.<br>A cheerful everyday tote.'},
-  {num:'06',code:'ZUNIA-06',colour:'Taupe',name:'Taupe Bow Handbag',giant:['Taupe Bow','Handbag'],cat:'Structured handbag · Everyday collection',catShort:'STRUCTURED · EVERYDAY',file:'pr10',ar:788/978, avg:'#977b62',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Soft taupe leather with a sweet bow.<br>Made for evenings out.'},
-  {num:'07',code:'ZUNIA-07',colour:'Maroon',name:'Maroon Daisy Tote',giant:['Maroon Daisy','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr4', ar:946/1225, avg:'#692627',dark:true,  feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Deep maroon, hand-stitched daisy blooms.<br>Hand-stitched detail, everyday carry.'},
-  {num:'08',code:'ZUNIA-08',colour:'Beige',name:'Beige Charm Handbag',giant:['Beige Charm','Handbag'],cat:'Structured handbag · Signature collection',catShort:'STRUCTURED · SIGNATURE',file:'pr11',ar:751/988, avg:'#b69776',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Warm beige leather, delicate charms.<br>Delicate charms, made for every day.'},
-  {num:'09',code:'ZUNIA-09',colour:'Tan',name:'Tan Floral Tote',giant:['Tan Floral','Tote'],cat:'Embroidered tote · Everyday collection',catShort:'EMBROIDERED · EVERYDAY',file:'pr5', ar:972/1246, avg:'#98744c',dark:false, feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Warm tan canvas, floral embroidery.<br>Roomy canvas, made for every day.'},
-  {num:'10',code:'ZUNIA-10',colour:'Black',name:'Black Floral Tote',giant:['Black Floral','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr7', ar:957/1304, avg:'#684b46',dark:true,  feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Near-black canvas, vivid floral stitch.<br>Roomy canvas, everyday essential.'},
-  {num:'11',code:'ZUNIA-11',colour:'Plum',name:'Woven Stripe Tote',giant:['Woven Stripe','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr66',ar:999/1316, avg:'#673848',dark:true,  feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Hand-woven stripes in deep plum.<br>Woven texture, roomy everyday tote.'},
-  {num:'13',code:'ZUNIA-13',name:'AR Charm Tote',giant:['AR Charm','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Cream',file:'cat-s2-ar-tote',png:true,single:true,ar:584/769, avg:'#e7dacf',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Cream tote with a gold AR ring charm.<br>Signature detailing, everyday carry.'},
-  {num:'14',code:'ZUNIA-14',name:'Beige Chain Tote',giant:['Beige Chain','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Beige',file:'cat-s4-chain-tote',png:true,single:true,ar:531/937, avg:'#bc9f7f',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Beige tote with a gold chain strap and crown clasp.<br>Gold chain strap, roomy everyday tote.'},
-  {num:'15',code:'ZUNIA-15',name:'Charles & Keith Tote',giant:['Charles & Keith','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Black',file:'cat-s7-ck-tote',png:true,single:true,ar:768/993, avg:'#2b2b2c',dark:true,  feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Black denim-and-leather tote.<br>Roomy fit for work and errands.'},
-  {num:'16',code:'ZUNIA-16',name:'Blush Croc Tote',giant:['Blush Croc','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Blush',file:'cat-s8-blush-croc',png:true,single:true,ar:593/1004, avg:'#ceb0a6',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Blush pink with a croc-embossed finish.<br>Embossed finish, everyday essential.'},
-  {num:'17',code:'ZUNIA-17',name:'Chloé Pom Tote',giant:['Chloé Pom','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Beige',file:'cat-s11-chloe-pom',png:true,single:true,ar:626/969, avg:'#cfbda7',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Beige tote with a soft white pom-pom.<br>Soft pom-pom, roomy everyday tote.'},
-  {num:'18',code:'ZUNIA-18',name:'Marc Jacobs Tote',giant:['Marc Jacobs','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Beige',file:'cat-s13-marc-tote',png:true,single:true,ar:826/1089, avg:'#ccb192',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'The tote set — bag plus two matching pouches.<br>Three pieces, roomy everyday carry.'},
-  {num:'21',code:'ZUNIA-21',name:'Pink D-Clasp Bag',giant:['Pink D-Clasp','Bag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Pink',file:'cat-s1-pink-dclasp',png:true,single:true,ar:579/714, avg:'#e3c5c5',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Pink shoulder bag with a gold D-clasp.<br>Gold D-clasp, made for every day.'},
-  {num:'22',code:'ZUNIA-22',name:'Green D-Clasp Bag',giant:['Green D-Clasp','Bag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Green',file:'cat-s3-green-dclasp',png:true,single:true,ar:744/1144, avg:'#1e3f31',dark:true,  feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Deep green with a gold D-clasp.<br>Gold D-clasp, everyday essential.'},
-  {num:'23',code:'ZUNIA-23',name:'Purple Velvet Bag',giant:['Purple Velvet','Bag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Purple',file:'cat-s5-purple-velvet',png:true,single:true,ar:510/642, avg:'#a6627d',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Purple velvet with gold hardware.<br>Gold hardware, made for evenings out.'},
-  {num:'24',code:'ZUNIA-24',name:'Forever Young Bag',giant:['Forever Young','Bag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Cream',file:'cat-s6-forever-young',png:true,single:true,ar:642/864, avg:'#e7d8c8',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Cream handbag with a gold chain and Forever Young plate.<br>Gold chain, structured everyday carry.'},
-  {num:'25',code:'ZUNIA-25',name:'Pink Bow Handbag',giant:['Pink Bow','Handbag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Pink',file:'cat-s9-pink-bow',png:true,single:true,ar:640/918, avg:'#e5cbd6',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Pink handbag with an oversized bow.<br>Oversized bow, made for evenings out.'},
-  {num:'26',code:'ZUNIA-26',name:'Jimmy Choo Bag',giant:['Jimmy Choo','Bag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Grey',file:'cat-s10-jimmy-choo',png:true,single:true,ar:680/1193, avg:'#948e86',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Grey embossed chain bag with koi-fish detail.<br>Koi-fish detail, structured silhouette.'},
-  {num:'27',code:'ZUNIA-27',name:'Gold Chloé Shoulder',giant:['Gold Chloé','Shoulder'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Gold',file:'cat-s12-chloe-gold',png:true,single:true,ar:766/1348, avg:'#c1a375',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Gold shoulder bag with a chain strap.<br>Roomy enough for every day.'}
+  {num:'02',code:'ZUNIA-02',need:['University','Office','Gifting'],colour:'Blush Pink',name:'Blush Pink Handbag',giant:['Blush Pink','Handbag'],cat:'Structured handbag · Everyday collection',catShort:'STRUCTURED · EVERYDAY',file:'pr8', ar:809/1052, avg:'#d4ad9e',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Soft blush leather, structured silhouette.<br>Soft to the touch, keeps its shape.'},
+  {num:'01',code:'ZUNIA-01',need:['University','Wedding','Gifting'],colour:'Cream',name:'Mirror Work Tote',giant:['Mirror Work','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr1', ar:943/1350, avg:'#b18c75',dark:false, feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Hand-embroidered mirror work, roomy tote.<br>Roomy fit for everyday carry.'},
+  {num:'03',code:'ZUNIA-03',need:['University','Wedding','Gifting'],colour:'Grey',name:'Grey Mirror Tote',giant:['Grey Mirror','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr2', ar:923/1331, avg:'#7d6757',dark:false, feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Cool grey with shimmering mirror embroidery.<br>Roomy tote, made for every day.'},
+  {num:'04',code:'ZUNIA-04',need:['Office','Wedding'],colour:'White',name:'White Leather Handbag',giant:['White Leather','Handbag'],cat:'Structured handbag · Signature collection',catShort:'STRUCTURED · SIGNATURE',file:'pr9', ar:758/921, avg:'#d7d2c8',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Crisp white leather, clean lines.<br>Structured shape, soft-touch finish.'},
+  {num:'05',code:'ZUNIA-05',need:['University','Gifting'],colour:'Natural',name:'Daisy Jute Tote',giant:['Daisy Jute','Tote'],cat:'Embroidered tote · Everyday collection',catShort:'EMBROIDERED · EVERYDAY',file:'pr3', ar:982/1229, avg:'#87735c',dark:false, feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Natural jute, cheerful daisy embroidery.<br>A cheerful everyday tote.'},
+  {num:'06',code:'ZUNIA-06',need:['Wedding','Gifting'],colour:'Taupe',name:'Taupe Bow Handbag',giant:['Taupe Bow','Handbag'],cat:'Structured handbag · Everyday collection',catShort:'STRUCTURED · EVERYDAY',file:'pr10',ar:788/978, avg:'#977b62',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Soft taupe leather with a sweet bow.<br>Made for evenings out.'},
+  {num:'07',code:'ZUNIA-07',need:['University','Wedding','Gifting'],colour:'Maroon',name:'Maroon Daisy Tote',giant:['Maroon Daisy','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr4', ar:946/1225, avg:'#692627',dark:true,  feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Deep maroon, hand-stitched daisy blooms.<br>Hand-stitched detail, everyday carry.'},
+  {num:'08',code:'ZUNIA-08',need:['Office','University','Gifting'],colour:'Beige',name:'Beige Charm Handbag',giant:['Beige Charm','Handbag'],cat:'Structured handbag · Signature collection',catShort:'STRUCTURED · SIGNATURE',file:'pr11',ar:751/988, avg:'#b69776',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Warm beige leather, delicate charms.<br>Delicate charms, made for every day.'},
+  {num:'09',code:'ZUNIA-09',need:['University','Gifting'],colour:'Tan',name:'Tan Floral Tote',giant:['Tan Floral','Tote'],cat:'Embroidered tote · Everyday collection',catShort:'EMBROIDERED · EVERYDAY',file:'pr5', ar:972/1246, avg:'#98744c',dark:false, feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Warm tan canvas, floral embroidery.<br>Roomy canvas, made for every day.'},
+  {num:'10',code:'ZUNIA-10',need:['University','Office','Wedding'],colour:'Black',name:'Black Floral Tote',giant:['Black Floral','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr7', ar:957/1304, avg:'#684b46',dark:true,  feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Near-black canvas, vivid floral stitch.<br>Roomy canvas, everyday essential.'},
+  {num:'11',code:'ZUNIA-11',need:['University','Gifting'],colour:'Plum',name:'Woven Stripe Tote',giant:['Woven Stripe','Tote'],cat:'Embroidered tote · Signature collection',catShort:'EMBROIDERED · SIGNATURE',file:'pr66',ar:999/1316, avg:'#673848',dark:true,  feats:[['Mirror-work embroidery','HANDCRAFTED'],['Roomy everyday carry','SPACIOUS'],['Signature detailing','DETAIL']], desc:'Hand-woven stripes in deep plum.<br>Woven texture, roomy everyday tote.'},
+  {num:'13',code:'ZUNIA-13',need:['University','Office','Gifting'],name:'AR Charm Tote',giant:['AR Charm','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Cream',file:'cat-s2-ar-tote',png:true,single:true,ar:584/769, avg:'#e7dacf',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Cream tote with a gold AR ring charm.<br>Signature detailing, everyday carry.'},
+  {num:'14',code:'ZUNIA-14',need:['Office','Wedding','Gifting'],name:'Beige Chain Tote',giant:['Beige Chain','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Beige',file:'cat-s4-chain-tote',png:true,single:true,ar:531/937, avg:'#bc9f7f',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Beige tote with a gold chain strap and crown clasp.<br>Gold chain strap, roomy everyday tote.'},
+  {num:'15',code:'ZUNIA-15',need:['University','Office'],name:'Charles & Keith Tote',giant:['Charles & Keith','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Black',file:'cat-s7-ck-tote',png:true,single:true,ar:768/993, avg:'#2b2b2c',dark:true,  feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Black denim-and-leather tote.<br>Roomy fit for work and errands.'},
+  {num:'16',code:'ZUNIA-16',need:['Office','University','Gifting'],name:'Blush Croc Tote',giant:['Blush Croc','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Blush',file:'cat-s8-blush-croc',png:true,single:true,ar:593/1004, avg:'#ceb0a6',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Blush pink with a croc-embossed finish.<br>Embossed finish, everyday essential.'},
+  {num:'17',code:'ZUNIA-17',need:['University','Gifting'],name:'Chloé Pom Tote',giant:['Chloé Pom','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Beige',file:'cat-s11-chloe-pom',png:true,single:true,ar:626/969, avg:'#cfbda7',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'Beige tote with a soft white pom-pom.<br>Soft pom-pom, roomy everyday tote.'},
+  {num:'18',code:'ZUNIA-18',need:['University','Office','Gifting'],name:'Marc Jacobs Tote',giant:['Marc Jacobs','Tote'],cat:'Tote · Everyday collection',catShort:'TOTE · EVERYDAY',colour:'Beige',file:'cat-s13-marc-tote',png:true,single:true,ar:826/1089, avg:'#ccb192',dark:false, feats:[['Roomy everyday carry','SPACIOUS'],['Gold-tone hardware','PREMIUM'],['Signature detailing','DETAIL']], desc:'The tote set — bag plus two matching pouches.<br>Three pieces, roomy everyday carry.'},
+  {num:'21',code:'ZUNIA-21',need:['University','Wedding','Gifting'],name:'Pink D-Clasp Bag',giant:['Pink D-Clasp','Bag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Pink',file:'cat-s1-pink-dclasp',png:true,single:true,ar:579/714, avg:'#e3c5c5',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Pink shoulder bag with a gold D-clasp.<br>Gold D-clasp, made for every day.'},
+  {num:'22',code:'ZUNIA-22',need:['Office','University','Wedding'],name:'Green D-Clasp Bag',giant:['Green D-Clasp','Bag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Green',file:'cat-s3-green-dclasp',png:true,single:true,ar:744/1144, avg:'#1e3f31',dark:true,  feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Deep green with a gold D-clasp.<br>Gold D-clasp, everyday essential.'},
+  {num:'23',code:'ZUNIA-23',need:['Wedding','Gifting'],name:'Purple Velvet Bag',giant:['Purple Velvet','Bag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Purple',file:'cat-s5-purple-velvet',png:true,single:true,ar:510/642, avg:'#a6627d',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Purple velvet with gold hardware.<br>Gold hardware, made for evenings out.'},
+  {num:'24',code:'ZUNIA-24',need:['Office','Wedding','Gifting'],name:'Forever Young Bag',giant:['Forever Young','Bag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Cream',file:'cat-s6-forever-young',png:true,single:true,ar:642/864, avg:'#e7d8c8',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Cream handbag with a gold chain and Forever Young plate.<br>Gold chain, structured everyday carry.'},
+  {num:'25',code:'ZUNIA-25',need:['Wedding','Gifting'],name:'Pink Bow Handbag',giant:['Pink Bow','Handbag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Pink',file:'cat-s9-pink-bow',png:true,single:true,ar:640/918, avg:'#e5cbd6',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Pink handbag with an oversized bow.<br>Oversized bow, made for evenings out.'},
+  {num:'26',code:'ZUNIA-26',need:['Office','Wedding','Gifting'],name:'Jimmy Choo Bag',giant:['Jimmy Choo','Bag'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Grey',file:'cat-s10-jimmy-choo',png:true,single:true,ar:680/1193, avg:'#948e86',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Grey embossed chain bag with koi-fish detail.<br>Koi-fish detail, structured silhouette.'},
+  {num:'27',code:'ZUNIA-27',need:['Wedding','Gifting','Office'],name:'Gold Chloé Shoulder',giant:['Gold Chloé','Shoulder'],cat:'Handbag · Everyday collection',catShort:'HANDBAG · EVERYDAY',colour:'Gold',file:'cat-s12-chloe-gold',png:true,single:true,ar:766/1348, avg:'#c1a375',dark:false, feats:[['Structured silhouette','SIGNATURE'],['Soft-touch finish','PREMIUM'],['Everyday essential','VERSATILE']], desc:'Gold shoulder bag with a chain strap.<br>Roomy enough for every day.'}
 ];
 /* ================= NEW CATEGORIES 2026-12-17 — 3 category pages + 13 singles =================
    The 16 colour items below are the category pages' wheels (cat-gg/pe/dior.html).
@@ -1804,7 +1821,7 @@ function go(i){
   qty=1; syncBuyBar();
   ensureHero(i);
   setTheme(i);
-  document.title=bag.name+' — ZUNIA';
+  document.title=bag.name+' — Handbags for Women in Pakistan — Rs 1,500, Cash on Delivery — ZUNIA';
   swapGiant(bag.giant);
   slideText(modelNumEl, bag.num);
   slideText(modelNameEl, bag.name);
@@ -2043,7 +2060,7 @@ function railLayout(rail){
 /* positions every bag on its rail's cord + draws the cord; re-run on build / resize */
 function layoutRail(){
   if (!colBuilt) return;
-  const rail=RAILS.find(r=>r.id===colFilter)||RAILS[0];
+  const rail=activeRail(); /* SHOP BY NEED (31 Dec): layout follows the need rail while a need is active */
   const u=uPx();
   const {g, gap, cordWc}=railLayout(rail);
   const track=$('colRailTrack'), svg=$('colRailSvg'), zone=$('colRail');
@@ -2091,6 +2108,11 @@ function initCollectionLazy(){
    the single rail for that size group; the rail's --imgh (set via the
    section's data-rail) keeps every visible image exactly equal. */
 let colFilter='totes';
+let colNeed=null; /* SHOP BY NEED (31 Dec): null = All, else University | Office | Wedding | Gifting — mutually exclusive with the size rails */
+function needRail(){
+  return {id:'need', items:BAGS.map((b,i)=>({idx:i})).filter(it=>BAGS[it.idx].need && BAGS[it.idx].need.indexOf(colNeed)>=0)};
+}
+function activeRail(){ return colNeed?needRail():(RAILS.find(r=>r.id===colFilter)||RAILS[0]); }
 let colSort='featured'; /* featured | name-asc | name-desc | date-desc — only these four change the order (the other five showed the identical rail order) */
 const COL_PRICE=1500; /* every ZUNIA bag is Rs 1,500 — the price filter/sort use this real price */
 let colFilt={inStock:false, outStock:false, priceMin:0, priceMax:COL_PRICE}; /* availability + price filters (fineur-style) */
@@ -2115,13 +2137,14 @@ function applyColView(list){
 }
 function updateColHead(){
   const n=document.querySelectorAll('#colRailTrack .col-bag').length;
-  $('colRailHead').innerHTML=RAIL_NAME[colFilter]+' <span>&mdash; '+n+' style'+(n===1?'':'s')+'</span>';
+  const label=colNeed?colNeed:RAIL_NAME[colFilter]; /* SHOP BY NEED (31 Dec): the head names the active need */
+  $('colRailHead').innerHTML=label+' <span>&mdash; '+n+' style'+(n===1?'':'s')+'</span>';
   const empty=$('colRailEmpty'); if(empty) empty.hidden=(n>0);
 }
 function updateColTools(){
   const res=$('colToolRes'); if(!res) return;
   const n=document.querySelectorAll('#colRailTrack .col-bag').length;
-  const total=(RAILS.find(r=>r.id===colFilter)||RAILS[0]).items.length;
+  const total=activeRail().items.length; /* SHOP BY NEED (31 Dec): total is the need count while a need is active */
   const priceNarrow=(colFilt.priceMin>0 || colFilt.priceMax<COL_PRICE);
   const filtered=colFilt.inStock||colFilt.outStock||priceNarrow;
   res.textContent=filtered?(n+' of '+total+' styles'):(total+' styles');
@@ -2155,7 +2178,7 @@ function updateColTools(){
   pills.appendChild(clear);
 }
 function syncColDrawer(){
-  const total=(RAILS.find(r=>r.id===colFilter)||RAILS[0]).items.length;
+  const total=activeRail().items.length; /* SHOP BY NEED (31 Dec): counts follow the need rail while a need is active */
   const inN=$('colAvailInN'), outN=$('colAvailOutN');
   if(inN) inN.textContent='('+total+')';
   if(outN) outN.textContent='(0)';
@@ -2172,7 +2195,7 @@ function syncColPrice(){
   if(fill){ fill.style.left=(colFilt.priceMin/COL_PRICE*100)+'%'; fill.style.right=(100-colFilt.priceMax/COL_PRICE*100)+'%'; }
 }
 function refreshColRail(){
-  const rail=RAILS.find(r=>r.id===colFilter)||RAILS[0];
+  const rail=activeRail(); /* SHOP BY NEED (31 Dec): sort/filter re-render the need rail while a need is active */
   renderRailCards(rail,false);
   updateColHead();
   layoutRail();
@@ -2209,7 +2232,7 @@ function renderRailCards(rail, animate){
     const g=document.createElement('div');
     g.className=animate?'col-bag col-in':'col-bag'; g.dataset.key=d.key; g.dataset.code=d.code;
     g.dataset.itemkey=d.itemKey;
-    const _a=ART[d.file]; if(_a){const _R=RAIL_T[rail.id]/_a[0];g.style.setProperty('--rh',(_R/210).toFixed(4));g.style.setProperty('--rs',(-(_R*_a[1])/210).toFixed(4));}
+    const _a=ART[d.file]; if(_a){const _R=(RAIL_T[rail.id]||RAIL_T[colFilter])/_a[0];g.style.setProperty('--rh',(_R/210).toFixed(4));g.style.setProperty('--rs',(-(_R*_a[1])/210).toFixed(4));} /* SHOP BY NEED (31 Dec): the need rail has no RAIL_T entry — fall back to the active size rail */
     const lift=document.createElement('div'); lift.className='col-lift';
     if (animate) lift.style.animationDelay=(k*60)+'ms'; /* entrance stagger on first build only */
     lift.innerHTML='<svg class="col-hook" viewBox="0 0 12 18" aria-hidden="true"><path d="M6 1 C6 5 6 7 6 9.5" stroke="#3E2F2F" stroke-width="1.6" fill="none"></path><circle cx="6" cy="13" r="3.4" fill="none" stroke="#B08D57" stroke-width="1.4"></circle></svg>';
@@ -2248,10 +2271,12 @@ function setRailFilter(id){
   ensureCollection();
   const rail=RAILS.find(r=>r.id===id)||RAILS[0];
   colFilter=rail.id;
+  colNeed=null; /* SHOP BY NEED (31 Dec): a size rail clears the need filter */
+  document.querySelectorAll('.col-needbtn').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.need==='all')));
   const sec=$('rail-main');
   sec.dataset.rail=rail.id; /* --imgh/--zh follow the active rail */
   $('colRail').setAttribute('aria-label', RAIL_ARIA[rail.id]);
-  document.querySelectorAll('.col-catbtn').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.rail===rail.id)));
+  document.querySelectorAll('.col-catbtns .col-catbtn').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.rail===rail.id)));
   /* no entrance stagger on switch — cards appear at once (the old
      setColFilter fix: the drop-in replay left the rail empty up to 2.3s) */
   renderRailCards(rail, false);
@@ -2263,7 +2288,27 @@ function setRailFilter(id){
   updateColProgress();
   syncColSel(current); syncColFav();
 }
-document.querySelectorAll('.col-catbtn').forEach(b=>b.addEventListener('click', ()=>setRailFilter(b.dataset.rail)));
+document.querySelectorAll('.col-catbtns .col-catbtn').forEach(b=>b.addEventListener('click', ()=>setRailFilter(b.dataset.rail)));
+/* SHOP BY NEED (31 Dec): a need click filters the rail to the matching bags
+   (built from BAGS via the existing rail renderer); it clears the size-rail
+   selection, and any size-rail click clears it back. Sort + the filter drawer
+   keep working — they re-render through refreshColRail → activeRail(). */
+function setNeedFilter(need){
+  ensureCollection();
+  colNeed=need;
+  document.querySelectorAll('.col-needbtn').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.need===(need||'all'))));
+  document.querySelectorAll('.col-catbtns .col-catbtn').forEach(b=>b.setAttribute('aria-pressed','false'));
+  $('colRail').setAttribute('aria-label', need?need+' bags rail \u2014 scroll sideways to browse the bags':RAIL_ARIA[colFilter]);
+  renderRailCards(activeRail(), false);
+  updateColHead();
+  updateColTools();
+  syncColDrawer();
+  layoutRail();
+  $('colRail').scrollTo({left:0, behavior: reducedMotion?'auto':'smooth'});
+  updateColProgress();
+  syncColSel(current); syncColFav();
+}
+document.querySelectorAll('.col-needbtn').forEach(b=>b.addEventListener('click', ()=>setNeedFilter(b.dataset.need==='all'?null:b.dataset.need)));
 function buildCollection(){
   const rail=RAILS.find(r=>r.id===colFilter)||RAILS[0];
   renderRailCards(rail, true);
@@ -2828,7 +2873,7 @@ function startIntro(){
 buildLayers(); buildThumbs(); initCollectionLazy(); buildGiant(BAGS[START].giant,false);
 setTheme(START); syncBuyBar(); syncBagUI();
 slideRail(START,true); slidePill(START,true);
-document.title=BAGS[START].name+' — ZUNIA';
+document.title=BAGS[START].name+' — Handbags for Women in Pakistan — Rs 1,500, Cash on Delivery — ZUNIA';
 $('liveRegion').textContent=BAGS[START].name+', '+String(START+1).padStart(2,'0')+' of '+BAGS.length;
 /* boot panel: the static HTML shows the flagship's texts — sync them to the
    START bag (matters when START is not the flagship, e.g. ?bag=, and on
